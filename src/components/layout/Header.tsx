@@ -15,30 +15,43 @@ import { MegaMenu } from "../navigation/MegaMenu";
 import { SearchOverlay } from "../navigation/SearchOverlay";
 import { MiniCart } from "../products/MiniCart";
 import { url } from "../../data/navigation";
-type Overlay = "menu" | "search" | "account" | "cart" | null;
+export type Overlay =
+  "menu" | "search" | "account" | "cart" | "quick" | "compare" | null;
 type Mega = "gold" | "silver" | "more" | null;
 export function Header({
   onObstructed,
+  cart,
+  quantity,
+  overlay,
+  setOverlay,
+  commerceContent,
 }: {
   onObstructed: (v: boolean) => void;
+  cart: Record<string, number>;
+  quantity: (id: string, n: number) => void;
+  overlay: Overlay;
+  setOverlay: (v: Overlay) => void;
+  commerceContent: import("react").ReactNode;
 }) {
-  const [overlay, setOverlay] = useState<Overlay>(null),
-    [mega, setMega] = useState<Mega>(null),
-    [scrolled, setScrolled] = useState(false),
-    [cart, setCart] = useState<Record<string, number>>({});
+  const [mega, setMega] = useState<Mega>(null),
+    [scrolled, setScrolled] = useState(false);
   const root = useRef<HTMLElement>(null),
     trigger = useRef<HTMLButtonElement | null>(null),
     closeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const opener = useRef<HTMLElement | null>(null);
-  const close = () => setOverlay(null);
+  const close = () => {
+    setOverlay(null);
+    opener.current = null;
+  };
   const count = Object.values(cart).reduce((a, b) => a + b, 0);
   const open = (panel: Overlay) => {
     if (!overlay) opener.current = document.activeElement as HTMLElement;
     setMega(null);
     setOverlay(panel);
   };
-  const quantity = (id: string, n: number) =>
-    setCart((c) => ({ ...c, [id]: Math.max(0, Math.min(99, n)) }));
+  useEffect(() => {
+    if (overlay) setMega(null);
+  }, [overlay]);
   useEffect(() => {
     onObstructed(!!overlay || !!mega);
   }, [overlay, mega, onObstructed]);
@@ -207,7 +220,7 @@ export function Header({
       </header>
       {overlay && (
         <Panel
-          key={overlay}
+          compact={overlay === "quick"}
           navigation={overlay === "menu"}
           title={
             {
@@ -215,13 +228,16 @@ export function Header({
               search: "Pronađite svoju vrednost",
               account: "Dobro došli.",
               cart: "Vaša korpa",
+              quick: "Brzi pregled proizvoda",
+              compare: "Poređenje proizvoda",
             }[overlay]
           }
           onClose={close}
           count={overlay === "cart" ? count : undefined}
           returnFocus={opener.current}
-          wide={overlay === "search"}
+          wide={overlay === "search" || overlay === "compare"}
         >
+          {(overlay === "quick" || overlay === "compare") && commerceContent}
           {overlay === "menu" && (
             <MobileNavigation onAccount={() => open("account")} />
           )}

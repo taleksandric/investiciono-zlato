@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ArrowRight, ArrowUpRight, Minus, Plus, Trash2 } from "lucide-react";
 import { products, formatPrice, priceSnapshotDate } from "../../data/products";
 import { url } from "../../data/navigation";
+import { unitPrice } from "../../utils/productPricing.mjs";
 import { cartSubtotal } from "../../utils/cart.mjs";
 export function MiniCart({
   cart,
@@ -165,7 +166,7 @@ export function MiniCart({
                     </button>
                   </div>
                   <p className="mt-1 text-xs text-espresso/60">
-                    {p.weight} · {formatPrice(p.price)} / kom.
+                    {p.weight} · {formatPrice(unitPrice(p, cart[p.id]))} / kom.
                   </p>
                   <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-center border border-gold/30">
@@ -195,7 +196,7 @@ export function MiniCart({
                       </button>
                     </div>
                     <span className="text-sm font-medium tabular-nums">
-                      {formatPrice(p.price * cart[p.id])}
+                      {formatPrice(unitPrice(p, cart[p.id]) * cart[p.id])}
                     </span>
                   </div>
                 </div>

@@ -160,3 +160,13 @@ Original verified100g source: https://investiciono-zlato.rs/c-hafner-zlatna-polu
 ## Explore Collections — 2026-11-29
 
 Five dedicated light editorial campaign images created with the built-in imagegen tool, using unchanged local original catalog references: gold-100g.png, gold-1g.png, ducat.png, royal-mint.jpg and gift.jpg. Full prompts and reference mapping are in `docs/collection-asset-prompts.json`. Outputs: `public/images/collections/{bars,plates,ducats,royal,gifts}.webp`,800×1000,quality86, local lazy-loaded assets. Soft daylight, ivory plaster and travertine unify the five distinct product compositions. These are editorial interpretations, not product detail evidence; original catalog photographs remain unchanged. Gift composition omits the original promotional footer text. No fictitious new category or serial added.
+
+## Bestsellers / Quick Buy — original catalog assets, 2026-11-29
+
+Commerce cards use original product photography, never generated editorial collection images:
+- Existing `products/gold-100g.png` from C. Hafner 100 g product page.
+- Existing `products/ducat.png` from small Franc Jozef product page.
+- `products/gold-10g.webp`: original `chaf_10g_feingoldbarren_vs_pk_druck_5_2.webp`, downloaded from the rendered gallery at https://investiciono-zlato.rs/zlatna-poluga-10g.html.
+- `products/ducat-large.webp` and `ducat-large-reverse.webp`: original `gold_vierfacherdukaten_back_1.webp` (portrait) and `gold_vierfacherdukaten_front_1.webp` (eagle), downloaded from https://investiciono-zlato.rs/veliki-dukat-franc-jozef-13-96-g.html. Catalog filenames use back/front in this order; both views were inspected in the original gallery.
+
+Browser-rendered lager price snapshots: 100 g 1,304,448 RSD; 10 g 134,848 RSD; large ducat 191,453 RSD; small ducat 48,972 RSD. Pages for both ducats reported ordering unavailable; bar and plate showed a selectable lager option. No stock quantities were provided. Search-index snapshots differed, so rendered pages were used. Advance-payment prices are separate payment options, not quantity discounts. No verified quantity tiers were shown; the optional tier model stays empty. The curated prototype selection has no verified sales ranking. Local add-to-cart remains demo behavior even for unavailable catalog products.

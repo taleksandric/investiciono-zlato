@@ -8,8 +8,10 @@ export function Panel({
   count,
   returnFocus,
   navigation = false,
+  compact = false,
 }: {
   navigation?: boolean;
+  compact?: boolean;
   title: string;
   onClose: () => void;
   children: ReactNode;
@@ -36,6 +38,11 @@ export function Panel({
       if (previous?.isConnected) previous.focus();
     };
   }, [returnFocus]);
+  useEffect(() => {
+    dialog.current
+      ?.querySelector<HTMLButtonElement>("button[aria-label=Zatvori]")
+      ?.focus();
+  }, [title]);
   const close = () => {
     if (closing) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -50,7 +57,25 @@ export function Panel({
       ref={dialog}
       aria-label={title}
       data-closing={closing}
+      data-quick={compact}
       data-side={navigation ? "left" : "right"}
+      onKeyDown={(e) => {
+        if (e.key !== "Tab") return;
+        const items = [
+          ...e.currentTarget.querySelectorAll<HTMLElement>(
+            'button:not(:disabled), a[href], input:not(:disabled), summary, [tabindex="0"]',
+          ),
+        ].filter((el) => el.getClientRects().length > 0);
+        const first = items[0],
+          last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last?.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first?.focus();
+        }
+      }}
       onCancel={(e) => {
         e.preventDefault();
         close();
@@ -58,12 +83,12 @@ export function Panel({
       onClick={(e) => {
         if (e.target === e.currentTarget) close();
       }}
-      className={`commerce-panel fixed inset-y-0 ${navigation ? "left-0 right-auto" : "right-0 left-auto"} m-0 h-dvh max-h-none w-full max-w-none bg-transparent p-0 ${navigation ? "text-ivory" : "text-espresso"} backdrop:bg-vault/65 ${wide ? "md:max-w-3xl" : "sm:max-w-[520px]"}`}
+      className={`commerce-panel fixed inset-y-0 ${navigation ? "left-0 right-auto" : "right-0 left-auto"} m-0 h-dvh max-h-none w-full max-w-none bg-transparent p-0 ${navigation ? "text-ivory" : "text-espresso"} backdrop:bg-vault/65 ${wide ? "md:max-w-3xl" : compact ? "sm:max-w-[580px]" : "sm:max-w-[520px]"}`}
     >
       <div
-        className={`flex min-h-full flex-col px-6 pb-6 pt-5 md:px-9 md:pb-8 md:pt-7 ${navigation ? "bg-vault" : "bg-porcelain"}`}
+        className={`flex min-h-full flex-col px-6 pt-5 md:px-9 md:pt-7 ${compact ? "h-full" : "pb-6 md:pb-8"} ${navigation ? "bg-vault" : "bg-porcelain"}`}
       >
-        <div className="mb-6 flex items-center justify-between gap-4 border-b border-gold/20 pb-5">
+        <div className="mb-4 shrink-0 flex items-center justify-between gap-4 border-b border-gold/20 pb-5">
           {navigation && (
             <img
               src="/images/logo-original.png"
@@ -75,7 +100,9 @@ export function Panel({
             className={
               navigation
                 ? "sr-only"
-                : "flex items-baseline gap-3 font-editorial text-[38px]"
+                : compact
+                  ? "text-sm uppercase tracking-wider"
+                  : "flex items-baseline gap-3 font-editorial text-[38px]"
             }
           >
             {title}

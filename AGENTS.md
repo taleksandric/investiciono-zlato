@@ -59,5 +59,13 @@ This is a React/Vite/TypeScript interactive frontend design prototype, later man
 - Section introductions follow one vertical flow: eyebrow, heading, description, CTA. Never split a short introduction between heading-left and description/CTA-right columns.
 - Use natural compact vertical spacing; avoid needless ornament and excessive whitespace. Let headings wrap naturally according to available width, never force two lines when sufficient width exists. Preserve approved editorial typography, palette, photography and restrained animations.
 - Two columns remain appropriate for meaningful text with photography, products, charts or interactive experiences; they are not a device to separate short introductory text.
-- Current homepage order: Cinematic Hero and independent trust bar → Explore Collections → Trust & Heritage. Bestsellers is the next planned section, not implemented yet. Live Gold Market is postponed, with no homepage placeholder or reserved space.
+- Current homepage order: Cinematic Hero and independent trust bar → Explore Collections → Trust & Heritage. Bestsellers follows Trust & Heritage. Live Gold Market is postponed, with no homepage placeholder or reserved space.
 - Explore Collections uses the five approved real categories: Zlatne poluge, Zlatne pločice, Zlatni dukati, The Royal Mint, Poklon proizvodi. No silver or invented multipack main category. Preserve five-column desktop gallery and horizontal swipe-friendly mobile gallery; place the complete single-flow introduction above it.
+
+## Product cards and Quick Buy (permanent)
+- Bestsellers is gold-only, after Trust & Heritage. No further homepage sections without a request. Use reusable independent cards, gallery, pricing, specifications and Quick Buy components.
+- Original catalog photography only for commerce; never generated replacement packshots or fabricated reverse views. Preserve names, SKUs and verified attributes. Snapshot prices and stock must be clearly dated and distinguished from live offers. Curated demo selection is not verified sales ranking.
+- Shared pure-gold calculations: gross grams × purity fraction; price per pure gram = applicable selling unit price / pure-gold grams. Missing specifications suppress calculations. Tier pricing requires verified quantity tiers; advance-payment prices are not quantity discounts.
+- One shared prototype cart, local wishlist and comparison state. No payments or real orders. Quick Buy and mini-cart reuse one native modal shell so scroll lock, focus trapping and backdrop persist during handoff. Restore focus on close.
+- Full-width mobile Quick Buy, independently scrollable details, always-visible quantity/total/add controls and safe-area spacing. Accessible labels, touch targets, reduced-motion handling and genuine gallery views only.
+- Avoid excessive corner rounding and decorative badges. Keep card prices/actions aligned and the primary add action visible without hover.
