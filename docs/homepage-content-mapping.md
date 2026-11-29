@@ -1,0 +1,33 @@
+# Homepage content preservation map
+
+Source IDs: [original content archive](homepage-original-content.md), captured 2026-11-29. This is a migration plan, not permission to remove/rewrite content. Original text remains archived even where a new section is deferred. No production pages were modified.
+
+| Source IDs / content | Destination / Magento owner | Current status and action |
+|---|---|---|
+| H2 (the source H1), P3–P6 | Intro after hero; homepage CMS static block | Exact H1 restored in prototype. P6 restored verbatim. P3/P4/P5 retained in archive, pending manual financial/certification review before integration. No substitute copy is approved. |
+| P9–P11 | Same intro | Exact duplicates of P4–P6 in `.show-text-mobile`. Keep one semantic version responsive in final template; source occurrences remain archived. Confirm consolidation with SEO owner before production. |
+| H1 (source H2), P2; office map | Locations / Contact CMS block | Preserve announcement and business information; opening-news freshness and guarantees need review. No future section implemented. |
+| P7–P8, P12–P13; SmartPack 10×1g / 10×2g contact links | Relevant catalog promotion block | Preserve distinct products/promotions; `/ RSD` is an incomplete price field, not a price to invent. Verify whether promotions remain active. |
+| H3–H7; original 1g, 5g, 10×1g, 20g product anchors | Bestsellers; Magento product collection | Prototype currently curates 100g, 10g and two ducats. It is not equivalent to the original bestseller selection. Original links retained in archive; restore verified original collection or obtain explicit merchandising/SEO approval. Do not silently replace current approved UI/data in this audit. |
+| Budget text, P19; /najbolja-investicija-do-1000-eur and /najbolja-investicija-do-5000-eur | Investment Calculator / budget guidance | Future section must retain both existing URLs and anchors; calculator supplements rather than replaces them. |
+| H8, P20–P22 | Investment benefits editorial CMS block | Deferred. Preserve source typo “invsesticiono” in archive; typo fix and absolute financial claims require review, no automatic rewriting. |
+| H9; eight /brend/ links | Manufacturers; CMS block linking current manufacturer URLs | Deferred. C. Hafner-only Trust section does not replace Argor-Heraeus, Engelhard, Heimerle + Meule, Heraeus, Münze Österreich, Royal Mint, Valcambi links. |
+| H10–H15, P23–P28 | Explore Collections | Five destinations already present. New descriptions and section H2 differ from original; archive all originals and require explicit copy approval or integrate original text during refinement. P23/P25 contain certification/safety claims needing review. |
+| P5, origin/purity/ethical sourcing claims, LBMA/fineness/origin image alts | Trust & Heritage | Existing model/copy covers only a C. Hafner product. Preserve broader topical coverage for future CMS integration; verify scope of LBMA and recycling claims. |
+| H16, P29–P32; inline Cena zlata link | Gold price/store-of-value educational editorial block | Deferred; retain exact /cena-zlata destination and inline anchor. Postponed Live Gold Market chart is not a replacement for this prose. Claims require manual review. |
+| H17–H20, P33–P38; blog index and article anchors | Investment Journal; Magento blog data | Deferred. Preserve article titles, excerpts and destinations; existing blog data owns future updates. Do not replace with generated posts. |
+| Navigation hierarchy, silver links, FAQ, wholesale, press, legal/account links | Shared Magento header/footer templates | Preserve all inventory anchors and hierarchy, including links absent from the prototype footer. Utility URLs may contain a dynamic login referer; preserve Magento generation, not a hardcoded session representation. |
+| Addresses, phones, email, social links, newsletter and consent | Locations / Contact and Magento footer | Deferred content is not removal approval. Retain legal links and existing functional ownership. |
+| H21 “Postavite pitanje ili zahtev” | Existing contact/chat UI | Utility heading, not an editorial section; preserve function through the corresponding Magento integration. |
+| Meta/title/canonical/OG/Twitter/JSON-LD | Existing Magento SEO configuration/extensions | Archive verbatim; do not transplant production robots/canonical/schema into an indexable prototype. Flag inconsistent schema separately. |
+
+## Gold First decisions needing explicit approval
+
+1. The original H1 includes **srebro**. It is retained exactly despite gold-first campaigns; do not narrow it to gold without SEO-owner approval.
+2. Preserve all silver navigation/footer links and silver-related metadata coverage. Gold-only Bestsellers does not authorize removing them.
+3. Marketing hero text complements the H1; every slide is now an H2, not a separate primary heading.
+4. New collection/Trust/Bestsellers copy is not evidence that original SEO prose has migrated. The unresolved rows above are release blockers for a complete production migration.
+
+## Integration acceptance checklist
+
+For each future block: reference source IDs → preserve approved wording/inline anchors → record proposed edits for approval → use readable editorial width and natural spacing → render CMS/PHTML text server-side without dependence on animation/interaction → verify headings and resolved links → compare raw response HTML and metadata with the approved source snapshot. Do not hide SEO prose in accordions solely to accommodate the design. No generic bottom-of-page text dump.

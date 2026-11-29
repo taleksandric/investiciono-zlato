@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Header, type Overlay } from "./components/layout/Header";
 import { CinematicHeroSlider } from "./components/home/CinematicHeroSlider";
+import { HomepageIntroduction } from "./components/home/HomepageIntroduction";
 import { ExploreCollections } from "./components/home/ExploreCollections";
 import { TrustHeritage } from "./components/home/TrustHeritage";
 import { slides } from "./data/slides";
@@ -78,6 +79,7 @@ export function App() {
       </div>
       <main id="main">
         <CinematicHeroSlider slides={slides} obstructed={obstructed} />
+        <HomepageIntroduction />
         <ExploreCollections />
         <TrustHeritage />
         <Bestsellers

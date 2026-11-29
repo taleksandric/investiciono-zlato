@@ -215,7 +215,7 @@ export function CinematicHeroSlider({
                   <span className="whitespace-nowrap">{slide.eyebrow}</span>
                 </div>
                 {(() => {
-                  const Heading = i === 0 ? "h1" : "h2";
+                  const Heading = "h2";
                   return (
                     <Heading
                       aria-label={slide.heading.join(" ")}
