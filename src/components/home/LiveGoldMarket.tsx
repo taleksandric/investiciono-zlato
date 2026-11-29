@@ -31,21 +31,14 @@ export function LiveGoldMarket() {
             className="mb-6 flex items-center gap-5 text-[11px] font-medium tracking-[.24em]"
           >
             TRŽIŠTE ZLATA
-            <span className="h-px w-14 bg-gold" />
           </p>
           <h2
             id="gold-market-title"
-            className="flex flex-col font-editorial text-[46px] leading-[1.02] tracking-[-.025em] sm:text-[58px] lg:text-[clamp(44px,4.1vw,74px)]"
+            className="-my-[.2em] overflow-hidden py-[.2em] font-editorial text-[46px] leading-[1.02] tracking-[-.025em] sm:text-[58px] lg:text-[clamp(44px,4.1vw,74px)]"
           >
-            <span className="-my-[.2em] overflow-hidden py-[.2em]">
-              <span data-market-heading className="block">
-                Vrednost u
-              </span>
-            </span>
-            <span className="-my-[.2em] overflow-hidden py-[.2em]">
-              <em data-market-heading className="block font-normal text-gold">
-                realnom vremenu.
-              </em>
+            <span data-market-heading className="block">
+              Vrednost u{" "}
+              <em className="font-normal text-gold">realnom vremenu.</em>
             </span>
           </h2>
           <div data-market-quote className="mt-8 md:mt-10">

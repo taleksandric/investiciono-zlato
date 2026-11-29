@@ -17,7 +17,7 @@ export function revealScene(element: HTMLElement, reduced: boolean) {
       .fromTo(
         ".headline-ink",
         { yPercent: 108, opacity: 0.2 },
-        { yPercent: 0, opacity: 1, duration: 0.92, stagger: 0.09 },
+        { yPercent: 0, opacity: 1, duration: 0.92, stagger: 0.035 },
         0.12,
       )
       .fromTo(

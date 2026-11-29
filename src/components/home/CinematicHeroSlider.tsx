@@ -217,15 +217,21 @@ export function CinematicHeroSlider({
                 {(() => {
                   const Heading = i === 0 ? "h1" : "h2";
                   return (
-                    <Heading className="flex flex-col font-editorial text-[42px] leading-[1] tracking-[-.025em] sm:text-[50px] lg:text-[clamp(58px,5.4vw,94px)]">
-                      {slide.heading.map((line) => (
-                        <span
-                          key={line}
-                          className="-mx-[.06em] -my-[.2em] block overflow-hidden px-[.06em] pt-[.2em] pb-[.26em]"
-                        >
-                          <span className="headline-ink block">{line}</span>
-                        </span>
-                      ))}
+                    <Heading
+                      aria-label={slide.heading.join(" ")}
+                      className="font-editorial text-[42px] leading-[1] tracking-[-.025em] sm:text-[50px] lg:text-[clamp(58px,5.4vw,94px)]"
+                    >
+                      {slide.heading
+                        .join(" ")
+                        .split(" ")
+                        .map((line, wordIndex) => (
+                          <span
+                            key={`${wordIndex}-${line}`}
+                            className="-my-[.2em] mr-[.2em] inline-block max-w-full overflow-hidden px-[.06em] pt-[.2em] pb-[.26em] align-bottom"
+                          >
+                            <span className="headline-ink block">{line}</span>
+                          </span>
+                        ))}
                     </Heading>
                   );
                 })()}

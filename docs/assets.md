@@ -148,3 +148,15 @@ Catalog snapshot prices, checked 29 November 2026, not live prices or offers:
 
 ## Gold-first additions — 2026-11-29
 Local generated editorial interpretations: market/gold-market-editorial.webp (C.Hafner original gold-1000g reference), hero/bullion-desktop-v2.webp and hero/bullion-mobile-v2.webp (original Royal Mint reference). Originals unchanged; no generated image serves as product detail photography. Warm ivory travertine with small authentic product for market section; espresso architectural Britannia campaign with separate portrait composition.
+
+## Trust & Heritage — approved references and consistent 3D model
+
+User folder `/home/tijana/Downloads/trust-heritage-assets/` reviewed: README, reference-board-01, front and showroom views. These are AI editorial concepts only, not evidence of product markings, dimensions or authenticity. Lighting/espresso materials/plinth composition informed the new scene. None are used as rotation frames, crossfades or product-detail evidence.
+
+Original verified100g source: https://investiciono-zlato.rs/c-hafner-zlatna-poluga-100g.html and original image https://investiciono-zlato.rs/media/catalog/product/c/h/chaf_100g_feingoldbarren_vs_pk_druck1_2.png saved unchanged at `public/images/products/gold-100g.png`. Observed markings: C.HAFNER, seit1850, GERMANY,100g, FEINGOLD,999,9. This differs from the approved AI references' upright lettering/serial layout. Model front uses UV mapping of the original catalog face pixels, not generated engravings. No invented serial or certification stamp is added.
+
+`src/animations/heritage/scene.ts` constructs a single rounded 3D bullion mesh with physical metal material, studio environment reflections, a procedural stone plinth and soft contact shadow. Its real Y-axis rotation follows scroll through360degrees. The rear is intentionally unmarked because reverse details were not verified; model proportions/edges are editorial approximations, not a manufacturing CAD replica. Original package image remains the fallback and catalog destination remains available. No new AI image generation used.
+
+## Explore Collections — 2026-11-29
+
+Five dedicated light editorial campaign images created with the built-in imagegen tool, using unchanged local original catalog references: gold-100g.png, gold-1g.png, ducat.png, royal-mint.jpg and gift.jpg. Full prompts and reference mapping are in `docs/collection-asset-prompts.json`. Outputs: `public/images/collections/{bars,plates,ducats,royal,gifts}.webp`,800×1000,quality86, local lazy-loaded assets. Soft daylight, ivory plaster and travertine unify the five distinct product compositions. These are editorial interpretations, not product detail evidence; original catalog photographs remain unchanged. Gift composition omits the original promotional footer text. No fictitious new category or serial added.

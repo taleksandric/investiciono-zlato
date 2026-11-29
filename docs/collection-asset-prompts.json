@@ -1,0 +1,27 @@
+[
+  {
+    "name": "bars",
+    "ref": "gold-100g.png",
+    "prompt": "Create one dedicated photoreal luxury editorial category photograph, portrait 4:5, no UI or overlaid typography. Approved Private Vault light collection campaign: soft natural daylight, warm ivory plaster, pale travertine pedestal, bronze/espresso architectural shadows, understated gold reflections. Cohesive expensive magazine photography, believable contact shadow, object completely in frame with 15% margins. The supplied original catalog photo is product identity reference only: preserve its authentic details, do not invent lettering, stamps or serials. Do not render any extra promotional text. Not dark vault background. A single reference C Hafner 100g bar in its original assay packaging leaned on a stepped limestone plinth. Sculptural three-quarter composition, architectural sun shadow."
+  },
+  {
+    "name": "plates",
+    "ref": "gold-1g.png",
+    "prompt": "Create one dedicated photoreal luxury editorial category photograph, portrait 4:5, no UI or overlaid typography. Approved Private Vault light collection campaign: soft natural daylight, warm ivory plaster, pale travertine pedestal, bronze/espresso architectural shadows, understated gold reflections. Cohesive expensive magazine photography, believable contact shadow, object completely in frame with 15% margins. The supplied original catalog photo is product identity reference only: preserve its authentic details, do not invent lettering, stamps or serials. Do not render any extra promotional text. Not dark vault background. The original small 1g packaged gold piece, upright on a fine pale stone shelf with negative space. Precision and small scale; soft raking light."
+  },
+  {
+    "name": "ducats",
+    "ref": "ducat.png",
+    "prompt": "Create one dedicated photoreal luxury editorial category photograph, portrait 4:5, no UI or overlaid typography. Approved Private Vault light collection campaign: soft natural daylight, warm ivory plaster, pale travertine pedestal, bronze/espresso architectural shadows, understated gold reflections. Cohesive expensive magazine photography, believable contact shadow, object completely in frame with 15% margins. The supplied original catalog photo is product identity reference only: preserve its authentic details, do not invent lettering, stamps or serials. Do not render any extra promotional text. Not dark vault background. Original Franz Joseph gold ducat, upright supported discreetly on travertine. Close enough to appreciate authentic portrait relief, warm historical craftsmanship mood."
+  },
+  {
+    "name": "royal",
+    "ref": "royal-mint.jpg",
+    "prompt": "Create one dedicated photoreal luxury editorial category photograph, portrait 4:5, no UI or overlaid typography. Approved Private Vault light collection campaign: soft natural daylight, warm ivory plaster, pale travertine pedestal, bronze/espresso architectural shadows, understated gold reflections. Cohesive expensive magazine photography, believable contact shadow, object completely in frame with 15% margins. The supplied original catalog photo is product identity reference only: preserve its authentic details, do not invent lettering, stamps or serials. Do not render any extra promotional text. Not dark vault background. Original Royal Mint Britannia packaged bullion, sophisticated three-quarter angle against ivory architectural niche, refined exclusive craftsmanship."
+  },
+  {
+    "name": "gifts",
+    "ref": "gift.jpg",
+    "prompt": "Create one dedicated photoreal luxury editorial category photograph, portrait 4:5, no UI or overlaid typography. Approved Private Vault light collection campaign: soft natural daylight, warm ivory plaster, pale travertine pedestal, bronze/espresso architectural shadows, understated gold reflections. Cohesive expensive magazine photography, believable contact shadow, object completely in frame with 15% margins. The supplied original catalog photo is product identity reference only: preserve its authentic details, do not invent lettering, stamps or serials. Do not render any extra promotional text. Not dark vault background. Original red gift card containing the tiny gold piece, placed diagonally on pale travertine beside a simple unmarked ivory envelope. Keep actual red card and product details. Restrained gifting mood, no added bows, no festive props."
+  }
+]

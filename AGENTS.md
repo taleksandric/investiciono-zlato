@@ -47,3 +47,17 @@ This is a React/Vite/TypeScript interactive frontend design prototype, later man
 - Private Gold API/NBS credentials must stay server-side in Magento; never React, VITE variables, browser requests or Git. Do not scrape GoldBroker's widget for a custom chart.
 - Cache within provider terms, honor Retry-After, retain and label stale observations, disclose unknown market status, and never equate a source fetch timestamp with a trade or retail-price update.
 - In real mode, chart periods/percentage changes may be enabled only with verified available history. Demonstration mode must label changes as illustrative examples. No iframe substitution. Keep loading/error/unavailable states, reduced motion and cleanup.
+
+## Trust & Heritage
+- Approved trust-heritage-assets are AI editorial art-direction references, not verified product photos or turntable frames. Never treat their markings as evidence.
+- Scroll rotation must transform one consistent 3D mesh or use a dedicated consistent rendered sequence, never crossfade unrelated reference photographs.
+- Verify markings against original catalog imagery. Do not invent serials or unseen reverse engravings. Label editorial model approximations; preserve original catalog fallback.
+- Lazy-load 3D runtime, cap pixel ratio, render on demand, pause offscreen/hidden, dispose resources, respect reduced motion. Keep real market section disabled until user requests otherwise.
+
+## Permanent section introduction rules
+- No decorative horizontal lines beside eyebrow labels or subtitles anywhere, including dormant components. Functional progress indicators, focus outlines and link underlines are not decorative eyebrow lines.
+- Section introductions follow one vertical flow: eyebrow, heading, description, CTA. Never split a short introduction between heading-left and description/CTA-right columns.
+- Use natural compact vertical spacing; avoid needless ornament and excessive whitespace. Let headings wrap naturally according to available width, never force two lines when sufficient width exists. Preserve approved editorial typography, palette, photography and restrained animations.
+- Two columns remain appropriate for meaningful text with photography, products, charts or interactive experiences; they are not a device to separate short introductory text.
+- Current homepage order: Cinematic Hero and independent trust bar → Explore Collections → Trust & Heritage. Bestsellers is the next planned section, not implemented yet. Live Gold Market is postponed, with no homepage placeholder or reserved space.
+- Explore Collections uses the five approved real categories: Zlatne poluge, Zlatne pločice, Zlatni dukati, The Royal Mint, Poklon proizvodi. No silver or invented multipack main category. Preserve five-column desktop gallery and horizontal swipe-friendly mobile gallery; place the complete single-flow introduction above it.
