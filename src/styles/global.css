@@ -1,0 +1,123 @@
+@import "tailwindcss";
+@font-face {
+  font-family: Josefin Sans;
+  src: url("/fonts/JosefinSans-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: Josefin Sans;
+  src: url("/fonts/JosefinSans-Medium.ttf") format("truetype");
+  font-weight: 500 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: Cormorant Garamond;
+  src: url("/fonts/CormorantGaramond-Medium.ttf") format("truetype");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+@theme {
+  --color-vault: #191512;
+  --color-espresso: #352a23;
+  --color-gold: #ad8a4d;
+  --color-sand: #c9b69a;
+  --color-ivory: #f3ede3;
+  --color-porcelain: #fcfaf7;
+  --font-sans: "Josefin Sans", sans-serif;
+  --font-editorial: "Cormorant Garamond", Georgia, serif;
+}
+@layer base {
+  html {
+    background: var(--color-vault);
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-weight: 400;
+  }
+  button,
+  a,
+  input {
+    -webkit-tap-highlight-color: transparent;
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: default;
+    opacity: 0.45;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 5px;
+  }
+  ::selection {
+    background: var(--color-sand);
+    color: var(--color-vault);
+  }
+}
+@utility icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+  &:hover {
+    background-color: color-mix(in srgb, var(--color-sand) 12%, transparent);
+  }
+}
+@utility nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  white-space: nowrap;
+  transition: color 0.2s;
+  &:hover {
+    color: var(--color-sand);
+  }
+}
+/* Cinematic effects only. Layout, typography, spacing and surfaces live in Tailwind markup. */
+.scene-image {
+  animation: scene-drift 18s ease-out both;
+}
+[data-active="true"] .reveal {
+  animation: editorial-reveal 0.85s cubic-bezier(0.2, 0.65, 0.3, 1) both;
+  animation-delay: var(--delay, 0ms);
+}
+@keyframes scene-drift {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.035);
+  }
+}
+@keyframes editorial-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

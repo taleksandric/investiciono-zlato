@@ -1,0 +1,31 @@
+# Zlatni Standard — permanent project requirements
+
+This is a React/Vite/TypeScript interactive frontend design prototype, later manually migrated to Magento 2 Hyvä. Do not introduce a production React storefront, GraphQL, databases, payment handling, real authentication, or commerce APIs.
+
+## Scope and architecture
+- Initial phase: foundation, header, desktop mega menu, hierarchical mobile navigation, search, account entry, local mini-cart, cinematic editorial hero slider, independent trust bar, and beginning of the next light section only. Expand later sections only when requested.
+- Use Tailwind utilities directly in semantic JSX; explicit class names. Custom CSS only for tokens, fonts and cinematic effects. No component frameworks, CSS-in-JS, or heavy carousel dependency.
+- Keep components individually understandable. Store content in src/data. Framework-independent behavior belongs in src/utils or src/animations. Minimize React-specific abstraction for PHTML/Alpine migration.
+- Use local mock commerce data, label demonstration behavior, and never submit orders from the prototype.
+
+## Brand and art direction
+- The Private Vault / B1 Cinematic Gold: warm espresso architecture, realistic metals, marble, restrained lighting, strong editorial typography, quiet luxury. No casino styling, particles, glossy gradient buttons/headings, dashboard cards, generic stock images, or excessive zoom.
+- Preserve the authentic existing logo file unchanged. Do not recreate branding with text or generated artwork.
+- Original site UI font is Josefin Sans (the old CSS misleadingly aliases it BrandonGrotesque). Keep original regular/medium files for functional UI. One secondary editorial family: Cormorant Garamond.
+- Palette: Vault #191512, Espresso #352A23, Muted Gold #AD8A4D, Warm Sand #C9B69A, Warm Ivory #F3EDE3, Porcelain #FCFAF7. Preserve original logo gold artwork.
+- Save essential original and generated assets locally; no essential hotlinks. Keep source attribution and prompts in docs/assets.md.
+- Reference actual catalog products. Do not invent brands, serial numbers, certification marks, discounts, or investment guarantees. Generated editorial assets are interpretations; product detail photography remains original.
+
+## Slider
+- Reusable CinematicHeroSlider with separate configuration supporting ID, eyebrow, heading, description, primary/secondary CTA, desktop/mobile images, optional videos, posters, navigation label, duration, text positioning and overlay settings.
+- Four initial purposes: investment gold, investment silver, ducats, first investment. Dedicated desktop and portrait images for each.
+- Use real HTML copy. Consistent dimensions, header and independent trust bar. Subtle crossfade, small background scale and text reveal; never horizontal carousel animation.
+- 10–12 second autoplay; pause on hover, focus, interaction, dialogs, hidden document, manual pause and reduced motion. Manual navigation stays paused until play is requested. Support previous/next, names, count, progress, keyboard and swipe.
+- First image high priority. Defer unseen images; only active viewport-appropriate video may mount. Muted/playsInline, poster underneath, no audio, respect reduced motion.
+
+## Navigation, accessibility and verification
+- Preserve every original category/weight hierarchy and secondary informational link in src/data/navigation.ts. Silver currently has one category, not invented subcategories.
+- Verified original destinations are external links; do not invent local checkout or category routes.
+- Native dialog focus containment, Escape, focus restoration, scroll lock; keyboard-accessible menus, labeled icon buttons, visible focus, adequate touch targets, no horizontal overflow.
+- Verify widths 1920,1440,1280,1024,768,430,390,375 and relevant interactions. Run build, typecheck and behavioral tests before committing. Do not claim unperformed checks.
+- Work on main for the initial implementation, preserve existing work, never force-push. Exclude secrets, node_modules, build outputs and temporary files. Include lockfile, docs and generated assets. Only report remote delivery after verifying the remote commit.
