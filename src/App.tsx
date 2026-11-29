@@ -1,4 +1,8 @@
-import { useState } from "react";
+import { InvestmentBuilder } from "./components/home/InvestmentBuilder";
+import { CustomizeInvestmentDrawer } from "./components/investment/CustomizeInvestmentDrawer";
+import { useInvestmentPlan } from "./hooks/useInvestmentPlan";
+import { mergeCombination } from "./utils/investmentCalculator.mjs";
+import { useRef, useState } from "react";
 import { Header, type Overlay } from "./components/layout/Header";
 import { CinematicHeroSlider } from "./components/home/CinematicHeroSlider";
 import { HomepageIntroduction } from "./components/home/HomepageIntroduction";
@@ -11,6 +15,9 @@ import { ProductComparison } from "./components/products/ProductComparison";
 import { products, type Product } from "./data/products";
 import { validQuantity } from "./utils/productPricing.mjs";
 export function App() {
+  const plan = useInvestmentPlan();
+  const submitLock = useRef(0);
+  const [quickReturn, setQuickReturn] = useState(false);
   const [obstructed, setObstructed] = useState(false);
   const [cart, setCart] = useState<Record<string, number>>({});
   const [overlay, setOverlay] = useState<Overlay>(null);
@@ -28,6 +35,30 @@ export function App() {
     quantity(p.id, (cart[p.id] ?? 0) + n);
     setNotice(`${p.name} — dodato u demo korpu.`);
     setOverlay("cart");
+  };
+  const addCombination = () => {
+    if (Date.now() < submitLock.current) return;
+    const result = mergeCombination(
+      products,
+      cart,
+      plan.selection,
+      plan.budget,
+      plan.summary.totalMinor,
+    );
+    if (result.error) {
+      plan.setError(result.error);
+      return;
+    }
+    submitLock.current = Date.now() + 800;
+    setCart(result.cart!);
+    plan.setError("");
+    setNotice("Cela kombinacija je dodata u demo korpu.");
+    setOverlay("cart");
+  };
+  const builderQuick = (p: Product) => {
+    setSelected(p);
+    setQuickReturn(true);
+    setOverlay("quick");
   };
   const save = (id: string) => {
     setSaved((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
@@ -56,16 +87,32 @@ export function App() {
         overlay={overlay}
         setOverlay={setOverlay}
         commerceContent={
-          overlay === "quick" && selected ? (
-            <QuickBuyDrawer
-              key={selected.id}
-              product={selected}
-              saved={saved.includes(selected.id)}
-              compared={compared.includes(selected.id)}
-              onSave={() => save(selected.id)}
-              onCompare={() => compare(selected.id)}
-              onAdd={(n) => add(selected, n)}
+          overlay === "customize" ? (
+            <CustomizeInvestmentDrawer
+              plan={plan}
+              onQuick={builderQuick}
+              onAdd={addCombination}
             />
+          ) : overlay === "quick" && selected ? (
+            <div className="flex min-h-0 flex-1 flex-col">
+              {quickReturn && (
+                <button
+                  className="mb-3 min-h-11 text-left text-sm underline"
+                  onClick={() => setOverlay("customize")}
+                >
+                  ← Nazad na kombinaciju
+                </button>
+              )}
+              <QuickBuyDrawer
+                key={selected.id}
+                product={selected}
+                saved={saved.includes(selected.id)}
+                compared={compared.includes(selected.id)}
+                onSave={() => save(selected.id)}
+                onCompare={() => compare(selected.id)}
+                onAdd={(n) => add(selected, n)}
+              />
+            </div>
           ) : (
             <ProductComparison
               products={products.filter((p) => compared.includes(p.id))}
@@ -89,10 +136,17 @@ export function App() {
           onCompare={compare}
           onQuick={(p) => {
             setSelected(p);
+            setQuickReturn(false);
             setOverlay("quick");
           }}
           onAdd={add}
           onComparison={() => setOverlay("compare")}
+        />
+        <InvestmentBuilder
+          plan={plan}
+          onQuick={builderQuick}
+          onCustomize={() => setOverlay("customize")}
+          onAdd={addCombination}
         />
       </main>
       <footer className="flex flex-wrap justify-between gap-3 bg-ivory px-6 pb-6 text-xs text-espresso/60 md:px-12 xl:px-20">

@@ -223,11 +223,87 @@ article[aria-hidden="true"] .scene-copy {
 }
 
 /* Fade only the photographic perimeter into the warm paper surface. */
-.market-editorial-photo { mask-image: linear-gradient(to bottom, transparent, #000 22%), linear-gradient(to right, #000 85%, transparent); mask-composite: intersect; }
+.market-editorial-photo {
+  mask-image:
+    linear-gradient(to bottom, transparent, #000 22%),
+    linear-gradient(to right, #000 85%, transparent);
+  mask-composite: intersect;
+}
 
-@keyframes quickReveal { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-.quick-reveal { animation: quickReveal .45s ease-out both; }
-.quick-reveal + .quick-reveal { animation-delay: .06s; }
-@media (prefers-reduced-motion: reduce) { .quick-reveal { animation: none; } }
+@keyframes quickReveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.quick-reveal {
+  animation: quickReveal 0.45s ease-out both;
+}
+.quick-reveal + .quick-reveal {
+  animation-delay: 0.06s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .quick-reveal {
+    animation: none;
+  }
+}
 
-.commerce-panel[data-quick="true"][open] { animation-duration: .44s; }
+.commerce-panel[data-quick="true"][open] {
+  animation-duration: 0.44s;
+}
+
+.investment-range {
+  appearance: none;
+  height: 44px;
+  background: transparent;
+  cursor: pointer;
+}
+.investment-range::-webkit-slider-runnable-track {
+  height: 3px;
+  background: linear-gradient(
+    to right,
+    var(--color-sand) var(--budget-fill),
+    #67513b var(--budget-fill)
+  );
+}
+.investment-range::-moz-range-track {
+  height: 3px;
+  background: #67513b;
+}
+.investment-range::-moz-range-progress {
+  height: 3px;
+  background: #c9b69a;
+}
+.investment-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  margin-top: -10px;
+  border-radius: 50%;
+  background: #c9b69a;
+  border: 2px solid #f3ede3;
+}
+.investment-range::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #c9b69a;
+  border: 2px solid #f3ede3;
+}
+.investment-row {
+  animation: investment-enter 0.35s ease-out;
+}
+@keyframes investment-enter {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

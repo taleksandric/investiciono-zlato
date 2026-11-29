@@ -15,11 +15,25 @@ export type Product = {
   description?: string;
   availability?: string;
   stock?: number;
+  metal?: "gold" | "silver";
+  available?: boolean;
+  fineGoldGrams?: number;
   tiers?: { min: number; price: number }[];
 };
 export const products: Product[] = [
   {
     id: "gold-1g",
+    metal: "gold",
+    available: true,
+    category: "Pločice",
+    manufacturer: "C. Hafner",
+    grams: 1,
+    purity: 0.9999,
+    country: "Nemačka",
+    sku: "zlatna_poluga_1g",
+    availability: "Lager opcija dostupna u snimku",
+    description:
+      "C. Hafner zlatna pločica od 1 grama u originalnom zaštitnom pakovanju.",
     weight: "1 gram",
     price: 15479,
     name: "C. Hafner Zlatna pločica 1 gram",
@@ -36,6 +50,8 @@ export const products: Product[] = [
   },
   {
     id: "ducat",
+    metal: "gold",
+    available: false,
     category: "Dukati",
     manufacturer: "Münze Österreich",
     grams: 3.49,
@@ -56,6 +72,8 @@ export const products: Product[] = [
 products.push(
   {
     id: "gold-100g",
+    metal: "gold",
+    available: true,
     name: "C. Hafner Zlatna poluga 100 grama",
     weight: "100 g",
     grams: 100,
@@ -73,6 +91,8 @@ products.push(
   },
   {
     id: "gold-10g",
+    metal: "gold",
+    available: true,
     name: "C. Hafner Zlatna pločica 10 grama",
     weight: "10 g",
     grams: 10,
@@ -90,6 +110,8 @@ products.push(
   },
   {
     id: "ducat-large",
+    metal: "gold",
+    available: false,
     name: "Veliki dukat Franc Jozef 13,96 grama",
     weight: "13,96 g",
     grams: 13.96,

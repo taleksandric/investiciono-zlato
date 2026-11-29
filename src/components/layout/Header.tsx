@@ -16,7 +16,14 @@ import { SearchOverlay } from "../navigation/SearchOverlay";
 import { MiniCart } from "../products/MiniCart";
 import { url } from "../../data/navigation";
 export type Overlay =
-  "menu" | "search" | "account" | "cart" | "quick" | "compare" | null;
+  | "menu"
+  | "search"
+  | "account"
+  | "cart"
+  | "quick"
+  | "compare"
+  | "customize"
+  | null;
 type Mega = "gold" | "silver" | "more" | null;
 export function Header({
   onObstructed,
@@ -220,7 +227,7 @@ export function Header({
       </header>
       {overlay && (
         <Panel
-          compact={overlay === "quick"}
+          compact={overlay === "quick" || overlay === "customize"}
           navigation={overlay === "menu"}
           title={
             {
@@ -229,6 +236,7 @@ export function Header({
               account: "Dobro došli.",
               cart: "Vaša korpa",
               quick: "Brzi pregled proizvoda",
+              customize: "Prilagodite kombinaciju",
               compare: "Poređenje proizvoda",
             }[overlay]
           }
@@ -237,7 +245,10 @@ export function Header({
           returnFocus={opener.current}
           wide={overlay === "search" || overlay === "compare"}
         >
-          {(overlay === "quick" || overlay === "compare") && commerceContent}
+          {(overlay === "quick" ||
+            overlay === "compare" ||
+            overlay === "customize") &&
+            commerceContent}
           {overlay === "menu" && (
             <MobileNavigation onAccount={() => open("account")} />
           )}

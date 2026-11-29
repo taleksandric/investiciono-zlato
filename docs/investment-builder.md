@@ -1,0 +1,33 @@
+# Interactive Investment Builder
+
+Implemented after Bestsellers. Components: InvestmentBuilder, BudgetSelector, PurchasePreferenceSelector, InvestmentVisualization, InvestmentResults, InvestmentSummary and CustomizeInvestmentDrawer. App owns one plan and the existing cart. Quick Buy/customization/cart share the existing native modal and focus lifecycle.
+
+## Catalog and arithmetic
+
+Shared src/data/products.ts snapshot, 29 November 2026. Original catalog images remain unchanged. C. Hafner 1 g (15,479 RSD), 10 g (134,848 RSD) and 100 g (1,304,448 RSD) have verified weight, 999.9 purity, manufacturer and available lager option. Source URLs are in each product record. 1 g source rechecked at https://investiciono-zlato.rs/zlatna-poluga-1g.html; 10/100 g sources previously verified for Bestsellers. Ducats are excluded because ordering was unavailable; silver and incomplete products are excluded. No numeric inventory is inferred. A disclosed 99-per-product prototype cap bounds interaction; it is not stock. Advance-payment prices are not quantity tiers.
+
+Price arithmetic rounds unit prices to integer minor RSD units before multiplying. Fine weight uses supplied verified fineGoldGrams or grams × purity. Delivery/other unknown charges are excluded explicitly. All numbers are snapshot calculations, not live offers.
+
+## Algorithm
+
+Portable investmentCalculator.mjs uses deterministic bounded beam search (224 best plus 32 cheapest retained states per product, at most 100 quantity options). Every candidate is tested against exact minor-unit budget with applicable full-line tiers. Approximate suggestions, not a guarantee of global optimality. Maximum objective is pure-gold weight. Balanced adds up to 10% score for denomination diversity, measured by the share outside the dominant denomination. Flexible weights smaller pieces by 1 + .25/(1+grams/10), penalizes units beyond 30 by divisor 1 + .005*(units-30), and caps <=1g products at 12 for practical composition. Catalog order and ties are deterministic. Small verified catalog keeps computation bounded; benchmark and consider a worker if migrated catalog grows materially.
+
+RSD works without a market API. EUR uses the existing convertToRsd service contract and only NBS rates within validFrom/validUntil. No authorized rate adapter exists, so EUR is disabled. Magento should supply server-validated dated official middle rates and current authorized selling prices/stock, without private credentials in browser code.
+
+Manual selections survive budget/preferences and modal changes; overspending disables add and shows a warning. Restore returns to automatic recommendations for current inputs. Add-all revalidates selected products, current price and merged cart quantities, validates incremental tiered cost and performs one cart replacement; any failure adds nothing. An 800 ms submission guard blocks duplicate activation. No real orders.
+
+## Motion and visual composition
+
+GSAP existing masked heading/copy/scene entrance, stable empty showroom background, 500 ms product opacity/vertical movement, 300 ms row collapse/reveal, restrained preference color transitions. Totals update immediately without fictitious count-up values. Global reduced-motion rules and GSAP cleanup apply. Original package photographs are framed using CSS crops of exterior whitespace; markings/pixels are unchanged. Three pedestals represent selected denominations with exact quantity labels; no hundreds of repeated objects.
+
+## SEO
+
+Original “Kako najbolje investirati u zlato?” and “Proverite koje su trenutno najbolje ponude za investiciju.” retained with original 1.000/5.000 evra landing links. Existing H1 and approved sections unchanged.
+
+## Verification
+
+Build, TypeScript, ESLint and six Node test files pass. Added calculator fixtures cover Serbian parsing, invalid/huge inputs, weights/fineness, exclusions, deterministic combinations, all preferences, exact totals/remaining/average, stock/tiers, atomic merge, changed prices and valid/expired/missing official-rate contracts. Synthetic fixtures are test-only and never imported into the UI.
+
+Browser checks: 375, 390, 430, 768, 1024, 1280, 1440, 1920 px, no document horizontal overflow. Visually reviewed desktop controls/showroom and 375 px controls/390 px drawer; independently scrolling drawer retains totals and add CTA. Tested over-budget rejection, manual removal, Quick Buy return preserving selection, batch cart addition (7 × 10g = 943,936 RSD), native Escape, keyboard focus wrap, below-minimum disabled add, 12 rapid keyboard slider increments with synchronized amount and no console errors. Reduced-motion implementation inspected via global CSS and GSAP branch; OS preference was not changed in this run.
+
+Remaining limitations: only three eligible verified denominations in current snapshot, no authorized NBS adapter, no current-stock commerce API, no production checkout. Existing lazy Three.js heritage chunk retains Vite's >500 kB warning; no new dependency added by builder.

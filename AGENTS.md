@@ -81,3 +81,12 @@ This is a React/Vite/TypeScript interactive frontend design prototype, later man
 - Final Magento Hyvä must render important content server-side through CMS pages/static blocks, PHTML and existing category/product data. Preserve existing Magento URLs, metadata/canonical ownership, structured data and SEO extensions; do not replace them with prototype functionality. React CSR is not the production SEO implementation.
 - Preserve source title/description/canonical/schema/alt inventories for migration, and require review for changes. Prototype noindex is environment protection, not production robots configuration. Never modify the production site in a prototype task.
 - Before release reconcile every deferred mapping row, compare initial HTML/no-JS output and link coverage, verify one H1, metadata, structured data, canonical/HTTP behavior and crawlability. Do not claim SEO preservation complete based only on a rendered browser snapshot.
+
+## Interactive Investment Builder
+- Builder follows Bestsellers; no subsequent sections without a request. Preserve original budget SEO heading, paragraph and both existing EUR landing links.
+- Use the shared verified catalog and pricing utilities. Include only explicitly available gold products with valid selling prices and pure-gold specifications. Never invent prices, stock, tiers, FX or financial outcomes.
+- Calculate in integer minor RSD units. Use verified fine-gold content when supplied, otherwise gross grams × purity. Respect stock, quantity tiers, existing cart quantities and the disclosed prototype cap. Disclose excluded delivery costs and snapshot date.
+- Keep bounded deterministic recommendation logic independent of React and animation. Describe approximate search results as suggestions, never guaranteed optimal allocations or personalized financial advice.
+- EUR budgets require an official NBS rate valid at calculation time; disable conversion if unavailable. RSD remains functional. No private keys in frontend code.
+- Manual combinations persist until explicitly restored. Atomic add-all validates every line and merged quantities/prices, prevents duplicate submission and uses the existing shared local cart/modal.
+- Dynamic showroom uses original catalog photographs with intact markings, controlled scale, contact shadows and exact quantity labels. Generated architecture is decorative only. Respect reduced motion and keep totals immediately accurate.
