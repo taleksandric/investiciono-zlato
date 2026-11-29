@@ -1,3 +1,4 @@
+import { PriceUpdateStatus } from "./PriceUpdateStatus";
 import { useEffect, useRef, useState } from "react";
 import {
   Search,
@@ -112,6 +113,9 @@ export function Header({
           if (!e.currentTarget.contains(e.relatedTarget)) setMega(null);
         }}
       >
+        <div className="flex h-8 items-center justify-center bg-vault/90 px-6 lg:justify-end md:px-12 xl:px-20">
+          <PriceUpdateStatus />
+        </div>
         <div
           className={`mx-6 flex items-center justify-between gap-3 text-ivory transition-[height] duration-300 md:mx-12 xl:mx-20 ${scrolled ? "h-[70px] md:h-[78px]" : "h-[82px] md:h-[94px]"}`}
         >
@@ -185,7 +189,7 @@ export function Header({
         {mega && (
           <div
             id="mega-menu"
-            className="mega-reveal relative hidden max-h-[calc(100dvh-94px)] overflow-y-auto bg-porcelain text-espresso lg:block"
+            className="mega-reveal relative hidden max-h-[calc(100dvh-126px)] overflow-y-auto bg-porcelain text-espresso lg:block"
           >
             <button
               className="icon-button absolute right-3 top-2"
@@ -204,6 +208,7 @@ export function Header({
       {overlay && (
         <Panel
           key={overlay}
+          navigation={overlay === "menu"}
           title={
             {
               menu: "Istražite Zlatni Standard",

@@ -198,3 +198,29 @@ article[aria-hidden="true"] .scene-copy {
     opacity: 0;
   }
 }
+
+.commerce-panel[data-side="left"][open] {
+  animation-name: drawer-left-in;
+}
+.commerce-panel[data-side="left"][data-closing="true"] {
+  animation-name: drawer-left-out;
+}
+.mobile-menu-level {
+  animation: menu-column 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes drawer-left-in {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes drawer-left-out {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* Fade only the photographic perimeter into the warm paper surface. */
+.market-editorial-photo { mask-image: linear-gradient(to bottom, transparent, #000 22%), linear-gradient(to right, #000 85%, transparent); mask-composite: intersect; }

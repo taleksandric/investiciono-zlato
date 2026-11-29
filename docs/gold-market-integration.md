@@ -1,0 +1,30 @@
+# Gold market integration
+
+Verified 29 November 2026. No invented financial series is presented as real. A separately labeled design demonstration uses fixed unitless index values.
+
+## Sources and permissions
+
+- Existing https://investiciono-zlato.rs/cena-zlata embeds https://goldbroker.com/widget/historical/XAU?currency=EUR&height=500 . https://goldbroker.com/widget/gold-prices licenses the unchanged widget; this is not authorization to extract/reuse its underlying data for a custom chart. No reusable authorized customer API was identified.
+- https://gold-api.com/terms permits commercial use. https://gold-api.com/faqs and https://gold-api.com/llms.txt describe keyless CORS-enabled spot prices and authenticated history. GET https://api.gold-api.com/price/XAU/EUR returned HTTP200, EUR/XAU JSON, Access-Control-Allow-Origin:* and Cache-Control:max-age=19 during verification. Browser integration also confirmed.
+- Historical /history and /ohlc require x-api-key. Shared free quota10 requests/hour; day/week/month/year aggregation free, hour/minute Premium. Exact coverage must be checked on authenticated responses; no assumption that every requested period is available. Historical examples default to USD and max aggregation: do not label them EUR or closing prices. Confirm historical currency conversion with provider and use corresponding authorized EUR FX observations before EUR/g history is enabled.
+- https://webservices.nbs.rs/WebSiteDoc/SerCyrl/CommunicationOfficeService/TechnicalSupport.html requires UserName, Password, LicenceID issued after registration. https://webservices.nbs.rs/WebSiteDoc/SerCyrl/CommunicationOfficeService/ExchangeRateService/default.html documents archive since15May2002. CurrentExchangeRateService provides current lists. Public viewing is not a verified browser JSON/CORS feed; no unofficial FX substitute is used.
+
+## Prototype behavior
+
+`src/services/goldMarket.mjs` fetches current EUR spot, validates currency/symbol/positive numeric price/time, divides by31.1034768, coalesces concurrent header/section requests, caches at least60seconds or greater provider max-age, times out at10seconds, exponentially backs off to15minutes and honors Retry-After. No hidden-tab polling. Memory-only cache contains only successful actual responses. A failed refresh preserves the last quote and marks it stale; source age over5minutes is stale too. No fake24h spot percentage. Provider updatedAt is source fetch time, not a trade timestamp. Market open/closed status is unknown and disclosed; no synthetic weekend movement.
+
+EUR is functional. RSD and all REAL historical periods explicitly unavailable until authorized integrations exist. The custom SVG renderer is retained for verified data; no automatic substitution in real mode and no iframe. The default design-review mode is explicitly illustrative; a separate real-history mode shows unavailable. Animation modules never calculate financial values. Retail cart catalog snapshots are separate from spot; header explicitly says berzanska cena, not store prices.
+
+## Future Magento server boundary
+
+Implement a Magento read-only controller/service (not a browser credential endpoint). Store Gold API key and NBS SOAP credentials in server secret configuration, excluded from Git and all VITE variables. Fetch and centrally cache spot and historical observations, enforce a shared10/hour historical budget, backoff429, and serve sanitized data through a same-origin endpoint. Do not call history independently pervisitor.
+
+Normalized response contract: source URL/name, fetchedAt UTC, sourceUpdatedAt UTC, marketStatus open/closed/unknown (only source-backed), currency, unit g, quote nullable, previous24h nullable with exact comparison timestamp, and periods map containing status available/unavailable/error plus ordered actual `{timestamp,price}` observations and aggregation metadata. Include licensed coverage/provenance. Never publish invented samples to satisfy shape.
+
+Fetch official NBS middle EUR rates, normalize quoted currency units to RSD per EUR, store list number and validFrom/validUntil. Resolve Europe/Belgrade 08:00 effective times including DST; weekends/holidays use the officially applicable prior list until the next effective list. `convertToRsd` requires the corresponding interval for every observation and fails on missing FX. Daily gold observations require their matching historical rates. Cache immutable archive lists long-term; refresh current lists when issued. Never use Gold API's unspecified exchangeRate field as an NBS rate.
+
+Enable only periods with genuine coverage: 1D needs verified intraday observations (Premium hour/minute), 1N/1M daily, longer periods documented day/week/month aggregation. Preserve gaps rather than inventing ticks. Percentage change = (last/first-1)*100; 24h uses a genuine comparable observation at the stated timestamp, not daily max or a period average. Display unavailable if missing. Server errors return last-success metadata and stale status, never HTTP200 fictional data. Keep provenance for any authorized static snapshots, with expiry and clear historical labeling.
+
+## Explicit demonstration mode (approved by user)
+
+`src/data/goldMarketDemo.ts` is an isolated design dataset with fixed example dates ending31March2025 and unitless index values. It does not import or depend on the quote, NBS rates, network responses, current date or random generators. The visible label “Ilustrativni prikaz — nije stvarna istorija cena” stays above the chart; tooltips and tables use index units, changes say “Primer promene”. All six periods, pointer/touch/keyboard inspection, masked heading entrance, photo reveal, SVG line draw and .4second path transitions work independently of financial services. Reduced motion disables GSAP movement and cleanup reverts contexts. Switching to “Stvarna istorija” never reuses demo values. Currency changes affect only real mode and the real quote; the demo remains unitless. No purchases or subscriptions made.

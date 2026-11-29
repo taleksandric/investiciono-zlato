@@ -144,3 +144,7 @@ Catalog snapshot prices, checked 29 November 2026, not live prices or offers:
 - 1g C. Hafner: 15,479 RSD — https://investiciono-zlato.rs/zlatna-poluga-1g.html
 - 10oz silver: 192,289 RSD — https://investiciono-zlato.rs/srebrna-poluga-10-oz.html
 - Small Franc Jozef ducat: 48,972 RSD — https://investiciono-zlato.rs/mali-dukat-franc-jozef-3-49-g.html
+
+
+## Gold-first additions — 2026-11-29
+Local generated editorial interpretations: market/gold-market-editorial.webp (C.Hafner original gold-1000g reference), hero/bullion-desktop-v2.webp and hero/bullion-mobile-v2.webp (original Royal Mint reference). Originals unchanged; no generated image serves as product detail photography. Warm ivory travertine with small authentic product for market section; espresso architectural Britannia campaign with separate portrait composition.

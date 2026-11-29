@@ -1,0 +1,17 @@
+[
+  {
+    "name": "gold-market-editorial",
+    "ref": "gold-1000g.png",
+    "prompt": "Use case ads-marketing. Generate a dedicated photoreal horizontal 3:2 editorial still life. Reference image is authentic C Hafner bullion product reference, not a scene to copy. One small gold bar in authentic assay packaging lying at a low oblique angle on a beautiful natural travertine ledge. Product small, only 22% frame width, positioned lower-right of center. Packaging text not prominent; no invented markings, serials or manufacturers. Warm ivory #F3EDE3 seamless plaster surroundings, subtle architectural sun shadows, soft directional sunlight, beautiful contact shadow, refined gold metal. Broad empty ivory upper half and both upper corners to blend into a warm ivory webpage. Stone pedestal extends off left and bottom edges. No text, no UI, no watch, no giant packshot. Landscape composition."
+  },
+  {
+    "name": "bullion-desktop-v2",
+    "ref": "royal-mint.jpg",
+    "prompt": "Use case ads-marketing. Photoreal 16:9 wide architectural bullion showroom campaign. Authentic Royal Mint Britannia gold assay card from reference, preserve product shape, markings, manufacturer. Place one card resting naturally on a low brushed-bronze display stand at right, modest scale: group 30% width and 45% image height. No cropping of card. Deep layered espresso limestone walls, bronze screens, warm directional light, dark travertine table, foreground stone edge, background architectural perspective. LEFT 50% dark quiet negative space for HTML heading. No lettering outside authentic packaging, no invented stamps or serials, no watches, no giant packshot. Private Vault sophisticated warm brown palette."
+  },
+  {
+    "name": "bullion-mobile-v2",
+    "ref": "royal-mint.jpg",
+    "prompt": "Use case ads-marketing. Photoreal 9:16 dedicated portrait editorial architectural bullion showroom. Authentic Royal Mint Britannia gold assay card from reference, exact packaging design, small naturally grounded on bronze stand at lower center-right, entirely within image between 59% and 80% image height, group 35% width. Upper 55% quiet dark espresso plaster and subtle bronze architectural frames for real HTML text. Deep warm limestone showroom perspective, travertine ledge, realistic shadows, restrained champagne lighting. Bottom 12% dark quiet foreground. No extra text, no invented product markings or serials, no watch, no cutout collage, no giant product."
+  }
+]

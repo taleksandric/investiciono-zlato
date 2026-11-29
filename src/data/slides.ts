@@ -32,10 +32,10 @@ const overlay = {
 export const slides: HeroSlide[] = [
   {
     id: "gold",
-    eyebrow: "INVESTICIONO ZLATO I SREBRO",
+    eyebrow: "INVESTICIONO ZLATO",
     heading: ["Vreme prolazi.", "Vrednost ostaje."],
     description:
-      "Investiciono zlato i srebro vrhunskog kvaliteta za očuvanje vrednosti danas, sutra i za generacije koje dolaze.",
+      "Investiciono zlato vrhunskog kvaliteta za očuvanje vrednosti danas, sutra i za generacije koje dolaze.",
     primaryCta: { label: "Istražite ponudu", href: url("/zlatne-poluge.html") },
     secondaryCta: { label: "Cena zlata", href: url("/cena-zlata") },
     ...media("gold"),
@@ -45,17 +45,17 @@ export const slides: HeroSlide[] = [
     overlay,
   },
   {
-    id: "silver",
-    eyebrow: "INVESTICIONO SREBRO",
-    heading: ["Drugačiji metal.", "Nove mogućnosti."],
+    id: "bullion",
+    eyebrow: "THE ROYAL MINT · BRITANNIA",
+    heading: ["Zlato. U svojoj", "najfinijoj formi."],
     description:
-      "Upoznajte investiciono srebro. Autentične poluge, prepoznatljivi proizvođači i drugačiji pogled na plemenite metale.",
+      "Otkrijte Britannia kolekciju zlatnih poluga. Prepoznatljiva izrada kovnice The Royal Mint, u svakom detalju.",
     primaryCta: {
-      label: "Istražite srebro",
-      href: url("/investiciono-srebro.html"),
+      label: "Istražite kolekciju",
+      href: url("/the-royal-mint-partner"),
     },
-    ...media("silver"),
-    navigationLabel: "Investiciono srebro",
+    ...media("bullion"),
+    navigationLabel: "Zlatne poluge",
     autoplayDuration: 11000,
     textPosition: "left",
     overlay,
@@ -63,7 +63,7 @@ export const slides: HeroSlide[] = [
   {
     id: "ducats",
     eyebrow: "ZLATNI DUKATI",
-    heading: ["Vrednost koja se prenosi", "generacijama."],
+    heading: ["Vrednost koja se", "prenosi generacijama."],
     description:
       "Istorija u svakom detalju. Otkrijte zlatne dukate čija izrada povezuje tradiciju i plemeniti metal.",
     primaryCta: {

@@ -38,3 +38,12 @@ This is a React/Vite/TypeScript interactive frontend design prototype, later man
 - Mega menu reserves about 30% for editorial imagery, changes preview on category hover/focus, distinguishes weights from collections, and preserves all destinations. Use opening reveal/column stagger, restrained link feedback, backdrop dimming and autoplay suspension.
 - Empty cart prioritizes factual status, small editorial feature, authentic product recommendations, snapshot prices, add controls and catalog links. Populated cart includes unit prices, quantities, removal, subtotal and local demo review/checkout. No real checkout or order submission.
 - Drawer and backdrop animate independently; preserve native focus containment, restoration, Escape and scroll lock. Run lint as well as build, type checks and behavioral tests before commits.
+
+## Gold-first homepage and financial data (permanent)
+- Homepage campaigns and market section focus on investment gold; preserve silver navigation and catalog hierarchy.
+- Never present fabricated financial data as real: no invented spot prices, market history, live updates, percentages or update times in real mode. Missing real values remain unavailable. A user-approved separate demonstration chart may use fixed illustrative index datasets, always labeled “Ilustrativni prikaz — nije stvarna istorija cena”, without currency or any connection to the actual spot quote. Never import demo data into market services.
+- Gold market data belongs in a portable read-only service, independent of React and GSAP. Use authorized sources, verified timestamps and provenance. Convert ounces with exactly 31.1034768 g/troy oz.
+- EUR/RSD conversions must use official NBS middle rates effective at each observation; never apply current FX to historical observations or fill missing dates with invented values.
+- Private Gold API/NBS credentials must stay server-side in Magento; never React, VITE variables, browser requests or Git. Do not scrape GoldBroker's widget for a custom chart.
+- Cache within provider terms, honor Retry-After, retain and label stale observations, disclose unknown market status, and never equate a source fetch timestamp with a trade or retail-price update.
+- In real mode, chart periods/percentage changes may be enabled only with verified available history. Demonstration mode must label changes as illustrative examples. No iframe substitution. Keep loading/error/unavailable states, reduced motion and cleanup.

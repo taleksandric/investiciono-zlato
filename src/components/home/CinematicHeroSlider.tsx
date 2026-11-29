@@ -198,25 +198,30 @@ export function CinematicHeroSlider({
               }}
             />
             <div
-              className={`scene-copy relative z-10 flex h-full flex-col px-6 pt-[124px] lg:justify-center lg:px-12 lg:pb-28 lg:pt-20 xl:px-20 ${slide.textPosition === "center" ? "items-center text-center" : ""}`}
+              className={`scene-copy relative z-10 flex h-full flex-col px-6 pt-[156px] lg:justify-center lg:px-12 lg:pb-28 lg:pt-[160px] xl:px-20 ${slide.textPosition === "center" ? "items-center text-center" : ""}`}
             >
               <div
-                className="max-w-[680px]"
+                className={
+                  slide.id === "ducats"
+                    ? "max-w-[680px] lg:max-w-[900px]"
+                    : slide.id === "first"
+                      ? "max-w-[680px] lg:max-w-[840px]"
+                      : "max-w-[680px]"
+                }
                 data-active={i === index}
                 style={{ transform: "translateY(var(--copy-offset,0px))" }}
               >
                 <div className="scene-eyebrow mb-6 flex items-center gap-5 text-[11px] font-medium tracking-[.2em] text-sand lg:mb-8 lg:text-xs">
                   <span className="whitespace-nowrap">{slide.eyebrow}</span>
-                  <span className="hidden h-px w-12 bg-gold sm:block" />
                 </div>
                 {(() => {
                   const Heading = i === 0 ? "h1" : "h2";
                   return (
-                    <Heading className="font-editorial text-[42px] leading-[1.06] tracking-[-.025em] sm:text-[50px] lg:text-[clamp(58px,5.4vw,94px)]">
+                    <Heading className="flex flex-col font-editorial text-[42px] leading-[1] tracking-[-.025em] sm:text-[50px] lg:text-[clamp(58px,5.4vw,94px)]">
                       {slide.heading.map((line) => (
                         <span
                           key={line}
-                          className="block overflow-hidden pb-[.06em]"
+                          className="-mx-[.06em] -my-[.2em] block overflow-hidden px-[.06em] pt-[.2em] pb-[.26em]"
                         >
                           <span className="headline-ink block">{line}</span>
                         </span>
@@ -262,10 +267,10 @@ export function CinematicHeroSlider({
                 / {String(slides.length).padStart(2, "0")}
               </span>
             </span>
-            <div className="h-px w-5 shrink-0 overflow-hidden bg-ivory/25 sm:w-16 lg:w-28">
+            <div className="h-[2px] w-5 shrink-0 overflow-hidden bg-ivory/25 sm:w-16 lg:w-28">
               <div
                 ref={progress}
-                className="h-full origin-left bg-sand"
+                className="h-full origin-left bg-sand transition-transform duration-75 ease-linear motion-reduce:transition-none"
                 style={{ transform: "scaleX(0)" }}
               />
             </div>
@@ -300,7 +305,13 @@ export function CinematicHeroSlider({
               }
               aria-pressed={manualPause}
               disabled={reduced}
-              onClick={() => setManualPause((v) => !v)}
+              onClick={() => {
+                if (manualPause) {
+                  setManualPause(false);
+                  setHover(false);
+                  setFocus(false);
+                } else setManualPause(true);
+              }}
             >
               {manualPause || reduced ? (
                 <Play size={14} />

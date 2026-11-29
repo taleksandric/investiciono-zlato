@@ -15,7 +15,7 @@ export function HeroTrustBar() {
       </div>
       <div className="flex items-center gap-3 text-sm md:justify-center md:border-x md:border-sand/25 md:text-base">
         <Gem className="h-5 w-5 shrink-0 text-gold" strokeWidth={1.25} />
-        <span>Zlato i srebro vrhunskog kvaliteta</span>
+        <span>Investiciono zlato vrhunskog kvaliteta</span>
       </div>
       <a
         className="flex items-center gap-3 text-sm hover:text-ivory md:justify-end md:text-base"
