@@ -1,3 +1,4 @@
+import { InvestmentVisualization } from "./InvestmentVisualization";
 import { Eye, ShoppingBag } from "lucide-react";
 import type { Product } from "../../data/products";
 import { minor } from "../../utils/investmentCalculator.mjs";
@@ -16,8 +17,8 @@ export function InvestmentResults({
   onAdd: () => void;
 }) {
   return (
-    <div className="bg-porcelain p-5 text-espresso sm:p-7">
-      <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+    <div className="bg-porcelain p-4 text-espresso shadow-[0_16px_50px_-30px_#000] sm:p-6">
+      <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
         <h3 className="font-editorial text-3xl">Predlog vaše investicije</h3>
         <span className="text-[10px] uppercase tracking-wider text-espresso/60">
           {p.manual
@@ -25,7 +26,8 @@ export function InvestmentResults({
             : preferences.find((o) => o.id === p.preference)?.title}
         </span>
       </div>
-      <div className="min-h-28">
+      <InvestmentVisualization plan={p} onQuick={onQuick} />
+      <div className="max-h-52 overflow-y-auto">
         {p.eligible.map((product) => {
           const active = p.summary.rows.find(
             (row) => row.product.id === product.id,
@@ -48,17 +50,7 @@ export function InvestmentResults({
               }}
             >
               <div className="min-h-0 overflow-hidden">
-                <div className="investment-row flex items-center gap-3 border-t border-gold/15 py-3">
-                  <a href={r.product.href} className="shrink-0">
-                    <img
-                      src={r.product.image}
-                      alt={r.product.name}
-                      width={48}
-                      height={64}
-                      className="h-16 w-12 object-contain mix-blend-multiply"
-                      loading="lazy"
-                    />
-                  </a>
+                <div className="investment-row flex items-center gap-3 border-t border-gold/15 py-2">
                   <div className="min-w-0 flex-1">
                     <a
                       href={r.product.href}
@@ -67,13 +59,12 @@ export function InvestmentResults({
                       {r.product.name}
                     </a>
                     <p className="mt-1 text-xs text-espresso/60">
-                      {r.product.manufacturer} · {r.quantity} ×{" "}
-                      {money(r.unitMinor)}
-                    </p>
-                    <p className="mt-1 text-sm font-medium">
-                      {money(r.lineMinor)}
+                      {r.quantity} × {money(r.unitMinor)}
                     </p>
                   </div>
+                  <p className="shrink-0 text-xs font-medium tabular-nums sm:text-sm">
+                    {money(r.lineMinor)}
+                  </p>
                   <button
                     className="icon-button shrink-0"
                     title="Brzi pregled"
@@ -109,7 +100,7 @@ export function InvestmentResults({
           {p.error || p.summary.errors[0]}
         </p>
       )}
-      <div className="mt-5 flex flex-wrap gap-3">
+      <div className="mt-4 flex flex-col items-stretch gap-x-5 gap-y-1 sm:flex-row sm:items-center">
         <button
           disabled={!p.summary.valid}
           onClick={onAdd}
@@ -121,7 +112,7 @@ export function InvestmentResults({
         <button
           onClick={onCustomize}
           disabled={p.budget === null}
-          className="min-h-12 flex-1 border border-gold/50 px-4 text-sm disabled:opacity-40"
+          className="min-h-11 px-1 text-center text-sm underline decoration-gold/50 underline-offset-4 disabled:opacity-40"
         >
           Prilagodite kombinaciju
         </button>
@@ -134,7 +125,7 @@ export function InvestmentResults({
           Vrati automatski predlog
         </button>
       )}
-      <p className="mt-4 text-xs leading-relaxed text-espresso/60">
+      <p className="mt-3 text-[11px] leading-relaxed text-espresso/60">
         Snimak kataloga 29.11.2026. · lokalna demo korpa. Dostava i dodatni
         troškovi nisu uključeni. Predlog nije finansijski savet niti garancija
         prinosa.

@@ -1,50 +1,56 @@
+import type { Product } from "../../data/products";
 import type { InvestmentPlan } from "../../hooks/useInvestmentPlan";
-export function InvestmentVisualization({ plan }: { plan: InvestmentPlan }) {
+export function InvestmentVisualization({
+  plan,
+  onQuick,
+}: {
+  plan: InvestmentPlan;
+  onQuick: (p: Product) => void;
+}) {
   return (
-    <figure
-      className="relative aspect-[3/2] overflow-hidden sm:aspect-[2/1]"
-      aria-label="Izabrani proizvodi na ilustrativnom arhitektonskom postolju"
+    <div
+      aria-label="Izabrani proizvodi"
+      className="mb-3 flex min-h-36 items-center justify-center overflow-x-auto bg-white px-2 sm:min-h-40"
     >
-      <img
-        src="/images/investment/showroom.webp"
-        alt=""
-        width="1536"
-        height="1024"
-        loading="lazy"
-        className="absolute inset-0 h-full w-full object-cover"
-      />
-      {plan.eligible.slice(0, 3).map((p, i) => (
-        <div
-          key={p.id}
-          aria-hidden={!plan.selection[p.id]}
-          className="absolute bottom-[34%] flex w-[28%] flex-col items-center transition-all duration-500 ease-out sm:bottom-[30%]"
-          style={{
-            left: `${5 + i * 31}%`,
-            opacity: plan.selection[p.id] ? 1 : 0,
-            transform: `translateY(${plan.selection[p.id] ? 0 : 8}px)`,
-          }}
-        >
-          <div className="relative h-28 w-[72px] rounded-sm shadow-[0_12px_12px_-10px_#000] sm:h-40 sm:w-[102px]">
-            <div className="relative h-full w-full overflow-hidden rounded-sm">
+      {plan.eligible.map((product) => {
+        const quantity = plan.selection[product.id] ?? 0;
+        return (
+          <div
+            key={product.id}
+            aria-hidden={!quantity}
+            inert={!quantity}
+            className="shrink-0 overflow-hidden transition-all duration-500 ease-out"
+            style={{
+              width: quantity ? "33.333%" : "0%",
+              maxWidth: 180,
+              opacity: quantity ? 1 : 0,
+              transform: `translateY(${quantity ? 0 : 6}px)`,
+            }}
+          >
+            <button
+              onClick={() => onQuick(product)}
+              aria-label={`Brzi pregled: ${product.name}`}
+              className="group relative flex min-h-36 w-full flex-col items-center justify-center px-2 py-2 sm:min-h-40"
+            >
               <img
-                src={p.image}
-                alt={p.name}
-                className={
-                  p.id === "gold-10g"
-                    ? "absolute -left-[100%] -top-[20%] h-[139%] w-[302%] max-w-none"
-                    : "absolute -left-[43%] -top-[10%] h-[119%] w-[188%] max-w-none"
-                }
+                src={product.image}
+                alt={product.name}
+                width={120}
+                height={116}
+                className="h-24 w-full object-contain transition-opacity duration-300 group-hover:opacity-75 sm:h-28"
+                loading="lazy"
               />
-            </div>
+              <span className="mt-1 text-xs text-espresso">
+                {product.grams} g{" "}
+                <span className="ml-2 text-espresso/65">× {quantity}</span>
+              </span>
+            </button>
           </div>
-          <span className="absolute top-full mt-3 text-xs text-ivory">
-            {p.grams} g · × {plan.selection[p.id] ?? 0}
-          </span>
-        </div>
-      ))}
-      <figcaption className="absolute bottom-3 left-4 right-4 text-[10px] text-sand">
-        Originalne fotografije proizvoda · ilustrativno okruženje
-      </figcaption>
-    </figure>
+        );
+      })}
+      {plan.summary.rows.length === 0 && (
+        <p className="text-sm text-espresso/60">Vaša kombinacija proizvoda</p>
+      )}
+    </div>
   );
 }

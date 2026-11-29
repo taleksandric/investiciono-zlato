@@ -9,7 +9,7 @@ export function BudgetSelector({ plan: p }: { plan: InvestmentPlan }) {
     ? Math.min(...p.eligible.map((x) => x.price))
     : 0;
   return (
-    <div className="mt-7">
+    <div className="mt-5">
       <label htmlFor="investment-budget" className="text-sm">
         Iznos investicije
       </label>
@@ -29,27 +29,20 @@ export function BudgetSelector({ plan: p }: { plan: InvestmentPlan }) {
         />
         <span className="text-sm text-sand">{p.currency}</span>
       </div>
-      <div className="mt-3 flex items-center gap-3">
-        <label className="sr-only" htmlFor="budget-currency">
-          Valuta budžeta
-        </label>
+      {eur && (
         <select
-          id="budget-currency"
+          aria-label="Valuta budžeta"
           value={p.currency}
           onChange={(e) => p.setCurrency(e.target.value)}
-          className="min-h-11 border border-sand/40 bg-vault px-3 text-sm"
+          className="mt-2 min-h-11 bg-espresso px-3 text-sm"
         >
-          <option value="RSD">RSD</option>
-          <option value="EUR" disabled={!eur}>
-            EUR
-          </option>
+          <option>RSD</option>
+          <option>EUR</option>
         </select>
-        <p id="budget-help" className="text-xs leading-relaxed text-sand">
-          {!eur
-            ? "EUR preračun nije dostupan — zvanični NBS kurs nije povezan."
-            : "Preračun prema važećem NBS srednjem kursu."}
-        </p>
-      </div>
+      )}
+      <span id="budget-help" className="sr-only">
+        Unesite iznos u {p.currency}. Ručni unos može preći raspon klizača.
+      </span>
       {p.budget === null && (
         <p className="mt-2 text-sm text-sand" role="alert">
           Unesite pozitivan iznos do 1.000.000.000,00. Primer: 100.000,50.
@@ -66,7 +59,7 @@ export function BudgetSelector({ plan: p }: { plan: InvestmentPlan }) {
           p.setInput(number(Number(e.target.value)));
           p.setError("");
         }}
-        className="investment-range mt-4 w-full"
+        className="investment-range mt-1 w-full"
         style={
           {
             "--budget-fill": `${Math.min(100, ((p.amount ?? 0) / max) * 100)}%`,
@@ -79,7 +72,7 @@ export function BudgetSelector({ plan: p }: { plan: InvestmentPlan }) {
           {number(max)} {p.currency}
         </span>
       </div>
-      <div className="mt-4 grid grid-cols-2 gap-2">
+      <div className="mt-3 grid grid-cols-4 gap-1.5">
         {(p.currency === "RSD"
           ? [100000, 500000, 1000000, 3000000]
           : [1000, 5000, 10000, 25000]
@@ -91,16 +84,22 @@ export function BudgetSelector({ plan: p }: { plan: InvestmentPlan }) {
               p.setInput(number(n));
               p.setError("");
             }}
-            className={`min-h-11 border px-3 text-sm transition-colors ${p.amount === n ? "border-sand bg-sand text-vault" : "border-sand/35 hover:bg-sand/10"}`}
+            className={`min-h-11 border px-1 text-xs transition-colors ${p.amount === n ? "border-sand bg-sand text-vault" : "border-sand/35 hover:bg-sand/10"}`}
           >
-            {number(n)} {p.currency}
+            {number(n)}
           </button>
         ))}
       </div>
-      <p className="mt-3 text-xs text-sand/80">
-        Najniža dostupna cena u snimku: {number(min)} RSD. Ručni unos može preći
-        raspon klizača.
-      </p>
+      <details className="mt-2 text-xs text-sand/80">
+        <summary className="inline-flex min-h-8 cursor-pointer items-center underline decoration-sand/40 underline-offset-4">
+          O iznosu i valuti
+        </summary>
+        <p className="max-w-sm pb-2 leading-relaxed">
+          Najniža cena u snimku: {number(min)} RSD. Ručni unos može preći raspon
+          klizača.{" "}
+          {!eur && "EUR preračun trenutno nije dostupan bez važećeg NBS kursa."}
+        </p>
+      </details>
     </div>
   );
 }
