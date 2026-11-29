@@ -10,7 +10,7 @@ export function App() {
       <main id="main">
         <CinematicHeroSlider slides={slides} obstructed={obstructed} />
         <section
-          className="border-t border-gold/20 bg-ivory px-6 py-14 text-espresso md:px-12 md:py-20 xl:px-20"
+          className="bg-ivory bg-linear-to-b from-sand/35 to-ivory px-6 py-14 text-espresso md:px-12 md:py-20 xl:px-20"
           aria-label="Uvod u sledeću sekciju"
         >
           <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">

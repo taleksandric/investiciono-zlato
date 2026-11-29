@@ -1,52 +1,78 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { X } from "lucide-react";
 export function Panel({
   title,
   onClose,
   children,
   wide = false,
+  count,
+  returnFocus,
 }: {
   title: string;
   onClose: () => void;
   children: ReactNode;
   wide?: boolean;
+  count?: number;
+  returnFocus?: HTMLElement | null;
 }) {
-  const dialog = useRef<HTMLDialogElement>(null);
+  const dialog = useRef<HTMLDialogElement>(null),
+    timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const [closing, setClosing] = useState(false);
+  const finish = useRef(onClose);
+  finish.current = onClose;
   useEffect(() => {
     const el = dialog.current!;
-    const previous = document.activeElement as HTMLElement;
+    const previous = returnFocus ?? (document.activeElement as HTMLElement);
     const overflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     el.showModal();
     el.querySelector<HTMLInputElement>("input[type=search]")?.focus();
     return () => {
+      clearTimeout(timer.current);
       el.close();
       document.body.style.overflow = overflow;
-      previous?.focus();
+      if (previous?.isConnected) previous.focus();
     };
-  }, []);
+  }, [returnFocus]);
+  const close = () => {
+    if (closing) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      finish.current();
+      return;
+    }
+    setClosing(true);
+    timer.current = setTimeout(() => finish.current(), 280);
+  };
   return (
     <dialog
       ref={dialog}
       aria-label={title}
+      data-closing={closing}
       onCancel={(e) => {
         e.preventDefault();
-        onClose();
+        close();
       }}
       onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
+        if (e.target === e.currentTarget) close();
       }}
-      className={`fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full bg-transparent p-0 text-espresso backdrop:bg-vault/65 ${wide ? "md:max-w-3xl" : "sm:max-w-lg"}`}
+      className={`commerce-panel fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-none bg-transparent p-0 text-espresso backdrop:bg-vault/65 ${wide ? "md:max-w-3xl" : "sm:max-w-[520px]"}`}
     >
-      <div className="flex min-h-full flex-col bg-porcelain px-6 py-6 md:px-10 md:py-8">
-        <div className="mb-8 flex items-center justify-between gap-4 border-b border-gold/25 pb-5">
-          <h2 className="font-editorial text-4xl">{title}</h2>
+      <div className="flex min-h-full flex-col bg-porcelain px-6 pb-6 pt-5 md:px-9 md:pb-8 md:pt-7">
+        <div className="mb-6 flex items-center justify-between gap-4 border-b border-gold/20 pb-5">
+          <h2 className="flex items-baseline gap-3 font-editorial text-[38px]">
+            {title}
+            {count !== undefined && (
+              <span className="font-sans text-sm text-espresso/55">
+                ({count})
+              </span>
+            )}
+          </h2>
           <button
-            className="icon-button"
-            onClick={onClose}
+            className="icon-button -mr-2"
+            onClick={close}
             aria-label="Zatvori"
           >
-            <X size={23} strokeWidth={1.3} />
+            <X size={21} strokeWidth={1.3} />
           </button>
         </div>
         {children}

@@ -84,32 +84,6 @@
     color: var(--color-sand);
   }
 }
-/* Cinematic effects only. Layout, typography, spacing and surfaces live in Tailwind markup. */
-.scene-image {
-  animation: scene-drift 18s ease-out both;
-}
-[data-active="true"] .reveal {
-  animation: editorial-reveal 0.85s cubic-bezier(0.2, 0.65, 0.3, 1) both;
-  animation-delay: var(--delay, 0ms);
-}
-@keyframes scene-drift {
-  from {
-    transform: scale(1);
-  }
-  to {
-    transform: scale(1.035);
-  }
-}
-@keyframes editorial-reveal {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -119,5 +93,108 @@
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* DOM-portable cinematic motion: GSAP controls masked copy and scroll offsets. */
+.editorial-link {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 6px;
+  transition:
+    color 0.25s,
+    text-decoration-color 0.25s;
+}
+.editorial-link:hover,
+.editorial-link:focus-visible {
+  text-decoration-color: var(--color-gold);
+}
+.scene-copy {
+  transition:
+    opacity 0.4s ease,
+    filter 0.4s ease;
+}
+article[aria-hidden="true"] .scene-copy {
+  opacity: 0;
+}
+.scene-image {
+  animation: camera-drift 22s cubic-bezier(0.2, 0.4, 0.5, 1) both;
+}
+@keyframes camera-drift {
+  from {
+    transform: scale(1.012) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.035) translate3d(-0.3%, -0.2%, 0);
+  }
+}
+.mega-reveal {
+  animation: menu-reveal 0.48s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.menu-column {
+  animation: menu-column 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--column-delay, 0ms);
+}
+.menu-backdrop {
+  animation: backdrop-in 0.35s ease both;
+}
+@keyframes menu-reveal {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 12% 0);
+    transform: translateY(-9px);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0);
+    transform: translateY(0);
+  }
+}
+@keyframes menu-column {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.commerce-panel[open] {
+  animation: drawer-in 0.58s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.commerce-panel[open]::backdrop {
+  animation: backdrop-in 0.4s ease both;
+}
+.commerce-panel[data-closing="true"] {
+  animation: drawer-out 0.28s cubic-bezier(0.4, 0, 1, 1) both;
+}
+.commerce-panel[data-closing="true"]::backdrop {
+  animation: backdrop-out 0.28s ease both;
+}
+@keyframes drawer-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes drawer-out {
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes backdrop-out {
+  to {
+    opacity: 0;
   }
 }

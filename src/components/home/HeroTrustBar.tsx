@@ -2,7 +2,10 @@ import { ShieldCheck, MapPin, Gem } from "lucide-react";
 import { url } from "../../data/navigation";
 export function HeroTrustBar() {
   return (
-    <div className="relative z-10 mx-6 grid gap-4 border-t border-sand/25 py-6 text-sand md:mx-12 md:grid-cols-3 md:gap-8 md:py-7 xl:mx-20">
+    <div
+      data-hero-chrome
+      className="relative z-10 mx-6 grid gap-4  py-7 text-sand md:mx-12 md:grid-cols-3 md:gap-8 md:py-8 xl:mx-20"
+    >
       <div className="flex items-center gap-3 text-sm md:text-base">
         <ShieldCheck
           className="h-5 w-5 shrink-0 text-gold"

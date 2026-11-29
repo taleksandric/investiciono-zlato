@@ -29,3 +29,12 @@ This is a React/Vite/TypeScript interactive frontend design prototype, later man
 - Native dialog focus containment, Escape, focus restoration, scroll lock; keyboard-accessible menus, labeled icon buttons, visible focus, adequate touch targets, no horizontal overflow.
 - Verify widths 1920,1440,1280,1024,768,430,390,375 and relevant interactions. Run build, typecheck and behavioral tests before committing. Do not claim unperformed checks.
 - Work on main for the initial implementation, preserve existing work, never force-push. Exclude secrets, node_modules, build outputs and temporary files. Include lockfile, docs and generated assets. Only report remote delivery after verifying the remote commit.
+
+## Refined editorial direction and motion
+- Compose products as naturally grounded showroom objects, roughly 35–45% of desktop width and 45–65% of height, with generous negative space. Use layered espresso stone, travertine and brushed bronze; believable contact shadows and reflections. Keep all packaging inside the viewport. No unrelated watches or oversized packshots.
+- Dedicated mobile compositions must preserve product framing and readable HTML copy. Use one cohesive, readable count/progress/name/control navigation row and generous separation from the independent trust bar.
+- Motion is required: GSAP masked individual headline lines, coordinated eyebrow/description/CTA entrance, chrome/trust last, restrained scene crossfade and slow whole-scene camera movement. ScrollTrigger parallax stays subtle and never hijacks scrolling. Keep DOM animation helpers portable in src/animations, clean them up, and disable motion for reduced-motion users.
+- Keep the authentic logo compact and proportional. Transition transparent hero header to solid sticky espresso.
+- Mega menu reserves about 30% for editorial imagery, changes preview on category hover/focus, distinguishes weights from collections, and preserves all destinations. Use opening reveal/column stagger, restrained link feedback, backdrop dimming and autoplay suspension.
+- Empty cart prioritizes factual status, small editorial feature, authentic product recommendations, snapshot prices, add controls and catalog links. Populated cart includes unit prices, quantities, removal, subtotal and local demo review/checkout. No real checkout or order submission.
+- Drawer and backdrop animate independently; preserve native focus containment, restoration, Escape and scroll lock. Run lint as well as build, type checks and behavioral tests before commits.

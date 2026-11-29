@@ -28,9 +28,11 @@ export function Header({
   const root = useRef<HTMLElement>(null),
     trigger = useRef<HTMLButtonElement | null>(null),
     closeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const opener = useRef<HTMLElement | null>(null);
   const close = () => setOverlay(null);
   const count = Object.values(cart).reduce((a, b) => a + b, 0);
   const open = (panel: Overlay) => {
+    if (!overlay) opener.current = document.activeElement as HTMLElement;
     setMega(null);
     setOverlay(panel);
   };
@@ -75,7 +77,7 @@ export function Header({
       }}
       onClick={(e) => {
         trigger.current = e.currentTarget;
-        setMega(mega === kind ? null : kind);
+        setMega(e.detail === 0 && mega === kind ? null : kind);
       }}
     >
       {label}
@@ -90,9 +92,16 @@ export function Header({
       >
         Pređi na sadržaj
       </a>
+      {mega && (
+        <div
+          className="menu-backdrop fixed inset-0 z-30 bg-vault/55"
+          aria-hidden="true"
+          onClick={() => setMega(null)}
+        />
+      )}
       <header
         ref={root}
-        className={`fixed inset-x-0 top-0 z-40 transition-colors duration-500 ${scrolled || mega ? "bg-espresso shadow-lg" : "bg-gradient-to-b from-vault/70 to-transparent"}`}
+        className={`fixed inset-x-0 top-0 z-40 transition-colors duration-500 ${scrolled || mega ? "bg-espresso" : "bg-gradient-to-b from-vault/70 to-transparent"}`}
         onMouseEnter={() => clearTimeout(closeTimer.current)}
         onMouseLeave={() => {
           closeTimer.current = setTimeout(() => {
@@ -104,7 +113,7 @@ export function Header({
         }}
       >
         <div
-          className={`mx-6 flex items-center justify-between gap-3 border-b border-sand/20 text-ivory transition-[height] duration-300 md:mx-12 xl:mx-20 ${scrolled ? "h-[76px] md:h-[88px]" : "h-[88px] md:h-[108px]"}`}
+          className={`mx-6 flex items-center justify-between gap-3 text-ivory transition-[height] duration-300 md:mx-12 xl:mx-20 ${scrolled ? "h-[70px] md:h-[78px]" : "h-[82px] md:h-[94px]"}`}
         >
           <button
             onClick={() => open("menu")}
@@ -123,12 +132,12 @@ export function Header({
               alt="Zlatni Standard"
               width="220"
               height="92"
-              className="h-auto w-[142px] sm:w-[172px] lg:w-[174px] xl:w-[190px]"
+              className="h-auto w-[120px] sm:w-[136px] lg:w-[145px] xl:w-[154px]"
             />
           </a>
           <nav
             aria-label="Glavna navigacija"
-            className="hidden items-center gap-5 lg:flex xl:gap-8"
+            className="hidden items-center gap-6 lg:flex xl:gap-9"
           >
             {megaButton("gold", "Investiciono zlato")}
             {megaButton("silver", "Investiciono srebro")}
@@ -152,21 +161,21 @@ export function Header({
               aria-label="Pretraži"
               onClick={() => open("search")}
             >
-              <Search size={22} strokeWidth={1.3} />
+              <Search size={20} strokeWidth={1.3} />
             </button>
             <button
               className="icon-button hidden sm:inline-flex"
               aria-label="Moj nalog"
               onClick={() => open("account")}
             >
-              <UserRound size={22} strokeWidth={1.3} />
+              <UserRound size={20} strokeWidth={1.3} />
             </button>
             <button
               className="icon-button relative"
               aria-label={`Korpa, ${count} proizvoda`}
               onClick={() => open("cart")}
             >
-              <ShoppingBag size={22} strokeWidth={1.3} />
+              <ShoppingBag size={20} strokeWidth={1.3} />
               <span className="absolute -right-0.5 top-0 flex h-4 min-w-4 items-center justify-center rounded-full bg-gold px-1 text-[10px] text-ivory">
                 {count}
               </span>
@@ -176,7 +185,7 @@ export function Header({
         {mega && (
           <div
             id="mega-menu"
-            className="relative hidden border-b border-gold/30 bg-porcelain text-espresso lg:block"
+            className="mega-reveal relative hidden max-h-[calc(100dvh-94px)] overflow-y-auto bg-porcelain text-espresso lg:block"
           >
             <button
               className="icon-button absolute right-3 top-2"
@@ -188,7 +197,7 @@ export function Header({
             >
               <X size={18} />
             </button>
-            <MegaMenu kind={mega} />
+            <MegaMenu key={mega} kind={mega} />
           </div>
         )}
       </header>
@@ -204,6 +213,8 @@ export function Header({
             }[overlay]
           }
           onClose={close}
+          count={overlay === "cart" ? count : undefined}
+          returnFocus={opener.current}
           wide={overlay === "search"}
         >
           {overlay === "menu" && (
@@ -218,11 +229,7 @@ export function Header({
             />
           )}
           {overlay === "cart" && (
-            <MiniCart
-              cart={cart}
-              setQuantity={quantity}
-              onExplore={() => open("search")}
-            />
+            <MiniCart cart={cart} setQuantity={quantity} />
           )}
           {overlay === "account" && (
             <>

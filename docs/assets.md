@@ -14,7 +14,7 @@ Product reference sources (original files, unchanged):
 - Franc Jozef ducat: https://investiciono-zlato.rs/media/catalog/product/1/f/1fach-dukaten-av_2.png
 - First investment 1g: https://investiciono-zlato.rs/media/catalog/product/c/h/chaf_1g_feingoldbarren_vs_pk_druck_5_2.png
 
-The source homepage navigation HTML supplied all category paths in navigation.ts. Silver's existing navigation has no nested categories; no hierarchy was invented. Live homepage lists Belgrade, Novi Sad and Niš branches and LBMA refinery products. Trust copy refers to products/refineries, not retailer certification. Unverified discretion claims were replaced with neutral quality language. No fabricated price freshness, prices, discounts or returns are shown.
+The source homepage navigation HTML supplied all category paths in navigation.ts. Silver's existing navigation has no nested categories; no hierarchy was invented. Live homepage lists Belgrade, Novi Sad and Niš branches and LBMA refinery products. Trust copy refers to products/refineries, not retailer certification. Unverified discretion claims were replaced with neutral quality language. No fabricated price freshness, discounts or returns are shown. Cart prices are explicitly dated catalog snapshots, documented below.
 
 ## Generated backgrounds
 
@@ -69,3 +69,78 @@ Specific prompt: Wide landscape 16:9. Intimate approachable luxurious reference 
 Output: `public/images/hero/first-mobile.webp`
 
 Specific prompt: Portrait 9:16. Dedicated mobile composition reference small 1g C. Hafner bar in ORIGINAL full protective assay card laid on walnut desk in LOWER HALF with ivory envelope, correct very small gold-to-card proportions, warm afternoon light, espresso architectural background. TOP 48% dark empty space, bottom 12% dark.
+
+## Refinement — showroom campaign (29 November 2026)
+
+Ten new optimized WebP assets replace the active eight hero scenes and add Royal Mint/gift menu editorials. Original first-pass assets remain as historical references. Images are generated editorial interpretations; original photography is used for cart thumbnails. No video was created.
+
+### gold-desktop-v2
+
+Output: `public/images/hero/gold-desktop-v2.webp`
+
+Prompt: Landscape 16:9, reference C Hafner bullion in packaging set at a subtle angle on low espresso stone plinth in RIGHT third, one second product resting flat behind it. Product is small enough to see its complete surroundings. Sculptural bronze doorway far behind, softly illuminated travertine wall, no literal giant safe door. LEFT 50% dark quiet wall reserved for HTML text. Main package occupies 22% image width and 50% height, entire group under40% width.
+
+### gold-mobile-v2
+
+Output: `public/images/hero/gold-mobile-v2.webp`
+
+Prompt: Portrait 9:16, dedicated arrangement reference C Hafner bullion in packaging at lower right on low stone platform, another flat behind. TOP 52% dark uncluttered architecture reserved for HTML copy. Entire product group confined x28–85%, y56–84%, leave bottom16% dark clear. Package only25% image height. Beautiful warm bronze doorway receding behind, coherent shadows and depth, no close crop.
+
+### silver-desktop-v2
+
+Output: `public/images/hero/silver-desktop-v2.webp`
+
+Prompt: Landscape 16:9, three reference Engelhard silver bars lying and leaning at shallow angles in RIGHT third on two stepped graphite limestone plinths. Collection group occupies35% width, tallest bar45% height, complete generous margins. Brushed bronze partition and long horizontal light reveal behind, cool reflected sky on silver but warm espresso room. LEFT50% empty quiet dark area for HTML.
+
+### silver-mobile-v2
+
+Output: `public/images/hero/silver-mobile-v2.webp`
+
+Prompt: Portrait9:16, dedicated arrangement of reference Engelhard silver bars in a low reclining composition on layered espresso stone. TOP52% calm dark wall for HTML. Entire products confined to x15–85%,y58–83%, leaving bottom17% dark. Small realistic bullion in large beautifully proportioned room, cool reflections, warm bronze light edge.
+
+### ducats-desktop-v2
+
+Output: `public/images/hero/ducats-desktop-v2.webp`
+
+Prompt: Landscape16:9, two authentic reference Franc Jozef ducats casually leaning on short bronze gallery support at RIGHT on broad honed dark brown travertine table. Coins remain modest scale, group30% width, coin diameter32% image height. Left50% dark uncluttered wall. Directional warm light reveals fine authentic portrait texture, crisp contact shadows, foreground table edge and softly lit architectural niches receding into depth. No velvet cliché or giant medallion.
+
+### ducats-mobile-v2
+
+Output: `public/images/hero/ducats-mobile-v2.webp`
+
+Prompt: Portrait9:16, two reference Franc Jozef ducats arranged in LOWER THIRD on brown travertine table, low bronze gallery support. Coin diameter20% image height. All products between y59–83%,top52% quiet dark espresso architecture, bottom17% dark. Distinct delicate craftsmanship, no enlarged giant coin. Air around every object.
+
+### first-desktop-v2
+
+Output: `public/images/hero/first-desktop-v2.webp`
+
+Prompt: Landscape16:9, intimate luxury showroom desk with reference tiny C Hafner1g in its original full assay packaging lying slightly angled on warm travertine at RIGHT beside an unmarked ivory envelope. Whole package only30% image height,40% group width. Large architectural room, bronze screen, afternoon warm light. LEFT50% deep espresso quiet negative space. Correct tiny gold to package proportions. Nothing cropped.
+
+### first-mobile-v2
+
+Output: `public/images/hero/first-mobile-v2.webp`
+
+Prompt: Portrait9:16 dedicated scene: reference tiny C Hafner1g in its original full assay card on warm travertine desk with unmarked ivory envelope, small package 22% image height. Products confined to lower zone y59–83%,top52% dark uncluttered wall for HTML,bottom17% dark. Atmospheric bronze partition, realistic soft shadows. Approachable sophisticated still life, no giant packshot.
+
+### royal-editorial
+
+Output: `public/images/hero/royal-editorial.webp`
+
+Prompt: Portrait3:4 substantial navigation campaign photo. Reference Royal Mint Britannia bar in original assay card naturally leaning on low brushed bronze ledge in deep espresso stone architectural niche. Entire package about45% image height, centered with generous space. Top and bottom negative space. Warm raking light, exact original artwork, no extra logo or copy.
+
+### gift-editorial
+
+Output: `public/images/hero/gift-editorial.webp`
+
+Prompt: Portrait3:4 navigation campaign photo. Reference red gift gold card (full original artwork unchanged) resting at an angle on a warm travertine table with subtle espresso architecture and bronze reflections behind. Product about45% image height, centered with air around. Restrained warm light, realistic contact shadows, luxury composed gift scene, no additional text or markings.
+
+Four follow-up edits removed unintended wristwatches from gold-mobile-v2, silver-mobile-v2, first-mobile-v2 and gift-editorial. Prompt: “Remove the wristwatch and its cushion/display case completely. Replace that region with matching uninterrupted architecture. Preserve product, packaging, composition and lighting.”
+
+Additional unchanged reference photography:
+- Royal Mint: https://investiciono-zlato.rs/media/catalog/product/1/o/1oz-britannia-au-bullion-bar-side-1.jpg.jpg
+- Gift: https://investiciono-zlato.rs/media/catalog/product/z/s/zs_2_kartica2_front-ezgif.com-webp-to-jpg-converter.jpg
+
+Catalog snapshot prices, checked 29 November 2026, not live prices or offers:
+- 1g C. Hafner: 15,479 RSD — https://investiciono-zlato.rs/zlatna-poluga-1g.html
+- 10oz silver: 192,289 RSD — https://investiciono-zlato.rs/srebrna-poluga-10-oz.html
+- Small Franc Jozef ducat: 48,972 RSD — https://investiciono-zlato.rs/mali-dukat-franc-jozef-3-49-g.html

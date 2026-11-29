@@ -1,6 +1,6 @@
-import { demoMarketSnapshot } from "../../data/market";
+import { revealScene } from "../../animations/cinematic";
 import { useHeroParallax } from "../../hooks/useHeroParallax";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 import type { HeroSlide } from "../../data/slides";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
@@ -33,7 +33,7 @@ function SlideMedia({
   return (
     <>
       <picture>
-        <source media="(max-width: 767px)" srcSet={slide.mobileImage} />
+        <source media="(max-width: 1023px)" srcSet={slide.mobileImage} />
         <img
           src={slide.desktopImage}
           alt=""
@@ -41,12 +41,9 @@ function SlideMedia({
           height="1080"
           fetchPriority={slide.id === "gold" ? "high" : "auto"}
           loading="eager"
-          className="scene-image absolute inset-x-0 bottom-0 h-[calc(100%-11rem)] w-full object-cover md:inset-0 md:h-full"
+          className="scene-image absolute inset-0 h-full w-full object-cover object-right"
           style={{
             animationPlayState: paused ? "paused" : "running",
-            maskImage: mobile
-              ? "linear-gradient(to bottom,transparent,#000 22%)"
-              : undefined,
           }}
         />
       </picture>
@@ -65,7 +62,7 @@ function SlideMedia({
           loop
           preload="none"
           aria-hidden="true"
-          className="absolute inset-0 h-full w-full object-cover"
+          className="absolute inset-0 h-full w-full object-cover object-right"
         />
       )}
     </>
@@ -82,11 +79,16 @@ export function CinematicHeroSlider({
   const [visited, setVisited] = useState(() => new Set([0]));
   const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
   const parallax = useHeroParallax(reduced);
-  const mobile = useMediaQuery("(max-width: 767px)");
+  const mobile = useMediaQuery("(max-width: 1023px)");
   const [manualPause, setManualPause] = useState(false),
     [hover, setHover] = useState(false),
     [focus, setFocus] = useState(false),
     [hidden, setHidden] = useState(document.hidden);
+  const sceneElements = useRef<(HTMLElement | null)[]>([]);
+  useLayoutEffect(() => {
+    const scene = sceneElements.current[index];
+    if (scene) return revealScene(scene, reduced);
+  }, [index, reduced]);
   const elapsed = useRef(0),
     progress = useRef<HTMLDivElement>(null),
     touch = useRef({ x: 0, y: 0 });
@@ -142,7 +144,7 @@ export function CinematicHeroSlider({
       }}
     >
       <div
-        className="relative h-[790px] min-h-[740px] overflow-hidden md:h-[max(720px,88svh)] md:max-h-[1120px]"
+        className="relative h-[900px] overflow-hidden lg:h-[max(780px,91svh)] lg:max-h-[1120px]"
         onMouseEnter={() => setHover(true)}
         onMouseLeave={() => setHover(false)}
         onFocusCapture={() => setFocus(true)}
@@ -164,6 +166,9 @@ export function CinematicHeroSlider({
         {slides.map((slide, i) => (
           <article
             key={slide.id}
+            ref={(el) => {
+              sceneElements.current[i] = el;
+            }}
             aria-label={`${i + 1} od ${slides.length}: ${slide.navigationLabel}`}
             aria-roledescription="slajd"
             aria-hidden={i !== index}
@@ -193,51 +198,39 @@ export function CinematicHeroSlider({
               }}
             />
             <div
-              className={`relative z-10 flex h-full flex-col px-6 pt-32 md:justify-center md:px-12 md:pb-28 md:pt-32 xl:px-20 ${slide.textPosition === "center" ? "items-center text-center" : ""}`}
+              className={`scene-copy relative z-10 flex h-full flex-col px-6 pt-[124px] lg:justify-center lg:px-12 lg:pb-28 lg:pt-20 xl:px-20 ${slide.textPosition === "center" ? "items-center text-center" : ""}`}
             >
-              <div className="max-w-[760px]" data-active={i === index}>
-                <div className="reveal mb-5 flex items-center gap-5 text-[11px] font-medium tracking-[.23em] text-sand md:mb-7 md:text-[13px]">
+              <div
+                className="max-w-[680px]"
+                data-active={i === index}
+                style={{ transform: "translateY(var(--copy-offset,0px))" }}
+              >
+                <div className="scene-eyebrow mb-6 flex items-center gap-5 text-[11px] font-medium tracking-[.2em] text-sand lg:mb-8 lg:text-xs">
                   <span className="whitespace-nowrap">{slide.eyebrow}</span>
                   <span className="hidden h-px w-12 bg-gold sm:block" />
                 </div>
-                {i === 0 ? (
-                  <h1 className="font-editorial text-[48px] leading-[.97] tracking-[-.035em] md:text-[clamp(64px,6.4vw,112px)]">
-                    {slide.heading.map((line, n) => (
-                      <span
-                        key={line}
-                        className="reveal block"
-                        style={{ "--delay": `${n * 100}ms` } as CSSProperties}
-                      >
-                        {line}
-                      </span>
-                    ))}
-                  </h1>
-                ) : (
-                  <h2 className="font-editorial text-[44px] leading-[1.02] tracking-[-.035em] md:text-[clamp(60px,5.6vw,98px)]">
-                    {slide.heading.map((line, n) => (
-                      <span
-                        key={line}
-                        className="reveal block"
-                        style={{ "--delay": `${n * 100}ms` } as CSSProperties}
-                      >
-                        {line}
-                      </span>
-                    ))}
-                  </h2>
-                )}
-                <p
-                  className="reveal mt-5 max-w-[440px] text-base leading-relaxed text-ivory/80 md:mt-7 md:text-lg"
-                  style={{ "--delay": "150ms" } as CSSProperties}
-                >
+                {(() => {
+                  const Heading = i === 0 ? "h1" : "h2";
+                  return (
+                    <Heading className="font-editorial text-[42px] leading-[1.06] tracking-[-.025em] sm:text-[50px] lg:text-[clamp(58px,5.4vw,94px)]">
+                      {slide.heading.map((line) => (
+                        <span
+                          key={line}
+                          className="block overflow-hidden pb-[.06em]"
+                        >
+                          <span className="headline-ink block">{line}</span>
+                        </span>
+                      ))}
+                    </Heading>
+                  );
+                })()}
+                <p className="scene-description mt-5 max-w-[390px] text-base leading-[1.65] text-ivory/80 lg:mt-7 lg:text-lg">
                   {slide.description}
                 </p>
-                <div
-                  className="reveal mt-6 flex flex-wrap items-center gap-x-7 gap-y-4 md:mt-9"
-                  style={{ "--delay": "220ms" } as CSSProperties}
-                >
+                <div className="scene-actions mt-7 flex flex-wrap items-center gap-x-7 gap-y-4 lg:mt-10">
                   <a
                     href={slide.primaryCta.href}
-                    className="group inline-flex min-h-12 items-center gap-7 bg-sand px-6 py-3.5 font-medium text-vault transition-colors hover:bg-ivory md:px-8 md:py-4"
+                    className="group inline-flex min-h-12 items-center gap-7 bg-sand px-6 py-3.5 font-medium text-vault transition-colors hover:bg-ivory lg:px-8 lg:py-4"
                   >
                     {slide.primaryCta.label}
                     <ArrowRight
@@ -247,107 +240,90 @@ export function CinematicHeroSlider({
                   </a>
                   {slide.secondaryCta && (
                     <a
-                      className="border-b border-gold/80 py-1 text-sm text-ivory transition-colors hover:text-sand md:text-base"
+                      className="border-b border-gold/80 py-1 text-sm text-ivory transition-colors hover:text-sand lg:text-base"
                       href={slide.secondaryCta.href}
                     >
                       {slide.secondaryCta.label}
                     </a>
                   )}
                 </div>
-                {i === 0 && (
-                  <p className="mt-5 hidden text-xs text-sand/75 md:block">
-                    Demo podaci · ažurirano pre{" "}
-                    {Math.max(
-                      0,
-                      Math.floor(
-                        (Date.now() -
-                          Date.parse(demoMarketSnapshot.updatedAt)) /
-                          60000,
-                      ),
-                    )}{" "}
-                    min
-                  </p>
-                )}
               </div>
             </div>
           </article>
         ))}
-        <div className="absolute inset-x-6 bottom-7 z-20 md:inset-x-12 md:bottom-9 xl:inset-x-20">
-          <div className="mb-4 flex items-end justify-between gap-4">
-            <div className="flex items-center gap-4">
-              <span className="text-xl tabular-nums">
-                {String(index + 1).padStart(2, "0")}
+        <div
+          data-hero-chrome
+          className="absolute inset-x-6 bottom-6 z-20 flex items-center justify-between gap-3 lg:inset-x-12 lg:bottom-10 lg:gap-8 xl:inset-x-20"
+        >
+          <div className="flex min-w-0 items-center gap-3 lg:gap-5">
+            <span className="shrink-0 whitespace-nowrap text-lg tabular-nums">
+              {String(index + 1).padStart(2, "0")}
+              <span className="ml-2 text-xs text-sand/80">
+                / {String(slides.length).padStart(2, "0")}
               </span>
-              <div className="h-px w-10 bg-sand/40" />
-              <span className="text-sm text-sand/80">
-                {String(slides.length).padStart(2, "0")}
-              </span>
-              <span className="ml-3 hidden text-sm text-sand sm:inline">
-                {slides[index].navigationLabel}
-              </span>
+            </span>
+            <div className="h-px w-5 shrink-0 overflow-hidden bg-ivory/25 sm:w-16 lg:w-28">
+              <div
+                ref={progress}
+                className="h-full origin-left bg-sand"
+                style={{ transform: "scaleX(0)" }}
+              />
             </div>
-            <div className="flex items-center gap-1 bg-vault/60 px-1">
-              <button
-                type="button"
-                className="icon-button"
-                aria-label={
-                  manualPause
-                    ? "Pokreni automatsku smenu"
-                    : "Pauziraj automatsku smenu"
-                }
-                aria-pressed={manualPause}
-                disabled={reduced}
-                title={
-                  reduced
-                    ? "Animacija isključena prema sistemskom podešavanju"
-                    : undefined
-                }
-                onClick={() => setManualPause((v) => !v)}
-              >
-                {manualPause || reduced ? (
-                  <Play size={16} />
-                ) : (
-                  <Pause size={16} />
-                )}
-              </button>
-              <span className="mx-2 h-4 w-px bg-sand/30" />
-              <button
-                type="button"
-                className="icon-button"
-                aria-label="Prethodni slajd"
-                onClick={() => go(index - 1)}
-              >
-                <ArrowLeft size={21} strokeWidth={1.3} />
-              </button>
-              <button
-                type="button"
-                className="icon-button"
-                aria-label="Sledeći slajd"
-                onClick={() => go(index + 1)}
-              >
-                <ArrowRight size={21} strokeWidth={1.3} />
-              </button>
-            </div>
+            <span className="truncate text-sm text-ivory lg:hidden">
+              {slides[index].navigationLabel
+                .replace("Investiciono zlato", "Zlato")
+                .replace("Investiciono srebro", "Srebro")
+                .replace("Prva investicija", "Prvi korak")}
+            </span>
           </div>
-          <div className="h-px overflow-hidden bg-sand/25">
-            <div
-              ref={progress}
-              className="h-full origin-left bg-sand"
-              style={{ transform: "scaleX(0)" }}
-            />
-          </div>
-          <div className="mt-5 hidden grid-cols-4 gap-8 md:grid">
+          <div className="hidden items-center gap-7 lg:flex xl:gap-10">
             {slides.map((slide, i) => (
               <button
                 key={slide.id}
                 type="button"
                 aria-current={i === index ? "true" : undefined}
                 onClick={() => go(i)}
-                className={`min-h-7 text-left text-sm transition-colors hover:text-ivory ${i === index ? "text-ivory" : "text-sand/60"}`}
+                className={`editorial-link min-h-11 text-sm transition-colors ${i === index ? "text-ivory" : "text-sand hover:text-ivory"}`}
               >
                 {slide.navigationLabel}
               </button>
             ))}
+          </div>
+          <div className="flex shrink-0 items-center gap-0 lg:gap-2">
+            <button
+              type="button"
+              className="icon-button"
+              aria-label={
+                manualPause
+                  ? "Pokreni automatsku smenu"
+                  : "Pauziraj automatsku smenu"
+              }
+              aria-pressed={manualPause}
+              disabled={reduced}
+              onClick={() => setManualPause((v) => !v)}
+            >
+              {manualPause || reduced ? (
+                <Play size={14} />
+              ) : (
+                <Pause size={14} />
+              )}
+            </button>
+            <button
+              type="button"
+              className="icon-button"
+              aria-label="Prethodni slajd"
+              onClick={() => go(index - 1)}
+            >
+              <ArrowLeft size={20} strokeWidth={1.3} />
+            </button>
+            <button
+              type="button"
+              className="icon-button"
+              aria-label="Sledeći slajd"
+              onClick={() => go(index + 1)}
+            >
+              <ArrowRight size={20} strokeWidth={1.3} />
+            </button>
           </div>
         </div>
       </div>

@@ -9,4 +9,4 @@
 7. Replace native React-mounted dialogs with equivalent native `<dialog>` or Hyvä modal utilities, preserving focus restoration, initial focus, Escape, backdrop dismissal and scroll lock.
 8. Media are AI-assisted editorial interpretations of catalog reference photography. Brand/product approval of engraving fidelity is required before using them as commercial product-identification photography. Original catalog thumbnails remain untouched.
 
-No React runtime, carousel library, or animation dependency is needed in the migrated theme. Video fields are supported but no generated videos are delivered. Real video playback/network error behavior needs revalidation when approved clips are supplied.
+No React runtime or carousel library is needed in the migrated theme. The refinement uses GSAP/ScrollTrigger through DOM-only helpers in src/animations/cinematic.ts; these can be retained in Alpine init/destroy, or ported to native animation equivalents while preserving cleanup and reduced-motion behavior. Video fields are supported but no generated videos are delivered. Real video playback/network error behavior needs revalidation when approved clips are supplied.

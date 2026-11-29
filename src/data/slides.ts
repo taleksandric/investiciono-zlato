@@ -18,16 +18,16 @@ export interface HeroSlide {
   overlay: { desktop: string; mobile: string };
 }
 const media = (name: string) => ({
-  desktopImage: `/images/hero/${name}-desktop.webp`,
-  mobileImage: `/images/hero/${name}-mobile.webp`,
-  videoPoster: `/images/hero/${name}-desktop.webp`,
-  mobileVideoPoster: `/images/hero/${name}-mobile.webp`,
+  desktopImage: `/images/hero/${name}-desktop-v2.webp`,
+  mobileImage: `/images/hero/${name}-mobile-v2.webp`,
+  videoPoster: `/images/hero/${name}-desktop-v2.webp`,
+  mobileVideoPoster: `/images/hero/${name}-mobile-v2.webp`,
 });
 const overlay = {
   desktop:
-    "linear-gradient(90deg,rgba(25,21,18,.88) 0%,rgba(25,21,18,.53) 36%,rgba(25,21,18,.04) 72%),linear-gradient(0deg,rgba(25,21,18,.95),transparent 30%)",
+    "linear-gradient(90deg,rgba(25,21,18,.65) 0%,rgba(25,21,18,.25) 38%,rgba(25,21,18,0) 65%),linear-gradient(0deg,rgba(25,21,18,.95),transparent 30%)",
   mobile:
-    "linear-gradient(180deg,rgba(25,21,18,.65),rgba(25,21,18,.15) 48%,transparent 65%,rgba(25,21,18,.94) 93%)",
+    "linear-gradient(180deg,rgba(25,21,18,.35),rgba(25,21,18,.12) 40%,transparent 65%,rgba(25,21,18,.9) 96%)",
 };
 export const slides: HeroSlide[] = [
   {
