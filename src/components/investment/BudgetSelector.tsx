@@ -10,7 +10,7 @@ export function BudgetSelector({ plan: p }: { plan: InvestmentPlan }) {
     : 0;
   return (
     <div className="mt-5">
-      <label htmlFor="investment-budget" className="text-sm">
+      <label htmlFor="investment-budget" className="text-base">
         Iznos investicije
       </label>
       <div className="mt-2 flex items-baseline gap-3">
@@ -25,7 +25,7 @@ export function BudgetSelector({ plan: p }: { plan: InvestmentPlan }) {
           }}
           aria-invalid={p.budget === null}
           aria-describedby="budget-help"
-          className="min-w-0 w-full border-b border-sand/30 bg-transparent py-1 font-editorial text-[44px] leading-tight tabular-nums outline-offset-4 sm:text-[56px]"
+          className="min-w-0 w-full border-b border-sand/30 bg-transparent py-1 font-editorial text-[48px] leading-tight tabular-nums outline-offset-4 sm:text-[56px]"
         />
         <span className="text-sm text-sand">{p.currency}</span>
       </div>
@@ -66,7 +66,7 @@ export function BudgetSelector({ plan: p }: { plan: InvestmentPlan }) {
           } as CSSProperties
         }
       />
-      <div className="flex justify-between text-xs text-sand">
+      <div className="flex justify-between text-sm text-sand">
         <span>0 {p.currency}</span>
         <span>
           {number(max)} {p.currency}
@@ -84,13 +84,13 @@ export function BudgetSelector({ plan: p }: { plan: InvestmentPlan }) {
               p.setInput(number(n));
               p.setError("");
             }}
-            className={`min-h-11 border px-1 text-xs transition-colors ${p.amount === n ? "border-sand bg-sand text-vault" : "border-sand/35 hover:bg-sand/10"}`}
+            className={`min-h-11 border px-1 text-sm transition-colors ${p.amount === n ? "border-sand bg-sand text-vault" : "border-sand/35 hover:bg-sand/10"}`}
           >
             {number(n)}
           </button>
         ))}
       </div>
-      <details className="mt-2 text-xs text-sand/80">
+      <details className="mt-2 text-sm text-sand/80">
         <summary className="inline-flex min-h-8 cursor-pointer items-center underline decoration-sand/40 underline-offset-4">
           O iznosu i valuti
         </summary>

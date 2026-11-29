@@ -51,7 +51,7 @@ export function InvestmentBuilder({
           </div>
           <p
             data-collection-copy
-            className="mt-3 max-w-lg text-sm leading-relaxed text-ivory/80"
+            className="mt-3 max-w-lg text-base leading-relaxed text-ivory/80"
           >
             Unesite iznos koji želite da investirate i otkrijte kombinaciju
             proizvoda iz naše ponude koja odgovara vašem budžetu.
