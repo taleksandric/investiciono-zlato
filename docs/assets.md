@@ -231,3 +231,9 @@ Shared generation direction: photorealistic 3:2 private museum, warm grazing lig
 - Contemporary: single intact C. Hafner 100g package on dark walnut/suede, based on original local `products/gold-100g.png`, with no additional invented marks.
 
 Full source URLs, attribution and illustration limitations: `docs/gold-history-sources.md`. Generated scenes are not original commerce photography or authenticated museum-object images. Reference originals remain outside the repository; no reuse license is asserted for them.
+
+## Private client service — 2026-12-01
+- Local outputs: `public/images/editorial/private-client-service/conversation-{desktop,mobile}.webp`.
+- Source: dedicated built-in imagegen output `exec-23f8e782-2761-43e3-917f-4521aa5a638a.png`; resized/compressed locally. Not a company photo or employee portrait.
+- Prompt: natural candid consultation, customer in cream jacket on left, understated professional male on right, walnut desk and shelves, ivory curtains and soft daylight, medium-wide framing with both heads and anatomically realistic resting hands visible, notebook/water/coffee, no logos/text/branding, no money or gold packshots, no camera gaze or handshake. Neutral Private Vault warm tones. Independent photograph, no baked UI.
+- Generated folder and all objects unbranded. No fictional Zlatni Standard mark used. Native original site logo untouched.

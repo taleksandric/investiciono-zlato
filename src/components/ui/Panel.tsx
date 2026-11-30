@@ -9,7 +9,9 @@ export function Panel({
   returnFocus,
   navigation = false,
   compact = false,
+  consultation = false,
 }: {
+  consultation?: boolean;
   navigation?: boolean;
   compact?: boolean;
   title: string;
@@ -58,12 +60,13 @@ export function Panel({
       aria-label={title}
       data-closing={closing}
       data-quick={compact}
+      data-consultation={consultation}
       data-side={navigation ? "left" : "right"}
       onKeyDown={(e) => {
         if (e.key !== "Tab") return;
         const items = [
           ...e.currentTarget.querySelectorAll<HTMLElement>(
-            'button:not(:disabled), a[href], input:not(:disabled), summary, [tabindex="0"]',
+            'button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), summary, [tabindex="0"]',
           ),
         ].filter((el) => el.getClientRects().length > 0);
         const first = items[0],
@@ -100,9 +103,11 @@ export function Panel({
             className={
               navigation
                 ? "sr-only"
-                : compact
-                  ? "text-sm uppercase tracking-wider"
-                  : "flex items-baseline gap-3 font-editorial text-[38px]"
+                : consultation
+                  ? "font-editorial text-[34px] leading-[1.05] sm:text-[38px]"
+                  : compact
+                    ? "text-sm uppercase tracking-wider"
+                    : "flex items-baseline gap-3 font-editorial text-[38px]"
             }
           >
             {title}

@@ -22,6 +22,7 @@ export type Overlay =
   | "cart"
   | "quick"
   | "compare"
+  | "consultation"
   | "customize"
   | null;
 type Mega = "gold" | "silver" | "more" | null;
@@ -227,7 +228,12 @@ export function Header({
       </header>
       {overlay && (
         <Panel
-          compact={overlay === "quick" || overlay === "customize"}
+          compact={
+            overlay === "quick" ||
+            overlay === "customize" ||
+            overlay === "consultation"
+          }
+          consultation={overlay === "consultation"}
           navigation={overlay === "menu"}
           title={
             {
@@ -238,6 +244,7 @@ export function Header({
               quick: "Brzi pregled proizvoda",
               customize: "Prilagodite kombinaciju",
               compare: "Poređenje proizvoda",
+              consultation: "Razgovarajmo o vašoj kupovini.",
             }[overlay]
           }
           onClose={close}
@@ -245,7 +252,8 @@ export function Header({
           returnFocus={opener.current}
           wide={overlay === "search" || overlay === "compare"}
         >
-          {(overlay === "quick" ||
+          {(overlay === "consultation" ||
+            overlay === "quick" ||
             overlay === "compare" ||
             overlay === "customize") &&
             commerceContent}

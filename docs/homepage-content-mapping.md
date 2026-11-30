@@ -31,3 +31,6 @@ Source IDs: [original content archive](homepage-original-content.md), captured 2
 ## Integration acceptance checklist
 
 For each future block: reference source IDs → preserve approved wording/inline anchors → record proposed edits for approval → use readable editorial width and natural spacing → render CMS/PHTML text server-side without dependence on animation/interaction → verify headings and resolved links → compare raw response HTML and metadata with the approved source snapshot. Do not hide SEO prose in accordions solely to accommodate the design. No generic bottom-of-page text dump.
+
+## Private client service addition — 2026-12-01
+New owner-supplied marketing section follows GoldThroughTheAges, with verified `/contact` and `/pravila-privatnosti` links and phone/branch data. It does not replace H1/P2 office announcement, H21 contact utility, deferred footer contacts or existing wholesale copy/links. No earlier SEO paragraphs changed. Consultation requests are a proposed frontend-only demonstration, requiring approval and future Magento integration; see `private-client-service.md`.

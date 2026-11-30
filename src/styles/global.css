@@ -311,3 +311,14 @@ article[aria-hidden="true"] .scene-copy {
 .investment-surface { background: radial-gradient(ellipse at 12% 0%, #4b3a2b88, transparent 65%), linear-gradient(115deg, #241c17, #191512 68%); }
 .investment-value { animation: investment-value .25s ease-out; }
 @keyframes investment-value { from { opacity:.7; } to { opacity:1; } }
+
+/* Consultation shares the modal shell; its calmer motion is scoped. */
+.commerce-panel[data-consultation="true"][open],
+.commerce-panel[data-consultation="true"][data-closing="true"],
+.commerce-panel[data-consultation="true"]::backdrop {
+  animation-duration: 0.45s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .commerce-panel[data-consultation="true"][open],
+  .commerce-panel[data-consultation="true"]::backdrop { animation: none; }
+}

@@ -1,3 +1,5 @@
+import { PrivateClientService } from "./components/home/PrivateClientService";
+import { ConsultationDrawer } from "./components/consultation/ConsultationDrawer";
 import { GoldThroughTheAges } from "./components/home/GoldThroughTheAges";
 import { Manufacturers } from "./components/home/Manufacturers";
 import { WhyInvestInGold } from "./components/home/WhyInvestInGold";
@@ -89,7 +91,9 @@ export function App() {
         overlay={overlay}
         setOverlay={setOverlay}
         commerceContent={
-          overlay === "customize" ? (
+          overlay === "consultation" ? (
+            <ConsultationDrawer />
+          ) : overlay === "customize" ? (
             <CustomizeInvestmentDrawer
               plan={plan}
               onQuick={builderQuick}
@@ -152,6 +156,9 @@ export function App() {
         <WhyInvestInGold />
         <Manufacturers />
         <GoldThroughTheAges />
+        <PrivateClientService
+          onConsultation={() => setOverlay("consultation")}
+        />
       </main>
       <footer className="flex flex-wrap justify-between gap-3 bg-ivory px-6 pb-6 text-xs text-espresso/60 md:px-12 xl:px-20">
         <span>© Zlatni Standard</span>

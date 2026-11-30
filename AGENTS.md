@@ -123,3 +123,9 @@ This is a React/Vite/TypeScript interactive frontend design prototype, later man
 - Mobile uses automatically activated normal-flow scenes with sticky readable timeline. Reduced motion disables pin and cinematic motion and retains all content. Provide skip navigation, inactive-scene focus protection and complete lifecycle cleanup.
 - Keep data, semantic Tailwind components and portable DOM animation logic separate. Optimize responsive local imagery and prepare adjacent scenes near the viewport; no new 3D dependency or eager full-history image preload.
 - Owner-approved mobile refinement: use a compact pinned cinematic frame on mobile/tablet when viewport height is at least 660px, with shared native-scroll scene clock, automatically centered timeline labels, masked photography and coordinated text reveals. Preserve readable text and visible CTA; short/landscape and reduced-motion viewports retain the normal-flow fallback. Desktop composition is unchanged.
+
+## Private client service
+- PrivateClientService follows GoldThroughTheAges; no subsequent sections without request. Preserve previous sections and keep market disabled.
+- Warm ivory 45/55 editorial composition with dedicated local illustrative consultation photo, real HTML copy and mandatory 40px MessagesSquare/ShieldCheck/Handshake benefits. No fictional staff, premises or branding.
+- Consultation uses the one shared App overlay and native Panel; no second manager. Optional budget, method-dependent contact validation, verified branches and privacy URL. No real submission, storage, analytics or CRM; explicitly labeled demonstration and non-booking confirmation. Clear personal inputs on close/success.
+- New scheduling service needs client approval and server-side Magento integration. Keep verified contact links, no invented appointment slots, claims or policy. Calmer curtain/heading/benefit reveal and restrained parallax; no pin; reduced motion and cleanup required.
