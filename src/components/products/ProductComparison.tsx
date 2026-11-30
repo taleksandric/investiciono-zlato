@@ -13,7 +13,7 @@ export function ProductComparison({
   return (
     <>
       <p className="mb-5 text-xs text-espresso/65">
-        Poređenje snimka kataloga · demo cene, nisu ponuda uživo.
+        Poređenje proizvoda prema sačuvanim kataloškim cenama.
       </p>
       {products.length === 0 ? (
         <p>Nema proizvoda za poređenje.</p>

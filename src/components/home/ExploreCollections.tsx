@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from "react";
 import { ArrowRight } from "lucide-react";
+import { homepageSeo } from "../../data/homepageSeo";
 import { collections } from "../../data/collections";
 import { url } from "../../data/navigation";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
@@ -24,21 +25,20 @@ export function ExploreCollections() {
           >
             IZDVOJENE KATEGORIJE
           </p>
-          <h2
+          <h1
             id="collections-title"
             className="-my-[.2em] overflow-hidden py-[.2em] font-editorial text-[42px] leading-[1.06] tracking-[-.025em] md:text-[54px] xl:text-[64px]"
           >
             <span data-collection-heading className="block">
-              Investiciono zlato{" "}
-              <em className="font-normal text-gold">u svim oblicima.</em>
+              {homepageSeo.heading.slice(0, -"vrhunskog kvaliteta".length)}
+              <em className="font-normal text-gold">vrhunskog kvaliteta</em>
             </span>
-          </h2>
+          </h1>
           <p
             data-collection-copy
             className="mt-4 max-w-[760px] text-base leading-relaxed text-espresso/75"
           >
-            Pažljivo odabrana ponuda investicionog zlata renomiranih svetskih
-            rafinerija i kovnica.
+            {homepageSeo.introduction}
           </p>
           <a
             data-collection-copy

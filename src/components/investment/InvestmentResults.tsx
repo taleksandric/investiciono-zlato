@@ -175,7 +175,7 @@ export function InvestmentResults({
           </button>
         )}
         <p className="mt-3 text-xs leading-relaxed text-sand">
-          Snimak kataloga 29.11.2026. · lokalna demo korpa. Dostava i dodatni
+          Cene iz kataloga od 29.11.2026. Dostava i dodatni
           troškovi nisu uključeni. Predlog nije finansijski savet niti garancija
           prinosa.
         </p>

@@ -73,7 +73,7 @@ export function SearchOverlay({ onAdd }: { onAdd: (id: string) => void }) {
               onClick={() => onAdd(p.id)}
               className="mt-3 border-b border-gold text-sm"
             >
-              Dodaj u demo korpu
+              Dodaj u korpu
             </button>
           </div>
         </div>
@@ -85,8 +85,7 @@ export function SearchOverlay({ onAdd }: { onAdd: (id: string) => void }) {
         </p>
       )}
       <p className="mt-8 text-xs leading-relaxed text-espresso/60">
-        Pretraga prikazuje lokalni izbor proizvoda. Poručivanje nije omogućeno u
-        prototipu.
+        Pretražite izdvojene proizvode iz naše ponude.
       </p>
     </>
   );

@@ -22,3 +22,6 @@ React is only the visual prototype. Magento must render these paragraphs and anc
 Responsive DOM checks passed at 375, 390, 430, 768, 1024, 1280, 1440 and 1920 pixels: no horizontal document overflow, one H1, appropriate image source loaded. Desktop and mobile compositions were visually inspected.
 
 Production build, ESLint, TypeScript and all six existing behavioral test files pass. Vite retains the existing >500 KB warning for the lazy-loaded heritage 3D chunk. No browser console errors were observed. Reduced-motion behavior was reviewed in code; no OS preference override was used.
+
+## Owner visual revision — 30 November 2026
+Owner explicitly requested removal of the visible SEO-review note and AI caption, tighter headline leading, removal of demo/prototype UI labels, a compact More menu and relative header update wording. Review flags and image provenance remain in documentation; original SEO copy remains unchanged. Catalog snapshot dates and the non-submission message at the final cart step remain factual. Header elapsed time derives from the real spot observation, never a hardcoded two minutes; source and timestamp remain in its tooltip.

@@ -75,7 +75,7 @@ export function CustomizeInvestmentDrawer({
           Vrati automatski predlog
         </button>
         <p className="mt-2 text-xs text-espresso/60">
-          Limit prototipa je 99 komada po proizvodu; to nije podatak o zalihama.
+          Maksimalan unos je 99 komada po proizvodu; to nije podatak o zalihama.
         </p>
       </div>
       <div className="shrink-0 bg-porcelain pb-[max(1rem,env(safe-area-inset-bottom))]">

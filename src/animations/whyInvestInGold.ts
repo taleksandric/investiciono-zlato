@@ -7,7 +7,7 @@ export function revealWhyGold(root: HTMLElement, reduced: boolean) {
   const ctx = gsap.context(() => {
     gsap
       .timeline({
-        scrollTrigger: { trigger: root, start: "top 82%", once: true },
+        scrollTrigger: { trigger: root, start: "top 82%", toggleActions: "play none none none" },
         defaults: { ease: "power2.out" },
       })
       .from("[data-why-eyebrow]", { opacity: 0, duration: 0.5 }, 0)
@@ -27,7 +27,7 @@ export function revealWhyGold(root: HTMLElement, reduced: boolean) {
         clipPath: "inset(0 0 100% 0)",
         duration: 1.4,
         ease: "power2.inOut",
-        scrollTrigger: { trigger: photograph, start: "top 88%", once: true },
+        scrollTrigger: { trigger: photograph, start: "top 88%", toggleActions: "play none none none" },
       });
     gsap.fromTo(
       "[data-why-photo]",

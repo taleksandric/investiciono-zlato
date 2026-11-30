@@ -28,7 +28,7 @@ export function WhyInvestInGold() {
             <h2
               id="why-gold-title"
               data-why-heading
-              className="max-w-[680px] font-editorial text-[42px] leading-[1.05] sm:text-[52px] xl:text-[60px]"
+              className="max-w-[680px] font-editorial text-[42px] leading-[.94] sm:text-[52px] xl:text-[60px]"
             >
               {content.heading.slice(0, -"u svoju budućnost".length)}
               <em className="font-normal text-gold">u svoju budućnost</em>
@@ -59,16 +59,11 @@ export function WhyInvestInGold() {
               className="shrink-0 transition-transform duration-300 group-hover:translate-x-1"
             />
           </a>
-          <p className="mt-4 max-w-[620px] text-xs leading-relaxed text-espresso/65">
-            Originalni tekst sa postojećeg sajta, prenet radi SEO pregleda.
-            Tvrdnje o sigurnosti i rastu vrednosti čekaju klijentsku proveru;
-            nisu garancija budućeg prinosa.
-          </p>
         </div>
         <figure className="min-w-0 self-stretch lg:pt-4">
           <div
             data-why-curtain
-            className="relative aspect-square overflow-hidden bg-sand/20 lg:h-[calc(100%-2rem)] lg:min-h-[640px] lg:aspect-auto"
+            className="relative aspect-square overflow-hidden bg-sand/20 lg:h-full lg:min-h-[640px] lg:aspect-auto"
           >
             <picture>
               <source
@@ -87,10 +82,6 @@ export function WhyInvestInGold() {
               />
             </picture>
           </div>
-          <figcaption className="mt-3 text-xs leading-relaxed text-espresso/60">
-            AI urednička ilustracija prema kataloškoj referenci dukata Franc
-            Jozef; nije fotografija proizvoda za prodaju.
-          </figcaption>
         </figure>
       </div>
     </section>

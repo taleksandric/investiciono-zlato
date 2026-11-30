@@ -15,6 +15,48 @@ export function MegaMenu({ kind }: { kind: "gold" | "silver" | "more" }) {
     setSelected(key);
     setLoaded((v) => new Set([...v, key]));
   };
+  if (kind === "more")
+    return (
+      <div className="px-10 py-8 xl:px-20">
+        <p className="mb-5 text-xs uppercase tracking-[.18em] text-espresso/60">
+          Zlatni Standard
+        </p>
+        <div className="grid grid-cols-3 gap-x-12">
+          {infoLinks.map((item) => (
+            <div
+              key={item.href}
+              className="menu-column border-b border-gold/20 py-4"
+            >
+              <a
+                href={url(item.href)}
+                className="group flex min-h-11 items-center justify-between font-editorial text-[28px]"
+              >
+                {item.label}
+                <ArrowUpRight
+                  size={18}
+                  className="text-gold transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                />
+              </a>
+              {item.children?.map((child) => (
+                <a
+                  key={child.href}
+                  href={url(child.href)}
+                  className="editorial-link mr-5 inline-flex min-h-9 items-center text-sm text-espresso/65"
+                >
+                  {child.label}
+                </a>
+              ))}
+            </div>
+          ))}
+        </div>
+        <a
+          href="tel:+381637709128"
+          className="mt-5 inline-flex min-h-11 items-center gap-5 text-sm text-espresso/70"
+        >
+          Pomoć pri izboru <span>+381 63 7709 128</span>
+        </a>
+      </div>
+    );
   return (
     <div className="grid grid-cols-[minmax(0,1fr)_30%] gap-9 px-12 py-9 xl:gap-14 xl:px-20 xl:py-11">
       <div className="flex min-w-0 flex-col">

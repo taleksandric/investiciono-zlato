@@ -111,7 +111,7 @@ export function MiniCart({
             >
               <h3 className="font-editorial text-3xl">Pregled kupovine</h3>
               <p className="mt-3 text-sm leading-relaxed">
-                Ovo je demonstracioni korak. Porudžbina nije poslata i naplata
+                Porudžbina nije poslata i naplata
                 nije omogućena. Za kupovinu i važeće cene kontaktirajte naš tim.
               </p>
               <a
@@ -214,7 +214,7 @@ export function MiniCart({
               </span>
             </div>
             <p className="mb-6 text-xs leading-relaxed text-espresso/60">
-              Troškovi isporuke nisu uključeni. Cene su demonstracioni snimak
+              Troškovi isporuke nisu uključeni. Cene su snimak
               kataloga.
             </p>
             <button
@@ -238,7 +238,7 @@ export function MiniCart({
           Podrška pri izboru · Beograd, Novi Sad i Niš
         </p>
         <p className="mt-2">
-          Demo prikaz · cene iz kataloga od {priceSnapshotDate} · bez naplate
+          Cene iz kataloga od {priceSnapshotDate} · bez naplate
         </p>
       </div>
     </>

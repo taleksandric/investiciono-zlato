@@ -1,3 +1,4 @@
+import { Manufacturers } from "./components/home/Manufacturers";
 import { WhyInvestInGold } from "./components/home/WhyInvestInGold";
 import { InvestmentBuilder } from "./components/home/InvestmentBuilder";
 import { CustomizeInvestmentDrawer } from "./components/investment/CustomizeInvestmentDrawer";
@@ -6,7 +7,6 @@ import { mergeCombination } from "./utils/investmentCalculator.mjs";
 import { useRef, useState } from "react";
 import { Header, type Overlay } from "./components/layout/Header";
 import { CinematicHeroSlider } from "./components/home/CinematicHeroSlider";
-import { HomepageIntroduction } from "./components/home/HomepageIntroduction";
 import { ExploreCollections } from "./components/home/ExploreCollections";
 import { TrustHeritage } from "./components/home/TrustHeritage";
 import { slides } from "./data/slides";
@@ -34,7 +34,7 @@ export function App() {
     }));
   const add = (p: Product, n: number) => {
     quantity(p.id, (cart[p.id] ?? 0) + n);
-    setNotice(`${p.name} — dodato u demo korpu.`);
+    setNotice(`${p.name} — dodato u korpu.`);
     setOverlay("cart");
   };
   const addCombination = () => {
@@ -53,7 +53,7 @@ export function App() {
     submitLock.current = Date.now() + 800;
     setCart(result.cart!);
     plan.setError("");
-    setNotice("Cela kombinacija je dodata u demo korpu.");
+    setNotice("Cela kombinacija je dodata u korpu.");
     setOverlay("cart");
   };
   const builderQuick = (p: Product) => {
@@ -127,7 +127,6 @@ export function App() {
       </div>
       <main id="main">
         <CinematicHeroSlider slides={slides} obstructed={obstructed} />
-        <HomepageIntroduction />
         <ExploreCollections />
         <TrustHeritage />
         <Bestsellers
@@ -150,10 +149,10 @@ export function App() {
           onAdd={addCombination}
         />
         <WhyInvestInGold />
+        <Manufacturers />
       </main>
       <footer className="flex flex-wrap justify-between gap-3 bg-ivory px-6 pb-6 text-xs text-espresso/60 md:px-12 xl:px-20">
         <span>© Zlatni Standard</span>
-        <span>Interaktivni dizajn prototip · kupovina nije omogućena</span>
       </footer>
     </>
   );

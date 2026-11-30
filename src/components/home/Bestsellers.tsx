@@ -81,8 +81,7 @@ export function Bestsellers({
           Otkrijte najtraženije proizvode iz naše ponude investicionog zlata.
         </p>
         <p className="mt-2 text-xs leading-relaxed text-espresso/60">
-          Demo izbor · snimak cena i dostupnosti {priceSnapshotDate} · nije
-          rangiranje prodaje ni ponuda uživo.
+          Cene i dostupnost prema katalogu od {priceSnapshotDate}
         </p>
         <div
           data-collection-copy

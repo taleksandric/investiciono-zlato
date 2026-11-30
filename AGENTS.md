@@ -101,3 +101,14 @@ This is a React/Vite/TypeScript interactive frontend design prototype, later man
 - WhyInvestInGold follows Investment Builder; no subsequent sections without a request. Keep H8 and P20–P22 verbatim until owner approval of corrections. Absolute source claims remain flagged for client review, never verified new promises.
 - Keep the complete vertical text introduction beside the warm human-focused editorial image; no benefits grid or hidden SEO accordion. AI artwork is an illustration, never commerce photography.
 - Preserve the quiet curtain reveal and restrained contained parallax, cleanup and reduced-motion behavior. P29–P32 remain mapped to the future value-preservation educational section.
+
+## Owner presentation refinement
+- Omit visible demo/prototype labels and the WhyInvestInGold review/AI captions per owner request. Retain provenance and unresolved SEO claim review in documentation. Keep factual catalog snapshot dates and do not submit real orders.
+- More navigation uses a compact informational link grid without a product campaign image. Header uses relative elapsed time from the actual quote, never an invented fixed age; source stays in the tooltip.
+
+- Owner approved integrating the original homepage H1 and P6 into the Explore Collections introduction, replacing its marketing title/copy. Do not render a duplicate standalone SEO introduction above it. Preserve one H1 and the unchanged gallery.
+
+## Houses of Gold
+- Manufacturers follows WhyInvestInGold. Preserve original H9 and all eight manufacturer collection URLs. No subsequent sections without request.
+- Original unchanged logos and catalog photographs; never generated buildings, logo recoloring, invented gold products, founding years or blanket certification claims. Catalog silver-only brands stay represented accurately. Heimerle official photograph is not evidence of local stock; production image permission is pending.
+- Native horizontal scroll with previous/next boundary states, keyboard and touch; no autoplay. Shared selected photograph crossfades without layout shift. Keep links and descriptions discoverable without selection, reduced-motion handling and animation cleanup.

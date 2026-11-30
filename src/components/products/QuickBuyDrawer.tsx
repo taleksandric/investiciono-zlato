@@ -82,9 +82,6 @@ export function QuickBuyDrawer(
             Dodaj u korpu
           </button>
         </div>
-        <p className="mt-2 text-[11px] text-espresso/60">
-          Demo korpa · bez poručivanja i naplate
-        </p>
       </div>
     </div>
   );
