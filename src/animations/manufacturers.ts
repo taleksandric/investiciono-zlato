@@ -6,7 +6,11 @@ export function revealManufacturers(root: HTMLElement, reduced: boolean) {
   const ctx = gsap.context(() => {
     gsap
       .timeline({
-        scrollTrigger: { trigger: root, start: "top 82%", toggleActions: "play none none none" },
+        scrollTrigger: {
+          trigger: root,
+          start: "top 82%",
+          toggleActions: "play none none none",
+        },
         defaults: { ease: "power2.out" },
       })
       .from("[data-house-heading]", {
@@ -19,6 +23,11 @@ export function revealManufacturers(root: HTMLElement, reduced: boolean) {
         "[data-house-card]",
         { y: 18, opacity: 0, duration: 0.7, stagger: 0.06 },
         0.25,
+      )
+      .from(
+        "[data-house-photo]",
+        { clipPath: "inset(0 0 100% 0)", duration: 1, stagger: 0.05 },
+        0.35,
       );
   }, root);
   return () => ctx.revert();

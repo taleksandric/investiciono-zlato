@@ -11,7 +11,7 @@ export function ManufacturerCard({
 }) {
   return (
     <article
-      className={`group flex h-full flex-col border bg-porcelain transition-colors duration-500 ${selected ? "border-gold" : "border-sand/35 hover:border-gold/70"}`}
+      className={`group flex h-full flex-col rounded-[3px] overflow-hidden border bg-ivory/95 transition-colors duration-500 ${selected ? "border-gold" : "border-sand/35 hover:border-gold/70"}`}
       onMouseMove={onSelect}
       onFocus={onSelect}
     >
@@ -20,7 +20,7 @@ export function ManufacturerCard({
         aria-label={`Izdvoji: ${m.name}`}
         aria-pressed={selected}
         onClick={onSelect}
-        className="flex h-[88px] w-full items-center justify-center bg-white px-3 py-4"
+        className="flex h-[100px] w-full items-center justify-center bg-ivory px-3 py-4"
       >
         <span
           className="relative block max-w-full overflow-hidden"
@@ -42,26 +42,40 @@ export function ManufacturerCard({
       <a
         href={m.href}
         aria-label={`Pogledajte ponudu: ${m.name}`}
-        className="block overflow-hidden bg-white"
+        className="block overflow-hidden bg-ivory"
       >
         <img
           src={m.image}
           alt={m.alt}
-          width={350}
-          height={350}
+          width={768}
+          height={512}
           loading="lazy"
           decoding="async"
-          className={`h-[220px] w-full transition-transform duration-500 group-hover:scale-[1.025] motion-reduce:transform-none ${m.photographic ? "object-cover" : "object-contain p-3"}`}
+          data-house-photo
+          className="h-[160px] w-full object-cover transition-transform duration-700 group-hover:scale-[1.035] motion-reduce:transform-none"
         />
       </a>
       <div className="flex flex-1 flex-col px-5 pb-5 pt-4">
         <p className="text-[13px] uppercase tracking-[.13em] text-espresso/65">
+          <span aria-hidden="true" className="mr-2 text-base">
+            {
+              (
+                {
+                  Nemačka: "🇩🇪",
+                  Švajcarska: "🇨🇭",
+                  Austrija: "🇦🇹",
+                  "Velika Britanija": "🇬🇧",
+                  SAD: "🇺🇸",
+                } as Record<string, string>
+              )[m.country]
+            }
+          </span>
           {m.country}
         </p>
         <h3 className="mt-2 font-editorial text-[26px] leading-tight">
           {m.name}
         </h3>
-        <p className="mb-5 mt-3 text-[15px] leading-relaxed text-espresso/80">
+        <p className="mb-4 mt-2 text-[15px] leading-relaxed text-espresso/80">
           {m.description}
         </p>
         <a

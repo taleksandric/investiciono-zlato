@@ -196,3 +196,19 @@ Original manufacturer logos are copied unchanged from the existing homepage. CSS
 - **Valcambi** — collection: https://investiciono-zlato.rs/brend/valcambi; logo: https://investiciono-zlato.rs/media/amasty/shopby/option_images/slider/logo-valcambi-sa-1.webp; photo: https://investiciono-zlato.rs/media/catalog/product/cache/6d3a5fe610d2cbee1e55df8c77d0f7b1/i/m/img-s-6_2.png; local assets: `public/images/manufacturers/valcambi-logo.webp`, `public/images/manufacturers/valcambi-product.webp`.
 
 Heimerle + Meule collection had no listed products at review. Its official homepage photograph illustrates the manufacturer’s own product range, not an assertion of local stock. Official-photo reuse permission for production has not been established; obtain approval or replace with a client-supplied photograph before launch. Existing-site asset ownership/usage remains with the client and respective brands.
+
+## Manufacturer editorial redesign (2026-11-30)
+Created with the built-in imagegen tool, not CLI. Nine locally saved optimized WebP assets in `public/images/manufacturers/*-editorial.webp`; original logo files unchanged. These are AI editorial interpretations, not facility photographs or sale-item packshots. Reference markings visually compared; minor rendering differences remain inherent to illustration. Do not reuse as commerce images.
+
+Prompt set (shared): photorealistic luxury editorial landscape 1536×1024, reference product preserved with exact markings/packaging, naturally grounded, warm ivory limestone/champagne/espresso grading, directional sunlight, photographic depth, no silver, no added captions/logos/serials, no white studio box, no invented facility. Distinct scene directions:
+- c_hafner: original packaged 100g on limestone bench, sunlit plaster atelier, diagonal light. Reference `/images/products/gold-100g.png`.
+- argor_heraeus: original black 100g assay card on brushed bronze and espresso stone, distant window reflection. Reference existing argor_heraeus-product.webp.
+- munze_osterreich: original Philharmonic organ-side coin on warm engraving worktable, raking light, blurred tools. Reference existing munze_osterreich-product.webp.
+- the_royal_mint: original packaged Britannia on limestone ledge, softly blurred carved arch. Reference existing the_royal_mint-product.webp.
+- valcambi: 10g bar diagonally in a shallow limestone recess and brushed bronze. Reference https://valcambi.com/wp-content/uploads/2024/08/2_MintedBars_10g_Au_9999_Front.jpg .
+- heraeus: 100g bar on espresso stone beside warm sand jeweller cloth. Reference https://azweust1ieh606.blob.core.windows.net/azweusc1wjo540/media/f1/e3/24/1730795035/87892100-au-100g-minted-front.png .
+- heimerle_meule: complete original gold UnityBar tray grid on travertine workbench, warm manufacturing still life. Reference official Unity products page image `heimerle-meule_investment-products_unity-bar.jpg`.
+- engelhard: vintage gold bar diagonally on patinated bronze with blurred archival paper and limestone window shadows. Reference https://www.images-apmex.com/images/products/1-oz-gold-bar-engelhard-e-logo-in-assay-card_63942_Rev.jpg .
+- architecture: wide sunlit ivory limestone interior, calm left 60%, macro cropped unmarked gold bevel nestled upper-right in travertine, no invented markings, no gradients or floating product. Display at 65% opacity over ivory to maintain copy contrast.
+
+Official/dealer images were used as visual references only; original downloaded reference files are temporary and not newly redistributed as standalone assets. Generated scenes carry no assertion of affiliation, certification, stock or manufacturing location.
