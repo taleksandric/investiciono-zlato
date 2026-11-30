@@ -1,3 +1,4 @@
+import { GoldThroughTheAges } from "./components/home/GoldThroughTheAges";
 import { Manufacturers } from "./components/home/Manufacturers";
 import { WhyInvestInGold } from "./components/home/WhyInvestInGold";
 import { InvestmentBuilder } from "./components/home/InvestmentBuilder";
@@ -150,6 +151,7 @@ export function App() {
         />
         <WhyInvestInGold />
         <Manufacturers />
+        <GoldThroughTheAges />
       </main>
       <footer className="flex flex-wrap justify-between gap-3 bg-ivory px-6 pb-6 text-xs text-espresso/60 md:px-12 xl:px-20">
         <span>© Zlatni Standard</span>

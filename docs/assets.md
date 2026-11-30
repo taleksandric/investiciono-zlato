@@ -218,3 +218,16 @@ Official/dealer images were used as visual references only; original downloaded 
 - `*-logo-transparent.webp`: non-generative alpha-only removal of exterior near-white backgrounds from authentic original logos. Lossless WebP, original dimensions and foreground colors retained; original logo files unchanged. No AI logo recreation.
 - `public/images/flags/{de,ch,at,gb,us}.svg`: https://github.com/lipis/flag-icons/tree/main/flags/4x3 ; MIT license stored alongside.
 - `public/images/manufacturers/engelhard-craftsmanship.webp`: built-in imagegen, generic editorial craft illustration, not an Engelhard product or facility. Prompt: “Photorealistic neutral editorial craftsmanship still life, landscape 1536x1024. Close view of traditional wooden-handled engraving tools and a brass jeweller's loupe resting on warm sand linen on an understated workbench. Warm natural light, restrained espresso and ivory palette, shallow photographic depth. No bullion, no coins, no gold or silver products, no branding, no lettering, no people, no factory or headquarters. This is an anonymous craftsmanship illustration for a manufacturer heritage card. Nothing presented for sale. No decorative architecture.”
+
+## Gold through the ages (2026-12-01)
+
+Five new imagegen editorial master scenes; fifteen optimized local WebP derivatives in `public/images/history/{ancient,roman,medieval,modern-era,contemporary}/`. Each scene provides desktop macro (1440×960), support (1200×700), and mobile (720×600) intentional crops. Combined 1,940,974 bytes. The same coherent scene supports macro and lower photo roles as authorized in the brief.
+
+Shared generation direction: photorealistic 3:2 private museum, warm grazing light, espresso shadows, tactile worn gold, centered object suitable for mobile crop, no UI/text overlays, no vault/travertine/particles; preserve referenced designs and inscriptions, invent no serials. Scene prompts:
+- Ancient: plain hammered gold collar and beads on brown linen/basalt; technique-inspired interpretation, not an identified Egyptian artifact.
+- Roman: Augustus aureus with verified profile/AVGVSTVS and Victory/bull reverse, grounded on worn basalt. Reference: NYU ISAW/BnF I,977, 19 BCE.
+- Medieval: Florence lily/John the Baptist florins in an aged walnut/linen tray; Bundesbank 1318/1319 reference.
+- Modern: George III 1817 sovereign against a closed unmarked leather folio, Royal Mint Museum reference; folio is a staging prop.
+- Contemporary: single intact C. Hafner 100g package on dark walnut/suede, based on original local `products/gold-100g.png`, with no additional invented marks.
+
+Full source URLs, attribution and illustration limitations: `docs/gold-history-sources.md`. Generated scenes are not original commerce photography or authenticated museum-object images. Reference originals remain outside the repository; no reuse license is asserted for them.

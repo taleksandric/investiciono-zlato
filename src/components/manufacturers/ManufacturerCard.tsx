@@ -56,16 +56,16 @@ export function ManufacturerCard({
         />
       </a>
       <div className="flex flex-1 flex-col px-5 pb-5 pt-4">
-        <p className="text-[13px] uppercase tracking-[.13em] text-espresso/65">
+        <p className="flex min-h-4 items-center gap-2 text-[12px] leading-none uppercase tracking-[.1em] text-espresso/65">
           <img
             src={`/images/flags/${({ Nemačka: "de", Švajcarska: "ch", Austrija: "at", "Velika Britanija": "gb", SAD: "us" } as Record<string, string>)[m.country]}.svg`}
             alt=""
             aria-hidden="true"
             width={22}
             height={16}
-            className="mr-2 inline-block h-4 w-[22px] object-contain align-middle"
+            className="block h-4 w-[22px] shrink-0 object-contain"
           />
-          {m.country}
+          <span className="relative top-px">{m.country}</span>
         </p>
         <h3 className="mt-2 font-editorial text-[24px] leading-tight">
           {m.name}
