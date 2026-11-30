@@ -212,3 +212,9 @@ Prompt set (shared): photorealistic luxury editorial landscape 1536×1024, refer
 - architecture: wide sunlit ivory limestone interior, calm left 60%, macro cropped unmarked gold bevel nestled upper-right in travertine, no invented markings, no gradients or floating product. Display at 65% opacity over ivory to maintain copy contrast.
 
 Official/dealer images were used as visual references only; original downloaded reference files are temporary and not newly redistributed as standalone assets. Generated scenes carry no assertion of affiliation, certification, stock or manufacturing location.
+
+## Final manufacturer refinement
+- Section architecture photo is no longer referenced or loaded; retained source asset only as history.
+- `*-logo-transparent.webp`: non-generative alpha-only removal of exterior near-white backgrounds from authentic original logos. Lossless WebP, original dimensions and foreground colors retained; original logo files unchanged. No AI logo recreation.
+- `public/images/flags/{de,ch,at,gb,us}.svg`: https://github.com/lipis/flag-icons/tree/main/flags/4x3 ; MIT license stored alongside.
+- `public/images/manufacturers/engelhard-craftsmanship.webp`: built-in imagegen, generic editorial craft illustration, not an Engelhard product or facility. Prompt: “Photorealistic neutral editorial craftsmanship still life, landscape 1536x1024. Close view of traditional wooden-handled engraving tools and a brass jeweller's loupe resting on warm sand linen on an understated workbench. Warm natural light, restrained espresso and ivory palette, shallow photographic depth. No bullion, no coins, no gold or silver products, no branding, no lettering, no people, no factory or headquarters. This is an anonymous craftsmanship illustration for a manufacturer heritage card. Nothing presented for sale. No decorative architecture.”

@@ -39,19 +39,10 @@ export function Manufacturers() {
       ref={root}
       id="manufacturers"
       aria-labelledby="manufacturers-title"
-      className="relative isolate overflow-hidden bg-ivory px-6 py-12 text-espresso md:px-12 lg:py-16 xl:px-20"
+      className="overflow-hidden bg-ivory px-6 py-12 text-espresso md:px-12 lg:py-16 xl:px-20"
     >
-      <img
-        src="/images/manufacturers/architecture-editorial.webp"
-        alt=""
-        aria-hidden="true"
-        loading="lazy"
-        width={2400}
-        height={1200}
-        className="pointer-events-none absolute inset-0 -z-10 h-full w-full opacity-65 object-cover object-left lg:object-center"
-      />
       <div className="mx-auto max-w-[1800px]">
-        <div className="max-w-[780px] lg:max-w-[58%]">
+        <div className="w-full">
           <header>
             <p className="mb-4 text-xs uppercase tracking-[.2em]">
               Proizvođači i rafinerije
@@ -63,7 +54,9 @@ export function Manufacturers() {
                 className="font-editorial text-[42px] leading-[1.02] tracking-[-.02em] md:text-[54px] xl:text-[60px]"
               >
                 Provereni brendovi{" "}
-                <em className="font-normal text-[#8F6B31]">investicionog zlata</em>
+                <em className="font-normal text-[#8F6B31]">
+                  investicionog zlata
+                </em>
               </h2>
             </div>
             <p
@@ -76,7 +69,7 @@ export function Manufacturers() {
             </p>
           </header>
         </div>
-        <div className="mb-5 mt-5 flex items-center justify-end gap-4">
+        <div className="mb-4 mt-3 flex items-center justify-end gap-4">
           <div className="flex shrink-0 gap-2">
             <button
               aria-label="Prethodni proizvođači"
@@ -86,7 +79,7 @@ export function Manufacturers() {
                 gallery.current &&
                 moveManufacturerGallery(gallery.current, -1, reduced)
               }
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-gold text-espresso transition-colors hover:bg-ivory disabled:cursor-default disabled:opacity-30"
+              className="flex h-12 w-12 items-center justify-center border border-espresso bg-espresso text-ivory transition-colors hover:border-gold hover:bg-gold hover:text-vault disabled:cursor-default disabled:border-espresso/30 disabled:bg-sand/25 disabled:text-espresso/60"
             >
               <ArrowLeft size={20} />
             </button>
@@ -98,7 +91,7 @@ export function Manufacturers() {
                 gallery.current &&
                 moveManufacturerGallery(gallery.current, 1, reduced)
               }
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-gold bg-gold text-ivory transition-colors hover:bg-espresso disabled:cursor-default disabled:opacity-30"
+              className="flex h-12 w-12 items-center justify-center border border-espresso bg-espresso text-ivory transition-colors hover:border-gold hover:bg-gold hover:text-vault disabled:cursor-default disabled:border-espresso/30 disabled:bg-sand/25 disabled:text-espresso/60"
             >
               <ArrowRight size={20} />
             </button>
