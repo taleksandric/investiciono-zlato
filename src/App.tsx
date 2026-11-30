@@ -1,3 +1,4 @@
+import { WhyInvestInGold } from "./components/home/WhyInvestInGold";
 import { InvestmentBuilder } from "./components/home/InvestmentBuilder";
 import { CustomizeInvestmentDrawer } from "./components/investment/CustomizeInvestmentDrawer";
 import { useInvestmentPlan } from "./hooks/useInvestmentPlan";
@@ -148,6 +149,7 @@ export function App() {
           onCustomize={() => setOverlay("customize")}
           onAdd={addCombination}
         />
+        <WhyInvestInGold />
       </main>
       <footer className="flex flex-wrap justify-between gap-3 bg-ivory px-6 pb-6 text-xs text-espresso/60 md:px-12 xl:px-20">
         <span>© Zlatni Standard</span>

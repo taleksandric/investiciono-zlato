@@ -96,3 +96,8 @@ This is a React/Vite/TypeScript interactive frontend design prototype, later man
 - Preference cards require Lucide Layers, Scale and Coins (32–36px), readable titles/descriptions, gold selection border and check indicator. Preserve native radio semantics without default visible radio controls.
 - Typography targets: editorial headline 56–64px, supporting copy 16–18px, budget 48–56px, preferences 16/14px, product names 18–20px, line prices 20–24px, main metrics 34–40px, readable secondary metrics. Never shrink every element to solve layout.
 - Espresso summary with Wallet/Scale icons and prominent investment/pure-gold metrics; Warm Sand shopping-bag CTA at least 52–56px tall. Maintain accurate immediate values and reduced-motion-aware product entry, exit and rearrangement.
+
+## Why invest in gold editorial
+- WhyInvestInGold follows Investment Builder; no subsequent sections without a request. Keep H8 and P20–P22 verbatim until owner approval of corrections. Absolute source claims remain flagged for client review, never verified new promises.
+- Keep the complete vertical text introduction beside the warm human-focused editorial image; no benefits grid or hidden SEO accordion. AI artwork is an illustration, never commerce photography.
+- Preserve the quiet curtain reveal and restrained contained parallax, cleanup and reduced-motion behavior. P29–P32 remain mapped to the future value-preservation educational section.
