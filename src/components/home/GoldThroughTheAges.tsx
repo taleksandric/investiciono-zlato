@@ -94,7 +94,7 @@ export function GoldThroughTheAges() {
             Preskočite istorijski pregled <ArrowDown size={16} />
           </a>
         </div>
-        <div data-history-stage className="relative bg-vault">
+        <div data-history-stage className="group/history relative bg-vault">
           <HistoricalTimeline />
           <div data-history-scenes>
             {goldHistory.map((period, index) => (

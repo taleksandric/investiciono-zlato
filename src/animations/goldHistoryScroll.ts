@@ -38,6 +38,7 @@ export function goldHistoryScroll(root: HTMLElement) {
   let pinned: ScrollTrigger | undefined;
   let reduced = false;
   let desktop = false;
+  let cinematic = false;
   const hydrate = (node: Element | undefined) => {
     if (!node) return;
     const nodes = [node, ...node.querySelectorAll("[data-src], [data-srcset]")];
@@ -68,13 +69,15 @@ export function goldHistoryScroll(root: HTMLElement) {
       if (i === index) button.setAttribute("aria-current", "step");
       else button.removeAttribute("aria-current");
     });
-    if (desktop)
+    if (cinematic)
       scenes.forEach((scene, i) => {
         scene.inert = i !== index;
         scene.setAttribute("aria-hidden", String(i !== index));
       });
-    else {
+    if (!cinematic) {
       progress.style.transform = `scaleX(${index / (scenes.length - 1)})`;
+    }
+    if (!desktop) {
       const button = buttons[index];
       navScroll.scrollTo({
         left: Math.max(
@@ -93,7 +96,7 @@ export function goldHistoryScroll(root: HTMLElement) {
         if (entry.isIntersecting) {
           approaching = true;
           if (
-            !desktop ||
+            !cinematic ||
             Number((entry.target as HTMLElement).dataset.historyScene) <=
               current + 1
           )
@@ -122,14 +125,41 @@ export function goldHistoryScroll(root: HTMLElement) {
     {
       wide: "(min-width: 1024px) and (min-height: 720px)",
       all: "all",
+      mobile: "(max-width: 1023px) and (min-height: 660px)",
       reduce: "(prefers-reduced-motion: reduce)",
     },
     (context) => {
       reduced = !!context.conditions?.reduce;
       desktop = !!context.conditions?.wide && !reduced;
+      cinematic = desktop || (!!context.conditions?.mobile && !reduced);
+      stage.dataset.mode =
+        cinematic && !desktop ? "mobile" : desktop ? "desktop" : "flow";
+      const sizeMobile = () => {
+        const height = Math.max(
+          0,
+          window.innerHeight - headerHeight() - nav.offsetHeight - 16,
+        );
+        stage.style.setProperty("--history-scene-height", `${height}px`);
+        const textHeight = Math.max(
+          ...scenes.map(
+            (scene) =>
+              scene
+                .querySelector("[data-history-copy]")!
+                .getBoundingClientRect().height,
+          ),
+        );
+        stage.style.setProperty(
+          "--history-photo-height",
+          `${Math.max(160, height - textHeight + 40)}px`,
+        );
+      };
+      if (cinematic && !desktop) sizeMobile();
       current = -1;
       syncHeader();
-      const refreshHeader = () => syncHeader();
+      const refreshHeader = () => {
+        syncHeader();
+        if (cinematic && !desktop) sizeMobile();
+      };
       ScrollTrigger.addEventListener("refreshInit", refreshHeader);
       if (!reduced) {
         gsap
@@ -152,7 +182,7 @@ export function goldHistoryScroll(root: HTMLElement) {
             0.1,
           );
       }
-      if (desktop) {
+      if (cinematic) {
         sceneGrid.classList.add("grid");
         scenes.forEach((scene) => {
           scene.classList.add("col-start-1", "row-start-1");
@@ -165,7 +195,8 @@ export function goldHistoryScroll(root: HTMLElement) {
           scrollTrigger: {
             trigger: stage,
             start: () => `top ${headerHeight()}px`,
-            end: () => `+=${Math.round(window.innerHeight * 2.2)}`,
+            end: () =>
+              `+=${Math.round(window.innerHeight * (desktop ? 2.2 : 2.4))}`,
             pin: stage,
             scrub: true,
             invalidateOnRefresh: true,
@@ -248,6 +279,9 @@ export function goldHistoryScroll(root: HTMLElement) {
       }
       return () => {
         pinned = undefined;
+        delete stage.dataset.mode;
+        stage.style.removeProperty("--history-scene-height");
+        stage.style.removeProperty("--history-photo-height");
         ScrollTrigger.removeEventListener("refreshInit", refreshHeader);
         sceneGrid.classList.remove("grid");
         scenes.forEach((scene) => {

@@ -4,16 +4,16 @@ export function HistoricalTimeline() {
     <nav
       aria-label="Zlato kroz istorijske periode"
       data-history-nav
-      className="sticky top-[var(--history-header,110px)] z-20 bg-vault py-4 lg:py-6"
+      className="sticky top-[var(--history-header,110px)] z-20 bg-vault py-4 lg:py-6 group-data-[mode=mobile]/history:py-2"
     >
       <div
         data-history-nav-scroll
         className="overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
-        <div className="relative grid min-w-[740px] grid-cols-5 gap-3 pb-5 lg:min-w-0">
+        <div className="relative grid min-w-[740px] grid-cols-5 gap-3 pb-5 lg:min-w-0 group-data-[mode=mobile]/history:pb-3">
           <div
             aria-hidden="true"
-            className="absolute bottom-[26px] left-[10%] right-[10%] h-px bg-sand/30"
+            className="absolute bottom-[26px] group-data-[mode=mobile]/history:bottom-[18px] left-[10%] right-[10%] h-px bg-sand/30"
           >
             <div
               data-history-progress
@@ -27,7 +27,7 @@ export function HistoricalTimeline() {
               data-history-target={index}
               aria-controls={`history-${period.id}`}
               aria-current={index === 0 ? "step" : undefined}
-              className="group relative flex min-h-[62px] flex-col items-center justify-between gap-4 px-2 text-center text-[15px] leading-snug text-ivory/80 transition-colors aria-[current=step]:text-gold motion-reduce:transition-none lg:text-[16px]"
+              className="group relative flex min-h-[62px] flex-col items-center justify-between gap-4 px-2 text-center text-[15px] leading-snug text-ivory/80 transition-colors aria-[current=step]:text-gold motion-reduce:transition-none lg:text-[16px] group-data-[mode=mobile]/history:min-h-[50px] group-data-[mode=mobile]/history:text-[14px] group-data-[mode=mobile]/history:gap-2"
             >
               <span className="max-w-[210px]">{period.label}</span>
               <span
