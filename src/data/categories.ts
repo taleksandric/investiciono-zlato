@@ -55,12 +55,12 @@ export const platesCategory: Category = {
     .children!.map((c, index) => ({
       ...c,
       image: [
-        "/images/category/catalog-0.webp",
-        "/images/category/catalog-2.webp",
-        "/images/category/catalog-4.webp",
-        "/images/category/catalog-9.webp",
-        "/images/category/catalog-11.webp",
-        "/images/category/weight-20g.webp",
+        "/images/category/weights/0-5g.svg",
+        "/images/category/weights/1g.svg",
+        "/images/category/weights/2g.svg",
+        "/images/category/weights/5g.svg",
+        "/images/category/weights/10g.svg",
+        "/images/category/weights/20g.svg",
       ][index],
       href: "https://investiciono-zlato.rs" + c.href,
     })),
