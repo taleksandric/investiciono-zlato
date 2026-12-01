@@ -1,3 +1,4 @@
+import { commerceProducts } from "../../data/categories";
 import { useState } from "react";
 import { ArrowRight, ArrowUpRight, Minus, Plus, Trash2 } from "lucide-react";
 import { products, formatPrice, priceSnapshotDate } from "../../data/products";
@@ -12,8 +13,8 @@ export function MiniCart({
   setQuantity: (id: string, n: number) => void;
 }) {
   const [stage, setStage] = useState<"cart" | "review" | "checkout">("cart");
-  const entries = products.filter((p) => cart[p.id] > 0);
-  const subtotal = cartSubtotal(products, cart);
+  const entries = commerceProducts.filter((p) => cart[p.id] > 0);
+  const subtotal = cartSubtotal(commerceProducts, cart);
   return (
     <>
       {entries.length === 0 ? (
@@ -111,8 +112,8 @@ export function MiniCart({
             >
               <h3 className="font-editorial text-3xl">Pregled kupovine</h3>
               <p className="mt-3 text-sm leading-relaxed">
-                Porudžbina nije poslata i naplata
-                nije omogućena. Za kupovinu i važeće cene kontaktirajte naš tim.
+                Porudžbina nije poslata i naplata nije omogućena. Za kupovinu i
+                važeće cene kontaktirajte naš tim.
               </p>
               <a
                 href={url("/contact")}
@@ -167,6 +168,9 @@ export function MiniCart({
                   </div>
                   <p className="mt-1 text-xs text-espresso/60">
                     {p.weight} · {formatPrice(unitPrice(p, cart[p.id]))} / kom.
+                    <span className="mt-1 block text-xs">
+                      Snimak: {p.snapshotDate ?? priceSnapshotDate}
+                    </span>
                   </p>
                   <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-center border border-gold/30">
@@ -214,8 +218,7 @@ export function MiniCart({
               </span>
             </div>
             <p className="mb-6 text-xs leading-relaxed text-espresso/60">
-              Troškovi isporuke nisu uključeni. Cene su snimak
-              kataloga.
+              Troškovi isporuke nisu uključeni. Cene su snimak kataloga.
             </p>
             <button
               onClick={() => setStage("checkout")}
@@ -238,7 +241,15 @@ export function MiniCart({
           Podrška pri izboru · Beograd, Novi Sad i Niš
         </p>
         <p className="mt-2">
-          Cene iz kataloga od {priceSnapshotDate} · bez naplate
+          Cene iz kataloga:{" "}
+          {entries.length
+            ? [
+                ...new Set(
+                  entries.map((p) => p.snapshotDate ?? priceSnapshotDate),
+                ),
+              ].join(" / ")
+            : priceSnapshotDate}{" "}
+          · bez naplate
         </p>
       </div>
     </>

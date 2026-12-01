@@ -16,6 +16,7 @@ import { SearchOverlay } from "../navigation/SearchOverlay";
 import { MiniCart } from "../products/MiniCart";
 import { url } from "../../data/navigation";
 export type Overlay =
+  | "filters"
   | "menu"
   | "search"
   | "account"
@@ -27,6 +28,7 @@ export type Overlay =
   | null;
 type Mega = "gold" | "silver" | "more" | null;
 export function Header({
+  solid = false,
   onObstructed,
   cart,
   quantity,
@@ -34,6 +36,7 @@ export function Header({
   setOverlay,
   commerceContent,
 }: {
+  solid?: boolean;
   onObstructed: (v: boolean) => void;
   cart: Record<string, number>;
   quantity: (id: string, n: number) => void;
@@ -87,6 +90,19 @@ export function Header({
     };
   }, [mega]);
   useEffect(() => () => clearTimeout(closeTimer.current), []);
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const resize = () =>
+      document.documentElement.style.setProperty(
+        "--header-height",
+        `${el.getBoundingClientRect().height}px`,
+      );
+    const observer = new ResizeObserver(resize);
+    observer.observe(el);
+    resize();
+    return () => observer.disconnect();
+  }, []);
   const megaButton = (kind: NonNullable<Mega>, label: string) => (
     <button
       aria-expanded={mega === kind}
@@ -123,7 +139,7 @@ export function Header({
       )}
       <header
         ref={root}
-        className={`fixed inset-x-0 top-0 z-40 transition-colors duration-500 ${scrolled || mega ? "bg-espresso" : "bg-gradient-to-b from-vault/70 to-transparent"}`}
+        className={`fixed inset-x-0 top-0 z-40 transition-colors duration-500 ${solid || scrolled || mega ? "bg-espresso" : "bg-gradient-to-b from-vault/70 to-transparent"}`}
         onMouseEnter={() => clearTimeout(closeTimer.current)}
         onMouseLeave={() => {
           closeTimer.current = setTimeout(() => {
@@ -228,7 +244,9 @@ export function Header({
       </header>
       {overlay && (
         <Panel
+          filtering={overlay === "filters"}
           compact={
+            overlay === "filters" ||
             overlay === "quick" ||
             overlay === "customize" ||
             overlay === "consultation"
@@ -237,6 +255,7 @@ export function Header({
           navigation={overlay === "menu"}
           title={
             {
+              filters: "Filteri",
               menu: "Istražite Zlatni Standard",
               search: "Pronađite svoju vrednost",
               account: "Dobro došli.",
@@ -252,7 +271,8 @@ export function Header({
           returnFocus={opener.current}
           wide={overlay === "search" || overlay === "compare"}
         >
-          {(overlay === "consultation" ||
+          {(overlay === "filters" ||
+            overlay === "consultation" ||
             overlay === "quick" ||
             overlay === "compare" ||
             overlay === "customize") &&

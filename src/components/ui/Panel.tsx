@@ -10,7 +10,9 @@ export function Panel({
   navigation = false,
   compact = false,
   consultation = false,
+  filtering = false,
 }: {
+  filtering?: boolean;
   consultation?: boolean;
   navigation?: boolean;
   compact?: boolean;
@@ -86,7 +88,7 @@ export function Panel({
       onClick={(e) => {
         if (e.target === e.currentTarget) close();
       }}
-      className={`commerce-panel fixed inset-y-0 ${navigation ? "left-0 right-auto" : "right-0 left-auto"} m-0 h-dvh max-h-none w-full max-w-none bg-transparent p-0 ${navigation ? "text-ivory" : "text-espresso"} backdrop:bg-vault/65 ${wide ? "md:max-w-3xl" : compact ? "sm:max-w-[580px]" : "sm:max-w-[520px]"}`}
+      className={`commerce-panel fixed inset-y-0 ${navigation ? "left-0 right-auto" : "right-0 left-auto"} m-0 h-dvh max-h-none w-full max-w-none bg-transparent p-0 ${navigation ? "text-ivory" : "text-espresso"} backdrop:bg-vault/65 ${filtering ? "sm:max-w-[480px]" : wide ? "md:max-w-3xl" : compact ? "sm:max-w-[580px]" : "sm:max-w-[520px]"}`}
     >
       <div
         className={`flex min-h-full flex-col px-6 pt-5 md:px-9 md:pt-7 ${compact ? "h-full" : "pb-6 md:pb-8"} ${navigation ? "bg-vault" : "bg-porcelain"}`}

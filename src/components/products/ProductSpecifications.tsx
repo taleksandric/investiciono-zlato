@@ -9,19 +9,27 @@ export function ProductSpecifications({ product: p }: { product: Product }) {
           "Čisto zlato",
           pureGoldWeight(p)?.toLocaleString("sr-Latn-RS", {
             maximumFractionDigits: 5,
-          }) + " g",
+          })
+            ? pureGoldWeight(p)!.toLocaleString("sr-Latn-RS", {
+                maximumFractionDigits: 5,
+              }) + " g"
+            : null,
         ],
         [
           "Finoća",
-          ((p.purity ?? 0) * 1000).toLocaleString("sr-Latn-RS") + "/1000",
+          p.purity
+            ? (p.purity * 1000).toLocaleString("sr-Latn-RS") + "/1000"
+            : null,
         ],
         ["Zemlja porekla", p.country],
-      ].map(([label, value]) => (
-        <div key={label}>
-          <dt className="text-xs text-espresso/60">{label}</dt>
-          <dd className="mt-1">{value}</dd>
-        </div>
-      ))}
+      ]
+        .filter(([, value]) => value)
+        .map(([label, value]) => (
+          <div key={label}>
+            <dt className="text-xs text-espresso/60">{label}</dt>
+            <dd className="mt-1">{value}</dd>
+          </div>
+        ))}
     </dl>
   );
 }

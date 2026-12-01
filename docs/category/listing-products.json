@@ -1,0 +1,1264 @@
+[
+  {
+    "name": "C. Hafner Zlatna pločica 0.5 grama",
+    "href": "https://investiciono-zlato.rs/zlatna-poluga-0-5g.html",
+    "imageSource": "https://investiciono-zlato.rs/media/catalog/product/cache/6d3a5fe610d2cbee1e55df8c77d0f7b1/c/h/chafner-0-5g-front-card_2.png",
+    "price": 8140.02,
+    "available": true,
+    "configuration": {
+      "attributes": {
+        "170": {
+          "id": "170",
+          "code": "type_of_product",
+          "label": "Izabrana cena",
+          "options": [
+            {
+              "id": "60",
+              "label": "Lager cena",
+              "products": [
+                "189"
+              ]
+            },
+            {
+              "id": "61",
+              "label": "Avansna cena",
+              "products": [
+                "190"
+              ]
+            }
+          ],
+          "position": "0"
+        }
+      },
+      "template": "<%- data.price %>  din",
+      "currencyFormat": "%s  din",
+      "optionPrices": {
+        "189": {
+          "baseOldPrice": {
+            "amount": 8140.02
+          },
+          "oldPrice": {
+            "amount": 8140.02
+          },
+          "basePrice": {
+            "amount": 8140.02
+          },
+          "finalPrice": {
+            "amount": 8140.02
+          },
+          "tierPrices": [],
+          "msrpPrice": {
+            "amount": 0
+          }
+        },
+        "190": {
+          "baseOldPrice": {
+            "amount": 7814.42
+          },
+          "oldPrice": {
+            "amount": 7814.42
+          },
+          "basePrice": {
+            "amount": 7814.42
+          },
+          "finalPrice": {
+            "amount": 7814.42
+          },
+          "tierPrices": [],
+          "msrpPrice": {
+            "amount": 0
+          }
+        }
+      },
+      "priceFormat": {
+        "pattern": "%s  din",
+        "precision": 0,
+        "requiredPrecision": 0,
+        "decimalSymbol": ",",
+        "groupSymbol": ".",
+        "groupLength": 3,
+        "integerRequired": true
+      },
+      "prices": {
+        "baseOldPrice": {
+          "amount": 7814.42
+        },
+        "oldPrice": {
+          "amount": 7814.42
+        },
+        "basePrice": {
+          "amount": 6512.0166656667
+        },
+        "finalPrice": {
+          "amount": 7814.42
+        }
+      },
+      "productId": "191",
+      "chooseText": "Izaberite...",
+      "images": [],
+      "index": {
+        "189": {
+          "170": "60"
+        },
+        "190": {
+          "170": "61"
+        }
+      },
+      "salable": {
+        "170": {
+          "60": [
+            "189"
+          ],
+          "61": [
+            "190"
+          ]
+        }
+      },
+      "canDisplayShowOutOfStockStatus": true,
+      "preSelectedGallery": [],
+      "channel": "website",
+      "salesChannelCode": "base",
+      "sku": {
+        "189": "CH05GS",
+        "190": "CH05GA"
+      }
+    }
+  },
+  {
+    "name": "Argor-Heraeus zlatna pločica 1 gram",
+    "href": "https://investiciono-zlato.rs/argor-heraeus-gold-bar-1g.html",
+    "imageSource": "https://investiciono-zlato.rs/media/catalog/product/cache/6d3a5fe610d2cbee1e55df8c77d0f7b1/1/g/1g_gold_argor-heraeus_front.jpg",
+    "price": 15559.73,
+    "available": false,
+    "configuration": {
+      "attributes": {
+        "170": {
+          "id": "170",
+          "code": "type_of_product",
+          "label": "Izabrana cena",
+          "options": [
+            {
+              "id": "60",
+              "label": "Lager cena",
+              "products": [
+                "89"
+              ]
+            },
+            {
+              "id": "61",
+              "label": "Avansna cena",
+              "products": [
+                "97"
+              ]
+            }
+          ],
+          "position": "0"
+        }
+      },
+      "template": "<%- data.price %>  din",
+      "currencyFormat": "%s  din",
+      "optionPrices": {
+        "89": {
+          "baseOldPrice": {
+            "amount": 15559.73
+          },
+          "oldPrice": {
+            "amount": 15559.73
+          },
+          "basePrice": {
+            "amount": 15559.73
+          },
+          "finalPrice": {
+            "amount": 15559.73
+          },
+          "tierPrices": [],
+          "msrpPrice": {
+            "amount": 0
+          }
+        },
+        "97": {
+          "baseOldPrice": {
+            "amount": 15052.9
+          },
+          "oldPrice": {
+            "amount": 15052.9
+          },
+          "basePrice": {
+            "amount": 15052.9
+          },
+          "finalPrice": {
+            "amount": 15052.9
+          },
+          "tierPrices": [],
+          "msrpPrice": {
+            "amount": 0
+          }
+        }
+      },
+      "priceFormat": {
+        "pattern": "%s  din",
+        "precision": 0,
+        "requiredPrecision": 0,
+        "decimalSymbol": ",",
+        "groupSymbol": ".",
+        "groupLength": 3,
+        "integerRequired": true
+      },
+      "prices": {
+        "baseOldPrice": {
+          "amount": 15052.9
+        },
+        "oldPrice": {
+          "amount": 15052.9
+        },
+        "basePrice": {
+          "amount": 12544.083332333
+        },
+        "finalPrice": {
+          "amount": 15052.9
+        }
+      },
+      "productId": "108",
+      "chooseText": "Izaberite...",
+      "images": [],
+      "index": {
+        "89": {
+          "170": "60"
+        },
+        "97": {
+          "170": "61"
+        }
+      },
+      "salable": {
+        "170": {
+          "61": [
+            "97"
+          ]
+        }
+      },
+      "canDisplayShowOutOfStockStatus": true,
+      "preSelectedGallery": [],
+      "channel": "website",
+      "salesChannelCode": "base",
+      "sku": {
+        "89": "AHGB1GS",
+        "97": "AHGB1GA"
+      }
+    }
+  },
+  {
+    "name": "C. Hafner Zlatna pločica 1 gram",
+    "href": "https://investiciono-zlato.rs/zlatna-poluga-1g.html",
+    "imageSource": "https://investiciono-zlato.rs/media/catalog/product/cache/6d3a5fe610d2cbee1e55df8c77d0f7b1/c/h/chaf_1g_feingoldbarren_vs_pk_druck_5_2.png",
+    "price": 15512.65,
+    "available": true,
+    "configuration": {
+      "attributes": {
+        "170": {
+          "id": "170",
+          "code": "type_of_product",
+          "label": "Izabrana cena",
+          "options": [
+            {
+              "id": "60",
+              "label": "Lager cena",
+              "products": [
+                "23"
+              ]
+            },
+            {
+              "id": "61",
+              "label": "Avansna cena",
+              "products": [
+                "24"
+              ]
+            }
+          ],
+          "position": "0"
+        }
+      },
+      "template": "<%- data.price %>  din",
+      "currencyFormat": "%s  din",
+      "optionPrices": {
+        "23": {
+          "baseOldPrice": {
+            "amount": 15512.65
+          },
+          "oldPrice": {
+            "amount": 15512.65
+          },
+          "basePrice": {
+            "amount": 15512.65
+          },
+          "finalPrice": {
+            "amount": 15512.65
+          },
+          "tierPrices": [],
+          "msrpPrice": {
+            "amount": 0
+          }
+        },
+        "24": {
+          "baseOldPrice": {
+            "amount": 15109.72
+          },
+          "oldPrice": {
+            "amount": 15109.72
+          },
+          "basePrice": {
+            "amount": 15109.72
+          },
+          "finalPrice": {
+            "amount": 15109.72
+          },
+          "tierPrices": [],
+          "msrpPrice": {
+            "amount": 0
+          }
+        }
+      },
+      "priceFormat": {
+        "pattern": "%s  din",
+        "precision": 0,
+        "requiredPrecision": 0,
+        "decimalSymbol": ",",
+        "groupSymbol": ".",
+        "groupLength": 3,
+        "integerRequired": true
+      },
+      "prices": {
+        "baseOldPrice": {
+          "amount": 15109.72
+        },
+        "oldPrice": {
+          "amount": 15109.72
+        },
+        "basePrice": {
+          "amount": 12591.433332333
+        },
+        "finalPrice": {
+          "amount": 15109.72
+        }
+      },
+      "productId": "69",
+      "chooseText": "Izaberite...",
+      "images": [],
+      "index": {
+        "23": {
+          "170": "60"
+        },
+        "24": {
+          "170": "61"
+        }
+      },
+      "salable": {
+        "170": {
+          "60": [
+            "23"
+          ],
+          "61": [
+            "24"
+          ]
+        }
+      },
+      "canDisplayShowOutOfStockStatus": true,
+      "preSelectedGallery": [],
+      "channel": "website",
+      "salesChannelCode": "base",
+      "sku": {
+        "23": "CHFG1GS",
+        "24": "CHFG1GA"
+      }
+    }
+  },
+  {
+    "name": "Argor-Heraeus zlatna pločica 2 grama",
+    "href": "https://investiciono-zlato.rs/argor-heraeus-gold-bar-2g.html",
+    "imageSource": "https://investiciono-zlato.rs/media/catalog/product/cache/6d3a5fe610d2cbee1e55df8c77d0f7b1/g/o/goldbarren_argor_heraeus_2g_front.jpg",
+    "price": 28864.06,
+    "available": false,
+    "configuration": {
+      "attributes": {
+        "170": {
+          "id": "170",
+          "code": "type_of_product",
+          "label": "Izabrana cena",
+          "options": [
+            {
+              "id": "60",
+              "label": "Lager cena",
+              "products": [
+                "90"
+              ]
+            },
+            {
+              "id": "61",
+              "label": "Avansna cena",
+              "products": [
+                "98"
+              ]
+            }
+          ],
+          "position": "0"
+        }
+      },
+      "template": "<%- data.price %>  din",
+      "currencyFormat": "%s  din",
+      "optionPrices": {
+        "90": {
+          "baseOldPrice": {
+            "amount": 28864.06
+          },
+          "oldPrice": {
+            "amount": 28864.06
+          },
+          "basePrice": {
+            "amount": 28864.06
+          },
+          "finalPrice": {
+            "amount": 28864.06
+          },
+          "tierPrices": [],
+          "msrpPrice": {
+            "amount": 0
+          }
+        },
+        "98": {
+          "baseOldPrice": {
+            "amount": 28635.99
+          },
+          "oldPrice": {
+            "amount": 28635.99
+          },
+          "basePrice": {
+            "amount": 28635.99
+          },
+          "finalPrice": {
+            "amount": 28635.99
+          },
+          "tierPrices": [],
+          "msrpPrice": {
+            "amount": 0
+          }
+        }
+      },
+      "priceFormat": {
+        "pattern": "%s  din",
+        "precision": 0,
+        "requiredPrecision": 0,
+        "decimalSymbol": ",",
+        "groupSymbol": ".",
+        "groupLength": 3,
+        "integerRequired": true
+      },
+      "prices": {
+        "baseOldPrice": {
+          "amount": 28635.99
+        },
+        "oldPrice": {
+          "amount": 28635.99
+        },
+        "basePrice": {
+          "amount": 23863.324999
+        },
+        "finalPrice": {
+          "amount": 28635.99
+        }
+      },
+      "productId": "109",
+      "chooseText": "Izaberite...",
+      "images": [],
+      "index": {
+        "90": {
+          "170": "60"
+        },
+        "98": {
+          "170": "61"
+        }
+      },
+      "salable": {
+        "170": {
+          "61": [
+            "98"
+          ]
+        }
+      },
+      "canDisplayShowOutOfStockStatus": true,
+      "preSelectedGallery": [],
+      "channel": "website",
+      "salesChannelCode": "base",
+      "sku": {
+        "90": "AHGB2GS",
+        "98": "AHGB2GA"
+      }
+    }
+  },
+  {
+    "name": "C. Hafner Zlatna pločica 2 grama",
+    "href": "https://investiciono-zlato.rs/zlatna-poluga-2g.html",
+    "imageSource": "https://investiciono-zlato.rs/media/catalog/product/cache/6d3a5fe610d2cbee1e55df8c77d0f7b1/c/h/chaf_2g_feingoldbarren_vs_pk_druck_5_2.png",
+    "price": 29005.62,
+    "available": true,
+    "configuration": {
+      "attributes": {
+        "170": {
+          "id": "170",
+          "code": "type_of_product",
+          "label": "Izabrana cena",
+          "options": [
+            {
+              "id": "60",
+              "label": "Lager cena",
+              "products": [
+                "25"
+              ]
+            },
+            {
+              "id": "61",
+              "label": "Avansna cena",
+              "products": [
+                "26"
+              ]
+            }
+          ],
+          "position": "0"
+        }
+      },
+      "template": "<%- data.price %>  din",
+      "currencyFormat": "%s  din",
+      "optionPrices": {
+        "25": {
+          "baseOldPrice": {
+            "amount": 29005.62
+          },
+          "oldPrice": {
+            "amount": 29005.62
+          },
+          "basePrice": {
+            "amount": 29005.62
+          },
+          "finalPrice": {
+            "amount": 29005.62
+          },
+          "tierPrices": [],
+          "msrpPrice": {
+            "amount": 0
+          }
+        },
+        "26": {
+          "baseOldPrice": {
+            "amount": 28690.63
+          },
+          "oldPrice": {
+            "amount": 28690.63
+          },
+          "basePrice": {
+            "amount": 28690.63
+          },
+          "finalPrice": {
+            "amount": 28690.63
+          },
+          "tierPrices": [],
+          "msrpPrice": {
+            "amount": 0
+          }
+        }
+      },
+      "priceFormat": {
+        "pattern": "%s  din",
+        "precision": 0,
+        "requiredPrecision": 0,
+        "decimalSymbol": ",",
+        "groupSymbol": ".",
+        "groupLength": 3,
+        "integerRequired": true
+      },
+      "prices": {
+        "baseOldPrice": {
+          "amount": 28690.63
+        },
+        "oldPrice": {
+          "amount": 28690.63
+        },
+        "basePrice": {
+          "amount": 23908.858332333
+        },
+        "finalPrice": {
+          "amount": 28690.63
+        }
+      },
+      "productId": "70",
+      "chooseText": "Izaberite...",
+      "images": [],
+      "index": {
+        "25": {
+          "170": "60"
+        },
+        "26": {
+          "170": "61"
+        }
+      },
+      "salable": {
+        "170": {
+          "60": [
+            "25"
+          ],
+          "61": [
+            "26"
+          ]
+        }
+      },
+      "canDisplayShowOutOfStockStatus": true,
+      "preSelectedGallery": [],
+      "channel": "website",
+      "salesChannelCode": "base",
+      "sku": {
+        "25": "CHFG2GS",
+        "26": "CHFG2GA"
+      }
+    }
+  },
+  {
+    "name": "Zlatna pločica za krštenje 2g Zlatni Standard",
+    "href": "https://investiciono-zlato.rs/zlatna-plocica-za-krstenje-zlatni-standard.html",
+    "imageSource": "https://investiciono-zlato.rs/media/catalog/product/cache/6d3a5fe610d2cbee1e55df8c77d0f7b1/z/s/zs_2_kartica_front-ezgif.com-webp-to-jpg-converter.jpg",
+    "price": 30449.34,
+    "available": false,
+    "configuration": null
+  },
+  {
+    "name": "Zlatna pločica za rođenje 2g Zlatni Standard",
+    "href": "https://investiciono-zlato.rs/zlatna-plocica-za-rodenje-2g-zlatni-standard.html",
+    "imageSource": "https://investiciono-zlato.rs/media/catalog/product/cache/6d3a5fe610d2cbee1e55df8c77d0f7b1/z/s/zs_2_kartica4_front-ezgif.com-webp-to-jpg-converter.jpg",
+    "price": 30449.34,
+    "available": false,
+    "configuration": null
+  },
+  {
+    "name": "Zlatna pločica za poklon 2g Zlatni Standard",
+    "href": "https://investiciono-zlato.rs/zlatna-plocica-za-poklon-2g-zlatni-standard.html",
+    "imageSource": "https://investiciono-zlato.rs/media/catalog/product/cache/6d3a5fe610d2cbee1e55df8c77d0f7b1/z/s/zs_2_kartica2_front-ezgif.com-webp-to-jpg-converter.jpg",
+    "price": 30449.34,
+    "available": false,
+    "configuration": null
+  },
+  {
+    "name": "Argor-Heraeus zlatna pločica 5 grama",
+    "href": "https://investiciono-zlato.rs/argor-heraeus-gold-bar-5g.html",
+    "imageSource": "https://investiciono-zlato.rs/media/catalog/product/cache/6d3a5fe610d2cbee1e55df8c77d0f7b1/g/o/goldbarren_argor_heraeus_5g_front_1.jpg",
+    "price": 68865.74,
+    "available": false,
+    "configuration": {
+      "attributes": {
+        "170": {
+          "id": "170",
+          "code": "type_of_product",
+          "label": "Izabrana cena",
+          "options": [
+            {
+              "id": "60",
+              "label": "Lager cena",
+              "products": [
+                "91"
+              ]
+            },
+            {
+              "id": "61",
+              "label": "Avansna cena",
+              "products": [
+                "99"
+              ]
+            }
+          ],
+          "position": "0"
+        }
+      },
+      "template": "<%- data.price %>  din",
+      "currencyFormat": "%s  din",
+      "optionPrices": {
+        "91": {
+          "baseOldPrice": {
+            "amount": 68865.74
+          },
+          "oldPrice": {
+            "amount": 68865.74
+          },
+          "basePrice": {
+            "amount": 68865.74
+          },
+          "finalPrice": {
+            "amount": 68865.74
+          },
+          "tierPrices": [],
+          "msrpPrice": {
+            "amount": 0
+          }
+        },
+        "99": {
+          "baseOldPrice": {
+            "amount": 68295.56
+          },
+          "oldPrice": {
+            "amount": 68295.56
+          },
+          "basePrice": {
+            "amount": 68295.56
+          },
+          "finalPrice": {
+            "amount": 68295.56
+          },
+          "tierPrices": [],
+          "msrpPrice": {
+            "amount": 0
+          }
+        }
+      },
+      "priceFormat": {
+        "pattern": "%s  din",
+        "precision": 0,
+        "requiredPrecision": 0,
+        "decimalSymbol": ",",
+        "groupSymbol": ".",
+        "groupLength": 3,
+        "integerRequired": true
+      },
+      "prices": {
+        "baseOldPrice": {
+          "amount": 68295.56
+        },
+        "oldPrice": {
+          "amount": 68295.56
+        },
+        "basePrice": {
+          "amount": 56912.966665667
+        },
+        "finalPrice": {
+          "amount": 68295.56
+        }
+      },
+      "productId": "110",
+      "chooseText": "Izaberite...",
+      "images": [],
+      "index": {
+        "91": {
+          "170": "60"
+        },
+        "99": {
+          "170": "61"
+        }
+      },
+      "salable": {
+        "170": {
+          "61": [
+            "99"
+          ]
+        }
+      },
+      "canDisplayShowOutOfStockStatus": true,
+      "preSelectedGallery": [],
+      "channel": "website",
+      "salesChannelCode": "base",
+      "sku": {
+        "91": "AHGB5GS",
+        "99": "AHGB5GA"
+      }
+    }
+  },
+  {
+    "name": "C. Hafner Zlatna pločica 5 grama",
+    "href": "https://investiciono-zlato.rs/zlatna-poluga-5g.html",
+    "imageSource": "https://investiciono-zlato.rs/media/catalog/product/cache/6d3a5fe610d2cbee1e55df8c77d0f7b1/c/h/chaf_5g_feingoldbarren_vs_pk_druck_5_2.png",
+    "price": 68955.8,
+    "available": true,
+    "configuration": {
+      "attributes": {
+        "170": {
+          "id": "170",
+          "code": "type_of_product",
+          "label": "Izabrana cena",
+          "options": [
+            {
+              "id": "60",
+              "label": "Lager cena",
+              "products": [
+                "27"
+              ]
+            },
+            {
+              "id": "61",
+              "label": "Avansna cena",
+              "products": [
+                "28"
+              ]
+            }
+          ],
+          "position": "0"
+        }
+      },
+      "template": "<%- data.price %>  din",
+      "currencyFormat": "%s  din",
+      "optionPrices": {
+        "27": {
+          "baseOldPrice": {
+            "amount": 68955.8
+          },
+          "oldPrice": {
+            "amount": 68955.8
+          },
+          "basePrice": {
+            "amount": 68955.8
+          },
+          "finalPrice": {
+            "amount": 68955.8
+          },
+          "tierPrices": [],
+          "msrpPrice": {
+            "amount": 0
+          }
+        },
+        "28": {
+          "baseOldPrice": {
+            "amount": 68439.76
+          },
+          "oldPrice": {
+            "amount": 68439.76
+          },
+          "basePrice": {
+            "amount": 68439.76
+          },
+          "finalPrice": {
+            "amount": 68439.76
+          },
+          "tierPrices": [],
+          "msrpPrice": {
+            "amount": 0
+          }
+        }
+      },
+      "priceFormat": {
+        "pattern": "%s  din",
+        "precision": 0,
+        "requiredPrecision": 0,
+        "decimalSymbol": ",",
+        "groupSymbol": ".",
+        "groupLength": 3,
+        "integerRequired": true
+      },
+      "prices": {
+        "baseOldPrice": {
+          "amount": 68439.76
+        },
+        "oldPrice": {
+          "amount": 68439.76
+        },
+        "basePrice": {
+          "amount": 57033.133332333
+        },
+        "finalPrice": {
+          "amount": 68439.76
+        }
+      },
+      "productId": "71",
+      "chooseText": "Izaberite...",
+      "images": [],
+      "index": {
+        "27": {
+          "170": "60"
+        },
+        "28": {
+          "170": "61"
+        }
+      },
+      "salable": {
+        "170": {
+          "60": [
+            "27"
+          ],
+          "61": [
+            "28"
+          ]
+        }
+      },
+      "canDisplayShowOutOfStockStatus": true,
+      "preSelectedGallery": [],
+      "channel": "website",
+      "salesChannelCode": "base",
+      "sku": {
+        "27": "CHFG5GS",
+        "28": "CHFG5GA"
+      }
+    }
+  },
+  {
+    "name": "Argor-Heraeus zlatna pločica 10 grama",
+    "href": "https://investiciono-zlato.rs/argor-heraeus-gold-bar-10g.html",
+    "imageSource": "https://investiciono-zlato.rs/media/catalog/product/cache/6d3a5fe610d2cbee1e55df8c77d0f7b1/g/o/goldbarren_argor_heraeus_10g_front.jpg",
+    "price": 135070.62,
+    "available": false,
+    "configuration": {
+      "attributes": {
+        "170": {
+          "id": "170",
+          "code": "type_of_product",
+          "label": "Izabrana cena",
+          "options": [
+            {
+              "id": "60",
+              "label": "Lager cena",
+              "products": [
+                "92"
+              ]
+            },
+            {
+              "id": "61",
+              "label": "Avansna cena",
+              "products": [
+                "100"
+              ]
+            }
+          ],
+          "position": "0"
+        }
+      },
+      "template": "<%- data.price %>  din",
+      "currencyFormat": "%s  din",
+      "optionPrices": {
+        "92": {
+          "baseOldPrice": {
+            "amount": 135070.62
+          },
+          "oldPrice": {
+            "amount": 135070.62
+          },
+          "basePrice": {
+            "amount": 135070.62
+          },
+          "finalPrice": {
+            "amount": 135070.62
+          },
+          "tierPrices": [],
+          "msrpPrice": {
+            "amount": 0
+          }
+        },
+        "100": {
+          "baseOldPrice": {
+            "amount": 134437.08
+          },
+          "oldPrice": {
+            "amount": 134437.08
+          },
+          "basePrice": {
+            "amount": 134437.08
+          },
+          "finalPrice": {
+            "amount": 134437.08
+          },
+          "tierPrices": [],
+          "msrpPrice": {
+            "amount": 0
+          }
+        }
+      },
+      "priceFormat": {
+        "pattern": "%s  din",
+        "precision": 0,
+        "requiredPrecision": 0,
+        "decimalSymbol": ",",
+        "groupSymbol": ".",
+        "groupLength": 3,
+        "integerRequired": true
+      },
+      "prices": {
+        "baseOldPrice": {
+          "amount": 134437.08
+        },
+        "oldPrice": {
+          "amount": 134437.08
+        },
+        "basePrice": {
+          "amount": 112030.899999
+        },
+        "finalPrice": {
+          "amount": 134437.08
+        }
+      },
+      "productId": "111",
+      "chooseText": "Izaberite...",
+      "images": [],
+      "index": {
+        "92": {
+          "170": "60"
+        },
+        "100": {
+          "170": "61"
+        }
+      },
+      "salable": {
+        "170": {
+          "61": [
+            "100"
+          ]
+        }
+      },
+      "canDisplayShowOutOfStockStatus": true,
+      "preSelectedGallery": [],
+      "channel": "website",
+      "salesChannelCode": "base",
+      "sku": {
+        "92": "AHGB10GS",
+        "100": "AHGB10GA"
+      }
+    }
+  },
+  {
+    "name": "C. Hafner Zlatna pločica 10 grama",
+    "href": "https://investiciono-zlato.rs/zlatna-poluga-10g.html",
+    "imageSource": "https://investiciono-zlato.rs/media/catalog/product/cache/6d3a5fe610d2cbee1e55df8c77d0f7b1/c/h/chaf_10g_feingoldbarren_vs_pk_druck_5_2.png",
+    "price": 135173.76,
+    "available": true,
+    "configuration": {
+      "attributes": {
+        "170": {
+          "id": "170",
+          "code": "type_of_product",
+          "label": "Izabrana cena",
+          "options": [
+            {
+              "id": "60",
+              "label": "Lager cena",
+              "products": [
+                "29"
+              ]
+            },
+            {
+              "id": "61",
+              "label": "Avansna cena",
+              "products": [
+                "30"
+              ]
+            }
+          ],
+          "position": "0"
+        }
+      },
+      "template": "<%- data.price %>  din",
+      "currencyFormat": "%s  din",
+      "optionPrices": {
+        "29": {
+          "baseOldPrice": {
+            "amount": 135173.76
+          },
+          "oldPrice": {
+            "amount": 135173.76
+          },
+          "basePrice": {
+            "amount": 135173.76
+          },
+          "finalPrice": {
+            "amount": 135173.76
+          },
+          "tierPrices": [],
+          "msrpPrice": {
+            "amount": 0
+          }
+        },
+        "30": {
+          "baseOldPrice": {
+            "amount": 134533.13
+          },
+          "oldPrice": {
+            "amount": 134533.13
+          },
+          "basePrice": {
+            "amount": 134533.13
+          },
+          "finalPrice": {
+            "amount": 134533.13
+          },
+          "tierPrices": [],
+          "msrpPrice": {
+            "amount": 0
+          }
+        }
+      },
+      "priceFormat": {
+        "pattern": "%s  din",
+        "precision": 0,
+        "requiredPrecision": 0,
+        "decimalSymbol": ",",
+        "groupSymbol": ".",
+        "groupLength": 3,
+        "integerRequired": true
+      },
+      "prices": {
+        "baseOldPrice": {
+          "amount": 134533.13
+        },
+        "oldPrice": {
+          "amount": 134533.13
+        },
+        "basePrice": {
+          "amount": 112110.94166567
+        },
+        "finalPrice": {
+          "amount": 134533.13
+        }
+      },
+      "productId": "72",
+      "chooseText": "Izaberite...",
+      "images": [],
+      "index": {
+        "29": {
+          "170": "60"
+        },
+        "30": {
+          "170": "61"
+        }
+      },
+      "salable": {
+        "170": {
+          "60": [
+            "29"
+          ],
+          "61": [
+            "30"
+          ]
+        }
+      },
+      "canDisplayShowOutOfStockStatus": true,
+      "preSelectedGallery": [],
+      "channel": "website",
+      "salesChannelCode": "base",
+      "sku": {
+        "29": "CHFG10GS",
+        "30": "CHFG10GA"
+      }
+    }
+  },
+  {
+    "name": "C. Hafner Zlatne pločice 10 grama (10 x 1g)",
+    "href": "https://investiciono-zlato.rs/zlatne-poluge-10-grama-10-x1g.html",
+    "imageSource": "https://investiciono-zlato.rs/media/catalog/product/cache/6d3a5fe610d2cbee1e55df8c77d0f7b1/c/h/chaf_smartpack_vs_web_1_3.jpg",
+    "price": 148659.89,
+    "available": true,
+    "configuration": {
+      "attributes": {
+        "170": {
+          "id": "170",
+          "code": "type_of_product",
+          "label": "Izabrana cena",
+          "options": [
+            {
+              "id": "60",
+              "label": "Lager cena",
+              "products": [
+                "54"
+              ]
+            },
+            {
+              "id": "61",
+              "label": "Avansna cena",
+              "products": [
+                "55"
+              ]
+            }
+          ],
+          "position": "0"
+        }
+      },
+      "template": "<%- data.price %>  din",
+      "currencyFormat": "%s  din",
+      "optionPrices": {
+        "54": {
+          "baseOldPrice": {
+            "amount": 148659.89
+          },
+          "oldPrice": {
+            "amount": 148659.89
+          },
+          "basePrice": {
+            "amount": 148659.89
+          },
+          "finalPrice": {
+            "amount": 148659.89
+          },
+          "tierPrices": [],
+          "msrpPrice": {
+            "amount": 0
+          }
+        },
+        "55": {
+          "baseOldPrice": {
+            "amount": 146923.52
+          },
+          "oldPrice": {
+            "amount": 146923.52
+          },
+          "basePrice": {
+            "amount": 146923.52
+          },
+          "finalPrice": {
+            "amount": 146923.52
+          },
+          "tierPrices": [],
+          "msrpPrice": {
+            "amount": 0
+          }
+        }
+      },
+      "priceFormat": {
+        "pattern": "%s  din",
+        "precision": 0,
+        "requiredPrecision": 0,
+        "decimalSymbol": ",",
+        "groupSymbol": ".",
+        "groupLength": 3,
+        "integerRequired": true
+      },
+      "prices": {
+        "baseOldPrice": {
+          "amount": 146923.52
+        },
+        "oldPrice": {
+          "amount": 146923.52
+        },
+        "basePrice": {
+          "amount": 122436.26666567
+        },
+        "finalPrice": {
+          "amount": 146923.52
+        }
+      },
+      "productId": "83",
+      "chooseText": "Izaberite...",
+      "images": [],
+      "index": {
+        "54": {
+          "170": "60"
+        },
+        "55": {
+          "170": "61"
+        }
+      },
+      "salable": {
+        "170": {
+          "60": [
+            "54"
+          ],
+          "61": [
+            "55"
+          ]
+        }
+      },
+      "canDisplayShowOutOfStockStatus": true,
+      "preSelectedGallery": [],
+      "channel": "website",
+      "salesChannelCode": "base",
+      "sku": {
+        "54": "CHCEHASP10S",
+        "55": "CHCEHASP10A"
+      }
+    }
+  }
+]

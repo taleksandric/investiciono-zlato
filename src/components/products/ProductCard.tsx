@@ -1,8 +1,13 @@
 import { Eye, ShoppingBag } from "lucide-react";
+import { formatPrice } from "../../data/products";
 import { ProductPrice } from "./ProductPrice";
 import { ProductActions, type ProductActionsProps } from "./ProductActions";
 export function ProductCard(
-  props: ProductActionsProps & { onQuick: () => void; onAdd: () => void },
+  props: ProductActionsProps & {
+    onQuick: () => void;
+    onAdd: () => void;
+    listing?: boolean;
+  },
 ) {
   const p = props.product;
   return (
@@ -10,10 +15,14 @@ export function ProductCard(
       <a
         href={p.href}
         aria-label={p.name}
-        className="relative block aspect-[5/4] overflow-hidden bg-ivory/40 p-9"
+        className={
+          props.listing
+            ? "relative block aspect-square overflow-hidden bg-ivory/40 p-3 sm:aspect-auto sm:h-[280px] sm:p-6"
+            : "relative block aspect-[5/4] overflow-hidden bg-ivory/40 p-9"
+        }
       >
         <img
-          src={p.image}
+          src={props.listing ? (p.listingImage ?? p.image) : p.image}
           alt={p.name}
           width={400}
           height={400}
@@ -31,11 +40,23 @@ export function ProductCard(
           />
         )}
       </a>
-      <div className="flex flex-1 flex-col p-5">
+      <div
+        className={
+          props.listing
+            ? "flex flex-1 flex-col p-3 sm:p-5"
+            : "flex flex-1 flex-col p-5"
+        }
+      >
         <p className="mb-2 text-[11px] uppercase tracking-[.12em] text-espresso/65">
           {p.manufacturer}
         </p>
-        <h3 className="min-h-14 text-lg leading-snug">
+        <h3
+          className={
+            props.listing
+              ? "min-h-14 break-words text-base leading-snug sm:text-lg"
+              : "min-h-14 text-lg leading-snug"
+          }
+        >
           <a href={p.href} className="hover:underline">
             {p.name}
           </a>
@@ -45,18 +66,30 @@ export function ProductCard(
           {((p.purity ?? 0) * 1000).toLocaleString("sr-Latn-RS")}/1000
         </p>
         <div className="mt-auto">
-          <ProductPrice product={p} />
+          <ProductPrice product={p} compact={props.listing} />
+          {props.listing && p.buybackPrice && (
+            <p className="mt-2 text-sm text-espresso/65">
+              Otkup: {formatPrice(p.buybackPrice)}
+            </p>
+          )}
           <p className="my-3 min-h-9 text-xs leading-relaxed text-espresso/65">
             {p.availability}
           </p>
           <button
+            disabled={p.available === false}
             onClick={props.onAdd}
             className="flex min-h-12 w-full items-center justify-center gap-2 bg-espresso px-3 text-sm text-ivory transition-colors hover:bg-vault"
           >
             <ShoppingBag size={17} />
-            Dodaj u korpu
+            {p.available === false ? "Na upit / avansno" : "Dodaj u korpu"}
           </button>
-          <div className="mt-2 flex items-center justify-between">
+          <div
+            className={
+              props.listing
+                ? "mt-2 flex flex-wrap items-center justify-between"
+                : "mt-2 flex items-center justify-between"
+            }
+          >
             <button
               onClick={props.onQuick}
               className="inline-flex min-h-11 items-center gap-2 text-sm hover:text-gold"

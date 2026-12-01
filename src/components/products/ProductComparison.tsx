@@ -51,6 +51,7 @@ export function ProductComparison({
                 "Čisto zlato",
                 "Finoća",
                 "Prodajna cena",
+                "Otkupna cena",
                 "Cena / g čistog zlata",
                 "Dostupnost u snimku",
               ].map((label, i) => (
@@ -65,6 +66,7 @@ export function ProductComparison({
                           `${pureGoldWeight(p)?.toLocaleString("sr-Latn-RS", { maximumFractionDigits: 5 })} g`,
                           `${((p.purity ?? 0) * 1000).toLocaleString("sr-Latn-RS")}/1000`,
                           formatPrice(p.price),
+                          p.buybackPrice ? formatPrice(p.buybackPrice) : "—",
                           pricePerPureGram(p)
                             ? formatPrice(pricePerPureGram(p)!)
                             : "—",

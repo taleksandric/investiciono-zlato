@@ -18,6 +18,9 @@ export type Product = {
   metal?: "gold" | "silver";
   available?: boolean;
   fineGoldGrams?: number;
+  listingImage?: string;
+  snapshotDate?: string;
+  buybackPrice?: number;
   tiers?: { min: number; price: number }[];
 };
 export const products: Product[] = [

@@ -3,14 +3,22 @@ import { pricePerPureGram, unitPrice } from "../../utils/productPricing.mjs";
 export function ProductPrice({
   product: p,
   quantity = 1,
+  compact = false,
 }: {
   product: Product;
   quantity?: number;
+  compact?: boolean;
 }) {
   const gram = pricePerPureGram(p, quantity);
   return (
     <div>
-      <p className="text-2xl font-medium tabular-nums">
+      <p
+        className={
+          compact
+            ? "text-lg font-medium tabular-nums sm:text-2xl"
+            : "text-2xl font-medium tabular-nums"
+        }
+      >
         {formatPrice(unitPrice(p, quantity))}
       </p>
       {gram !== null && (
@@ -20,7 +28,7 @@ export function ProductPrice({
           }).format(gram)}{" "}
           RSD/g
           <br />
-          Cena po gramu čistog zlata
+          Cena po gramu čistog {p.metal === "silver" ? "srebra" : "zlata"}
         </p>
       )}
     </div>

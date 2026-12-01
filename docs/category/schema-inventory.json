@@ -1,0 +1,152 @@
+{
+  "source": "https://investiciono-zlato.rs/zlatne-plocice.html",
+  "captured": "2026-12-01",
+  "schemas": [
+    {
+      "@context": "https://schema.org/",
+      "@type": "CollectionPage",
+      "name": "Zlatne Pločice",
+      "description": "Zlatne pločice sertifikovanog kvaliteta, raznih gramaža i proizvedene od strane najprestižnijih brendova. Najviši kvalitet i najpovoljnije cene! Pozovite nas!",
+      "url": "https://investiciono-zlato.rs/zlatne-plocice.html",
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Početna",
+            "item": "https://investiciono-zlato.rs/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Zlatne Pločice",
+            "item": "https://investiciono-zlato.rs/zlatne-plocice.html"
+          }
+        ]
+      },
+      "mainEntity": [
+        {
+          "@type": "Product",
+          "name": "C. Hafner Zlatna pločica 1 gram",
+          "image": "https://investiciono-zlato.rs/media/catalog/product/c/h/chaf_1g_feingoldbarren_vs_pk_druck_5_2.png",
+          "url": "https://investiciono-zlato.rs/zlatna-poluga-1g.html",
+          "offers": {
+            "@type": "Offer",
+            "price": "15110",
+            "priceCurrency": "RSD",
+            "availability": "https://schema.org/InStock"
+          }
+        },
+        {
+          "@type": "Product",
+          "name": "Zlatna pločica za krštenje  2g Zlatni Standard",
+          "image": "https://investiciono-zlato.rs/media/catalog/product/z/s/zs_2_kartica_front-ezgif.com-webp-to-jpg-converter.jpg",
+          "url": "https://investiciono-zlato.rs/zlatna-plocica-za-krstenje-zlatni-standard.html",
+          "offers": {
+            "@type": "Offer",
+            "price": "30449",
+            "priceCurrency": "RSD",
+            "availability": "https://schema.org/InStock"
+          }
+        },
+        {
+          "@type": "Product",
+          "name": "Zlatna pločica za rođenje  2g Zlatni Standard",
+          "image": "https://investiciono-zlato.rs/media/catalog/product/z/s/zs_2_kartica4_front-ezgif.com-webp-to-jpg-converter.jpg",
+          "url": "https://investiciono-zlato.rs/zlatna-plocica-za-rodenje-2g-zlatni-standard.html",
+          "offers": {
+            "@type": "Offer",
+            "price": "30449",
+            "priceCurrency": "RSD",
+            "availability": "https://schema.org/InStock"
+          }
+        },
+        {
+          "@type": "Product",
+          "name": "Zlatna pločica za poklon  2g Zlatni Standard",
+          "image": "https://investiciono-zlato.rs/media/catalog/product/z/s/zs_2_kartica2_front-ezgif.com-webp-to-jpg-converter.jpg",
+          "url": "https://investiciono-zlato.rs/zlatna-plocica-za-poklon-2g-zlatni-standard.html",
+          "offers": {
+            "@type": "Offer",
+            "price": "30449",
+            "priceCurrency": "RSD",
+            "availability": "https://schema.org/InStock"
+          }
+        },
+        {
+          "@type": "Product",
+          "name": "Argor-Heraeus zlatna pločica 1 gram",
+          "image": "https://investiciono-zlato.rs/media/catalog/product/1/g/1g_gold_argor-heraeus_front.jpg",
+          "url": "https://investiciono-zlato.rs/argor-heraeus-gold-bar-1g.html",
+          "offers": {
+            "@type": "Offer",
+            "price": "15053",
+            "priceCurrency": "RSD",
+            "availability": "https://schema.org/InStock"
+          }
+        },
+        {
+          "@type": "Product",
+          "name": "C. Hafner Zlatna pločica 2 grama",
+          "image": "https://investiciono-zlato.rs/media/catalog/product/c/h/chaf_2g_feingoldbarren_vs_pk_druck_5_2.png",
+          "url": "https://investiciono-zlato.rs/zlatna-poluga-2g.html",
+          "offers": {
+            "@type": "Offer",
+            "price": "28691",
+            "priceCurrency": "RSD",
+            "availability": "https://schema.org/InStock"
+          }
+        },
+        {
+          "@type": "Product",
+          "name": "Argor-Heraeus zlatna pločica 2 grama",
+          "image": "https://investiciono-zlato.rs/media/catalog/product/g/o/goldbarren_argor_heraeus_2g_front.jpg",
+          "url": "https://investiciono-zlato.rs/argor-heraeus-gold-bar-2g.html",
+          "offers": {
+            "@type": "Offer",
+            "price": "28636",
+            "priceCurrency": "RSD",
+            "availability": "https://schema.org/InStock"
+          }
+        },
+        {
+          "@type": "Product",
+          "name": "C. Hafner Zlatna pločica 5 grama",
+          "image": "https://investiciono-zlato.rs/media/catalog/product/c/h/chaf_5g_feingoldbarren_vs_pk_druck_5_2.png",
+          "url": "https://investiciono-zlato.rs/zlatna-poluga-5g.html",
+          "offers": {
+            "@type": "Offer",
+            "price": "68440",
+            "priceCurrency": "RSD",
+            "availability": "https://schema.org/InStock"
+          }
+        },
+        {
+          "@type": "Product",
+          "name": "Argor-Heraeus zlatna pločica 5 grama",
+          "image": "https://investiciono-zlato.rs/media/catalog/product/g/o/goldbarren_argor_heraeus_5g_front_1.jpg",
+          "url": "https://investiciono-zlato.rs/argor-heraeus-gold-bar-5g.html",
+          "offers": {
+            "@type": "Offer",
+            "price": "68296",
+            "priceCurrency": "RSD",
+            "availability": "https://schema.org/InStock"
+          }
+        },
+        {
+          "@type": "Product",
+          "name": "C. Hafner Zlatna pločica 10 grama",
+          "image": "https://investiciono-zlato.rs/media/catalog/product/c/h/chaf_10g_feingoldbarren_vs_pk_druck_5_2.png",
+          "url": "https://investiciono-zlato.rs/zlatna-poluga-10g.html",
+          "offers": {
+            "@type": "Offer",
+            "price": "134533",
+            "priceCurrency": "RSD",
+            "availability": "https://schema.org/InStock"
+          }
+        }
+      ]
+    }
+  ]
+}

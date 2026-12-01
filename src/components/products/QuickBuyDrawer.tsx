@@ -29,6 +29,11 @@ export function QuickBuyDrawer(
             </div>
           </div>
           <ProductPrice product={p} quantity={quantity} />
+          {p.buybackPrice && (
+            <p className="mt-2 text-sm">
+              Otkupna cena iz snimka: {formatPrice(p.buybackPrice)}
+            </p>
+          )}
           <p className="my-3 text-xs text-espresso/65">
             {p.availability} · snimak kataloga
           </p>
@@ -43,8 +48,8 @@ export function QuickBuyDrawer(
               <br />
               Proizvođač: {p.manufacturer}
               <br />
-              Lager cena iz kataloga: {priceSnapshotDate}. Avansne opcije i
-              raspoloživost proverite na originalnom sajtu.
+              Lager cena iz kataloga: {p.snapshotDate ?? priceSnapshotDate}.
+              Avansne opcije i raspoloživost proverite na originalnom sajtu.
             </p>
             {p.tiers?.map((t) => (
               <p key={t.min}>
@@ -75,11 +80,12 @@ export function QuickBuyDrawer(
             max={p.stock}
           />
           <button
+            disabled={p.available === false}
             onClick={() => props.onAdd(quantity)}
             className="flex min-h-12 flex-1 items-center justify-center gap-2 bg-espresso px-4 text-sm text-ivory hover:bg-vault"
           >
             <ShoppingBag size={18} />
-            Dodaj u korpu
+            {p.available === false ? "Proverite dostupnost" : "Dodaj u korpu"}
           </button>
         </div>
       </div>
