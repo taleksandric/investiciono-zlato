@@ -1,9 +1,9 @@
+import { CategorySort } from "../components/category/CategorySort";
 import { FaqAccordion } from "../components/faq/FaqAccordion";
 import { faqs, faqSource } from "../data/faqs";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   Home,
-  Scale,
   ChevronRight,
   SlidersHorizontal,
   LayoutGrid,
@@ -26,7 +26,6 @@ import {
   browseProducts,
   activeCount,
   emptyBrowse,
-  sorts,
   serializeBrowse,
 } from "../utils/categoryBrowsing";
 import {
@@ -90,145 +89,121 @@ export default function CategoryPage({
       ref={root}
       className="bg-ivory pt-[var(--header-height,118px)] text-espresso"
     >
-      <section className="relative overflow-hidden px-5 py-7 md:px-12 md:py-8 xl:px-20">
-        <picture className="pointer-events-none absolute inset-0 hidden lg:left-auto lg:block lg:w-[72%] [mask-image:linear-gradient(to_right,transparent,black_35%)]">
-          <source media="(max-width:767px)" srcSet={category.hero.mobile} />
-          <img
-            data-category-photo
-            src={category.hero.desktop}
-            alt={category.hero.alt}
-            width="2172"
-            height="724"
-            fetchPriority="high"
-            className="h-full w-full object-contain object-right"
-          />
-        </picture>
-        <div className="relative mx-auto max-w-[1800px]">
+      <section className="relative overflow-hidden">
+        <div className="relative mx-auto max-w-[1960px] px-5 pt-6 md:px-12 xl:px-20">
           <nav
             aria-label="Putanja stranice"
-            className="mb-6 flex flex-wrap items-center gap-2 text-sm"
+            className="mb-5 flex flex-wrap items-center gap-2 text-xs text-espresso/70"
           >
             <a href="/" aria-label="Početna">
-              <Home size={17} />
+              <Home size={15} />
             </a>
-            <ChevronRight size={14} />
+            <ChevronRight size={12} />
             <a href={category.parent.href}>{category.parent.label}</a>
-            <ChevronRight size={14} />
+            <ChevronRight size={12} />
             <span aria-current="page">{category.h1}</span>
           </nav>
-          <div className="max-w-[650px] lg:w-[53%]">
-            <p className="text-xs uppercase tracking-[.18em]">
+        </div>
+        <div className="relative mx-auto grid max-w-[1960px] lg:min-h-[350px] lg:grid-cols-[1fr_1fr]">
+          <div className="relative z-10 px-5 pb-6 pt-2 md:px-12 lg:pb-10 lg:pt-8 xl:pl-20 xl:pr-12">
+            <p className="text-[11px] uppercase tracking-[.2em] text-espresso/65">
               {category.parent.label}
             </p>
-            <div className="overflow-hidden py-2">
-              <h1
-                data-category-title
-                className="font-editorial text-5xl leading-[1.05] md:text-[64px]"
-              >
-                {category.h1}
-              </h1>
-            </div>
+            <h1
+              data-category-title
+              className="py-3 font-editorial text-[48px] leading-none md:text-[64px] xl:text-[76px]"
+            >
+              {category.h1}
+            </h1>
             <p
               data-category-copy
-              className="mt-2 text-base leading-relaxed md:text-lg"
+              className="mt-2 max-w-[620px] text-base leading-[1.65] md:text-lg"
             >
               {category.intro}
             </p>
           </div>
-        </div>
-        <div className="-mx-5 mt-5 h-[150px] overflow-hidden md:-mx-12 md:h-[180px] lg:hidden">
-          <picture>
-            <source media="(min-width:640px)" srcSet={category.hero.desktop} />
+          <picture className="relative block h-[210px] overflow-hidden sm:h-[250px] lg:h-full lg:[mask-image:linear-gradient(to_right,transparent,black_22%)]">
+            <source media="(max-width:767px)" srcSet={category.hero.mobile} />
             <img
-              src={category.hero.mobile}
-              alt=""
-              width="900"
-              height="360"
-              className="h-full w-full object-contain object-right"
+              data-category-photo
+              src={category.hero.desktop}
+              alt={category.hero.alt}
+              width="2172"
+              height="724"
+              fetchPriority="high"
+              className="h-full w-full object-cover object-right"
             />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-ivory via-transparent to-transparent lg:bg-gradient-to-r" />
           </picture>
         </div>
       </section>
       <div className="mx-auto max-w-[1960px] px-5 md:px-12 xl:px-20">
-        {category.subcategories.length > 0 && (
-          <nav
-            aria-label="Gramaže kategorije"
-            className="flex flex-col gap-4 py-6 lg:flex-row lg:items-center"
-          >
-            <h2 className="shrink-0 font-editorial text-2xl lg:w-36">
-              Izaberite gramažu
-            </h2>
-            <div className="flex gap-3 overflow-x-auto pb-1">
-              {category.subcategories.map((s, i) => (
+        <div className="grid gap-6 py-6 md:py-8 xl:grid-cols-[1.5fr_1fr] xl:gap-12">
+          {category.subcategories.length > 0 && (
+            <nav aria-label="Gramaže kategorije" className="min-w-0">
+              <div className="mb-3 flex items-center justify-between gap-4">
+                <h2 className="text-sm uppercase tracking-[.12em]">
+                  Izaberite gramažu
+                </h2>
                 <a
-                  href={s.href}
-                  key={s.href}
-                  className="group flex min-h-[92px] w-[122px] shrink-0 flex-col items-center justify-center gap-1 border border-gold/25 bg-porcelain px-3 text-sm transition-colors hover:border-gold hover:bg-sand/20"
+                  href={category.originalUrl}
+                  className="inline-flex items-center gap-2 text-xs text-espresso/65"
                 >
-                  {i === 5 ? (
-                    <Scale size={35} className="text-gold" aria-hidden="true" />
-                  ) : (
+                  Sve gramaže
+                  <ArrowRight size={14} />
+                </a>
+              </div>
+              <div className="grid grid-cols-6 gap-1.5 sm:gap-2">
+                {category.subcategories.map((s) => (
+                  <a
+                    key={s.href}
+                    href={s.href}
+                    className="flex min-h-14 items-center justify-center border border-gold/25 bg-porcelain/60 px-1 font-editorial text-[23px] transition-colors hover:border-gold hover:bg-sand/25"
+                  >
+                    <span className="sr-only">
+                      {s.label.replace(/\s*[\d,.]+\s*g$/, "")}{" "}
+                    </span>
+                    <span>{s.label.match(/[\d,.]+\s*g$/)?.[0] ?? s.label}</span>
+                  </a>
+                ))}
+              </div>
+            </nav>
+          )}
+          {category.manufacturers.length > 0 && (
+            <nav aria-label="Kolekcije proizvođača" className="min-w-0">
+              <h2 className="mb-3 text-sm uppercase tracking-[.12em]">
+                Proizvođači
+              </h2>
+              <div className="flex gap-3">
+                {category.manufacturers.map((m) => (
+                  <a
+                    key={m.id}
+                    href={m.href}
+                    className="flex h-14 min-w-0 flex-1 items-center justify-center border border-gold/20 px-5 transition-colors hover:border-gold"
+                  >
                     <img
-                      src={
-                        category.products.find(
-                          (p) => p.grams === [0.5, 1, 2, 5, 10, 20][i],
-                        )?.image ?? "/images/products/gold-10g.webp"
-                      }
-                      alt=""
-                      width="50"
-                      height="50"
-                      className="h-11 w-12 object-contain mix-blend-multiply transition-transform group-hover:-translate-y-0.5 motion-reduce:transform-none"
+                      src={m.logo}
+                      alt={m.name}
+                      width="160"
+                      height="40"
+                      className="max-h-8 w-full max-w-40 object-contain mix-blend-multiply"
                     />
-                  )}
-                  {s.label.replace("Zlatna pločica ", "")}
-                </a>
-              ))}
-              <a
-                href={category.originalUrl}
-                aria-current="page"
-                className="flex min-w-28 items-center justify-center gap-2 text-sm"
-              >
-                Sve gramaže
-                <ArrowRight size={16} />
-              </a>
-            </div>
-          </nav>
-        )}
-        {category.manufacturers.length > 0 && (
-          <nav
-            aria-label="Kolekcije proizvođača"
-            className="flex flex-col gap-4 border-t border-gold/15 py-5 lg:flex-row lg:items-center"
-          >
-            <h2 className="font-editorial text-2xl lg:w-36">Proizvođači</h2>
-            <div className="flex gap-3 overflow-x-auto">
-              {category.manufacturers.map((m) => (
-                <a
-                  href={m.href}
-                  key={m.id}
-                  className="flex h-16 w-52 shrink-0 items-center justify-center border border-gold/20 bg-porcelain px-6 transition-colors hover:border-gold"
-                >
-                  <img
-                    src={m.logo}
-                    alt={m.name}
-                    width="180"
-                    height="50"
-                    className="max-h-10 w-full object-contain"
-                  />
-                </a>
-              ))}
-            </div>
-          </nav>
-        )}
+                  </a>
+                ))}
+              </div>
+            </nav>
+          )}
+        </div>
         <section aria-label="Katalog proizvoda" className="pb-12">
-          <div className="sticky top-[var(--header-height,118px)] z-20 flex flex-wrap items-center gap-2 border-y border-gold/20 bg-ivory py-4">
+          <div className="sticky top-[var(--header-height,118px)] z-20 flex flex-wrap items-center gap-2 border-y border-gold/20 bg-ivory py-3">
             <button
               onClick={onFilters}
-              className="flex min-h-12 items-center gap-2 bg-espresso px-5 text-ivory"
+              className="flex min-h-12 items-center gap-2 bg-espresso px-4 text-ivory"
             >
               <SlidersHorizontal size={21} />
               Filteri {activeCount(state) > 0 && `(${activeCount(state)})`}
             </button>
-            <div className="hidden gap-2 xl:flex">
+            <div className="hidden gap-2 2xl:flex">
               {filterGroups.map(([group, label]) => (
                 <FilterDropdown
                   key={group}
@@ -240,22 +215,13 @@ export default function CategoryPage({
                 />
               ))}
             </div>
-            <label className="ml-auto flex items-center gap-2 text-sm">
-              <span className="sr-only sm:not-sr-only">Sortiranje</span>
-              <select
-                aria-label="Sortiranje"
+            <div className="flex min-w-0 flex-1 lg:ml-auto lg:flex-none">
+              <CategorySort
                 value={state.sort}
-                onChange={(e) => update({ sort: e.target.value })}
-                className="h-12 max-w-[170px] border border-gold/25 bg-porcelain px-3"
-              >
-                {sorts.map(([value, label]) => (
-                  <option key={value} value={value}>
-                    {label}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <div className="flex gap-1">
+                onChange={(sort) => update({ sort })}
+              />
+            </div>
+            <div className="hidden gap-1 sm:flex">
               {[
                 ["gallery", LayoutGrid, "Galerija"],
                 ["investment", List, "Investicioni pregled"],
@@ -318,11 +284,32 @@ export default function CategoryPage({
               </button>
             </div>
           )}
-          <div className="my-5 flex flex-wrap justify-between gap-2 text-sm text-espresso/70">
+          <div className="my-4 flex flex-wrap items-center justify-between gap-2 text-sm text-espresso/65">
             <p role="status">
               Prikazano {visible.length} od {filtered.length} proizvoda
             </p>
-            <p>Cene i dostupnost: snimci {priceSnapshotDate} i 01.12.2026.</p>
+            <div className="flex gap-1 sm:hidden">
+              {[
+                ["gallery", LayoutGrid, "Galerija"],
+                ["investment", List, "Investicioni pregled"],
+              ].map(([mode, Icon, label]) => {
+                const I = Icon as typeof List;
+                return (
+                  <button
+                    key={String(mode)}
+                    aria-label={String(label)}
+                    aria-pressed={state.view === mode}
+                    onClick={() => update({ view: String(mode) }, false)}
+                    className={`flex h-11 w-11 items-center justify-center ${state.view === mode ? "bg-sand/45" : "bg-porcelain"}`}
+                  >
+                    <I size={18} />
+                  </button>
+                );
+              })}
+            </div>
+            <p className="w-full sm:w-auto">
+              Cene i dostupnost: {priceSnapshotDate} / 01.12.2026.
+            </p>
           </div>
           <div
             ref={grid}

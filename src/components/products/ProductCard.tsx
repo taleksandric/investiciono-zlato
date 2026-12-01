@@ -17,7 +17,7 @@ export function ProductCard(
         aria-label={p.name}
         className={
           props.listing
-            ? "relative block aspect-square overflow-hidden bg-ivory/40 p-3 sm:aspect-auto sm:h-[280px] sm:p-6"
+            ? "relative block h-[190px] overflow-hidden bg-ivory/40 p-3 sm:h-[280px] sm:p-6"
             : "relative block aspect-[5/4] overflow-hidden bg-ivory/40 p-9"
         }
       >
@@ -27,7 +27,7 @@ export function ProductCard(
           width={400}
           height={400}
           loading="lazy"
-          className={`h-full w-full object-contain mix-blend-multiply transition duration-700 motion-reduce:transition-none ${p.images?.length ? "group-hover:opacity-0" : "group-hover:scale-[1.025]"}`}
+          className={`h-full w-full object-contain mix-blend-multiply transition duration-700 motion-reduce:transition-none ${p.images?.[1] ? "group-hover:opacity-0" : "group-hover:scale-[1.025]"}`}
         />
         {p.images?.[1] && (
           <img
@@ -43,17 +43,17 @@ export function ProductCard(
       <div
         className={
           props.listing
-            ? "flex flex-1 flex-col p-3 sm:p-5"
+            ? "flex flex-1 flex-col p-2 sm:p-5"
             : "flex flex-1 flex-col p-5"
         }
       >
-        <p className="mb-2 text-[11px] uppercase tracking-[.12em] text-espresso/65">
+        <p className="mb-2 text-xs uppercase tracking-[.08em] text-espresso/65">
           {p.manufacturer}
         </p>
         <h3
           className={
             props.listing
-              ? "min-h-14 break-words text-base leading-snug sm:text-lg"
+              ? "min-h-[84px] break-words text-base leading-snug sm:min-h-14 sm:text-lg"
               : "min-h-14 text-lg leading-snug"
           }
         >
@@ -81,23 +81,42 @@ export function ProductCard(
             className="flex min-h-12 w-full items-center justify-center gap-2 bg-espresso px-3 text-sm text-ivory transition-colors hover:bg-vault"
           >
             <ShoppingBag size={17} />
-            {p.available === false ? "Na upit / avansno" : "Dodaj u korpu"}
+            {p.available === false ? (
+              "Na upit / avansno"
+            ) : props.listing ? (
+              <>
+                <span className="sm:hidden">
+                  Dodaj<span className="sr-only"> u korpu</span>
+                </span>
+                <span className="hidden sm:inline">Dodaj u korpu</span>
+              </>
+            ) : (
+              "Dodaj u korpu"
+            )}
           </button>
           <div
             className={
               props.listing
-                ? "mt-2 flex flex-wrap items-center justify-between"
+                ? "mt-2 flex items-center justify-between border-t border-gold/15 pt-1"
                 : "mt-2 flex items-center justify-between"
             }
           >
             <button
               onClick={props.onQuick}
-              className="inline-flex min-h-11 items-center gap-2 text-sm hover:text-gold"
+              aria-label="Brzi pregled"
+              title="Brzi pregled"
+              className={
+                props.listing
+                  ? "inline-flex min-h-11 min-w-11 items-center justify-center gap-2 text-sm hover:text-gold"
+                  : "inline-flex min-h-11 items-center gap-2 text-sm hover:text-gold"
+              }
             >
               <Eye size={18} strokeWidth={1.4} />
-              Brzi pregled
+              <span className={props.listing ? "sr-only sm:not-sr-only" : ""}>
+                Brzi pregled
+              </span>
             </button>
-            <div className="flex">
+            <div className="flex shrink-0 items-center justify-center">
               <ProductActions {...props} />
             </div>
           </div>
