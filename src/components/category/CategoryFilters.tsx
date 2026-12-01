@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Check, ArrowUpRight } from "lucide-react";
+import { manufacturers } from "../../data/manufacturers";
 import type { Product } from "../../data/products";
 import {
   browseProducts,
@@ -77,45 +78,105 @@ export function FilterFields({
             .map(String)
         : ["available", "inquiry"];
   return (
-    <div className="space-y-1">
+    <div
+      className={group === "weight" ? "grid grid-cols-3 gap-2" : "space-y-2"}
+    >
       {options.map((value) => {
+        const manufacturer =
+          group === "brand"
+            ? manufacturers.find((m) => m.name === value)
+            : undefined;
         const count = browseProducts(products, {
           ...state,
           [group]: [value],
         }).length;
+        const selected = state[group].includes(value);
+        const title =
+          group === "weight"
+            ? value.replace(".", ",") + " g"
+            : group === "availability"
+              ? value === "available"
+                ? "Lager opcija"
+                : "Na upit / avansno"
+              : value;
         return (
-          <label
+          <div
             key={value}
-            className="flex min-h-11 cursor-pointer items-center gap-3 text-base"
+            className={`flex items-center border transition-colors motion-reduce:transition-none ${selected ? "border-gold bg-sand/15" : "border-sand/35 bg-porcelain"}`}
           >
-            <input
-              type="checkbox"
-              checked={state[group].includes(value)}
-              onChange={() =>
-                update({
-                  [group]: state[group].includes(value)
-                    ? state[group].filter((x) => x !== value)
-                    : [...state[group], value],
-                })
-              }
-              className="h-5 w-5 accent-[#352A23]"
-            />
-            <span className="flex-1">
-              {group === "weight"
-                ? value.replace(".", ",") + " g"
-                : group === "availability"
-                  ? value === "available"
-                    ? "Lager opcija"
-                    : "Na upit / avansno"
-                  : value}
-            </span>
-            <span className="text-sm text-espresso/55">{count}</span>
-          </label>
+            <label
+              className={`relative flex min-w-0 flex-1 cursor-pointer items-center ${group === "weight" ? "min-h-14 flex-wrap justify-center gap-x-2 px-2 py-3" : "min-h-16 gap-3 px-3 py-2"}`}
+            >
+              <input
+                type="checkbox"
+                aria-label={`${title} (${count})`}
+                checked={selected}
+                onChange={() =>
+                  update({
+                    [group]: selected
+                      ? state[group].filter((x) => x !== value)
+                      : [...state[group], value],
+                  })
+                }
+                className="peer sr-only"
+              />
+              <span className="pointer-events-none absolute inset-0 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-gold" />
+              {group !== "weight" && (
+                <span
+                  aria-hidden="true"
+                  className={`flex h-[18px] w-[18px] shrink-0 items-center justify-center border ${selected ? "border-espresso bg-espresso text-ivory" : "border-espresso/35"}`}
+                >
+                  {selected && <Check size={13} strokeWidth={2} />}
+                </span>
+              )}
+              {manufacturer ? (
+                <span className="flex min-w-0 flex-1 flex-col items-start gap-1">
+                  <img
+                    src={manufacturer.logo}
+                    alt=""
+                    width="140"
+                    height="40"
+                    className={
+                      manufacturer.id === "argor_heraeus"
+                        ? "h-10 w-[82px] object-contain"
+                        : "h-8 w-[128px] object-contain"
+                    }
+                  />
+                  <span className="text-sm leading-snug">{title}</span>
+                </span>
+              ) : (
+                <span
+                  className={
+                    group === "weight" ? "text-base" : "flex-1 text-base"
+                  }
+                >
+                  {title}
+                </span>
+              )}
+              <span className="text-xs tabular-nums text-espresso/55">
+                {count}
+              </span>
+              {group === "weight" && selected && (
+                <Check aria-hidden="true" size={14} className="text-gold" />
+              )}
+            </label>
+            {manufacturer && (
+              <a
+                href={manufacturer.href}
+                aria-label={`Kolekcija ${value}`}
+                title={`Kolekcija ${value}`}
+                className="flex min-h-11 w-11 shrink-0 items-center justify-center text-espresso/55 hover:text-espresso"
+              >
+                <ArrowUpRight size={18} />
+              </a>
+            )}
+          </div>
         );
       })}
     </div>
   );
 }
+
 export function FilterDropdown({
   group,
   label,
@@ -154,7 +215,7 @@ export function FilterDropdown({
         <ChevronDown size={18} />
       </button>
       {open && (
-        <div className="absolute left-0 top-full z-20 mt-2 max-h-80 w-72 overflow-y-auto border border-gold/25 bg-porcelain p-5">
+        <div className="absolute left-0 top-full z-20 mt-2 max-h-[70vh] w-80 overflow-y-auto border border-gold/25 bg-porcelain p-5">
           <FilterFields group={group} {...props} />
         </div>
       )}
@@ -166,14 +227,25 @@ export function CategoryFilterDrawer(
 ) {
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <p className="mb-4 text-sm">
+      <p className="mb-3 text-sm text-espresso/65">
         Aktivni filteri: {activeCount(props.state)}
       </p>
-      <div className="min-h-0 flex-1 overflow-auto">
+      <div className="min-h-0 flex-1 overflow-auto pr-2 [scrollbar-width:thin] [scrollbar-color:#C9B69A_transparent]">
         {filterGroups.map(([group, label]) => (
-          <details key={group} open className="border-t border-gold/20 py-4">
-            <summary className="cursor-pointer py-2 text-lg">{label}</summary>
-            <div className="py-3">
+          <details
+            key={group}
+            open
+            className="group/filter border-t border-gold/20 py-3"
+          >
+            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between text-lg [&::-webkit-details-marker]:hidden">
+              {label}
+              <ChevronDown
+                aria-hidden="true"
+                size={18}
+                className="text-gold transition-transform group-open/filter:rotate-180 motion-reduce:transition-none"
+              />
+            </summary>
+            <div className="pb-1 pt-2">
               <FilterFields group={group} {...props} />
             </div>
           </details>

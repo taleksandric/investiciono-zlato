@@ -7,7 +7,7 @@ Source: https://investiciono-zlato.rs/zlatne-plocice.html, retrieved 2026-12-01.
 | H1 Zlatne Pločice | One H1 in CategoryPage hero |
 | Complete introductory paragraph | Hero paragraph verbatim, including source typo and review-required claims |
 | Six weight SEO links | Horizontal anchor navigation; 20g retained without claiming matching inventory |
-| Brand shortcuts | Relevant C. Hafner/Argor links above toolbar; other original brand destinations stay in global manufacturer/navigation data |
+| Brand shortcuts | Relevant C. Hafner/Argor links inside shared manufacturer filters; other original brand destinations stay in global manufacturer/navigation data |
 | 13 original product URLs/names/images | Shared commerce registry and both listing modes; two earlier shared snapshots retained |
 | 5 lower H2 sections, complete paragraphs and weight list | Readable single-column editorial region below listing; no hidden content |
 | Links to gold bars, gold price, homepage, phone | Preserved inline in original prose |

@@ -25,7 +25,7 @@ export function CategoryNavigation({ category }: { category: Category }) {
   ];
   return (
     <div ref={navigation} className="bg-ivory">
-      <div className="mx-auto max-w-[1960px] px-5 pt-3 md:px-12 md:pt-4 xl:px-20">
+      <div className="mx-auto max-w-[1960px] px-5 pb-6 pt-3 md:px-12 md:pb-8 md:pt-4 xl:px-20">
         {category.subcategories.length > 0 && (
           <nav aria-label="Gramaže kategorije">
             <div className="relative -mx-5 flex snap-x snap-mandatory scroll-px-5 overflow-x-auto overscroll-x-contain px-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:justify-center md:px-0">
@@ -69,43 +69,6 @@ export function CategoryNavigation({ category }: { category: Category }) {
                   </a>
                 );
               })}
-            </div>
-          </nav>
-        )}
-        {category.manufacturers.length > 0 && (
-          <nav aria-label="Kolekcije proizvođača" className="mt-2">
-            <div className="-mx-5 flex items-center gap-5 overflow-x-auto overscroll-x-contain px-5 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:gap-8 md:px-0">
-              <a
-                href={category.originalUrl}
-                className="flex min-h-11 shrink-0 items-center text-sm text-espresso transition-colors hover:text-gold motion-reduce:transition-none md:text-base"
-              >
-                Svi proizvođači
-              </a>
-              {category.manufacturers.map((m) => (
-                <a
-                  data-category-brand
-                  key={m.id}
-                  href={m.href}
-                  aria-current={
-                    new URL(m.href).pathname === category.path
-                      ? "page"
-                      : undefined
-                  }
-                  className="flex h-12 shrink-0 items-center justify-center border-b-2 border-transparent px-1 transition-colors duration-300 hover:border-gold focus-visible:border-gold aria-[current=page]:border-gold motion-reduce:transition-none"
-                >
-                  <img
-                    src={m.logo}
-                    alt={m.name}
-                    width="180"
-                    height="46"
-                    className={
-                      m.id === "argor_heraeus"
-                        ? "h-11 w-[92px] object-contain"
-                        : "h-9 w-[128px] object-contain md:w-[150px]"
-                    }
-                  />
-                </a>
-              ))}
             </div>
           </nav>
         )}

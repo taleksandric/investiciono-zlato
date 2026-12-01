@@ -157,8 +157,22 @@ test("Upper category navigation keeps six source links, local images and route s
   assert.equal((parent.match(/aria-current="page"/g) || []).length, 1);
   for (const link of platesCategory.subcategories)
     assert.ok(parent.includes(link.href));
-  for (const manufacturer of platesCategory.manufacturers)
-    assert.ok(parent.includes(manufacturer.href));
+  const { FilterFields } = bundle(
+    "src/components/category/CategoryFilters.tsx",
+  );
+  const brands = renderToStaticMarkup(
+    createElement(FilterFields, {
+      group: "brand",
+      products: platesCategory.products,
+      state: emptyBrowse,
+      update: () => {},
+    }),
+  );
+  for (const manufacturer of platesCategory.manufacturers) {
+    assert.ok(brands.includes(manufacturer.href));
+    assert.ok(brands.includes(manufacturer.logo));
+  }
+  assert.ok(!parent.includes("Kolekcije proizvođača"));
   const child = {
     ...platesCategory,
     path: new URL(platesCategory.subcategories[2].href).pathname,
@@ -178,4 +192,48 @@ test("Upper category navigation keeps six source links, local images and route s
     }),
   );
   assert.doesNotMatch(absent, /<nav/);
+});
+
+test("Gallery presentation preserves canonical names and exposes detail actions without specifications", () => {
+  const { galleryTitle, galleryAvailability } = bundle(
+    "src/utils/productDisplay.ts",
+  );
+  const { ProductCard } = bundle("src/components/products/ProductCard.tsx");
+  const product = platesCategory.products[0];
+  assert.equal(galleryTitle(product), "Zlatna pločica 0,5 g");
+  assert.equal(
+    galleryTitle({
+      name: "Zlatna pločica za krštenje 2g Zlatni Standard",
+      manufacturer: "C. Hafner",
+    }),
+    "Zlatna pločica za krštenje 2 g Zlatni Standard",
+  );
+  assert.equal(galleryAvailability(product), "Dostupno");
+  const props = {
+    product,
+    saved: false,
+    compared: false,
+    onSave: () => {},
+    onCompare: () => {},
+    onQuick: () => {},
+    onAdd: () => {},
+  };
+  const gallery = renderToStaticMarkup(
+    createElement(ProductCard, { ...props, listing: true }),
+  );
+  assert.ok(gallery.includes(product.name));
+  assert.ok(gallery.includes(product.href));
+  assert.ok(gallery.includes("Brzi pregled"));
+  assert.doesNotMatch(gallery, /Finoća|RSD\/g|Otkup:|Lager opcija dostupna/);
+  const home = renderToStaticMarkup(createElement(ProductCard, props));
+  assert.ok(home.includes("Finoća"));
+  const unavailable = renderToStaticMarkup(
+    createElement(ProductCard, {
+      ...props,
+      listing: true,
+      product: platesCategory.products.find((p) => p.available === false),
+    }),
+  );
+  assert.ok(unavailable.includes("Opcije kupovine"));
+  assert.ok(!unavailable.includes("Dodaj u korpu"));
 });

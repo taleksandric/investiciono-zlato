@@ -1,0 +1,9 @@
+# Gallery and filter refinement — 2026-12-01
+
+Category-only presentation within shared ProductCard. Original names, URLs, prices and assets are untouched; display titles remove a leading repeated manufacturer and format grams in Serbian. Shared unitPrice remains the price source. The homepage branch remains unchanged. Detailed specifications remain in existing Quick Buy and Investment View.
+
+Owner follow-ups authorized moving manufacturer logos into the shared filter, restyling the drawer, adding 24/32px separation under denominations, and replacing white photographic surfaces with the surrounding ivory. Local original catalog photographs are larger, proportional and intact. No new artwork. Ineligible direct-purchase items open existing Quick Buy through “Opcije kupovine”; no inquiry submission, advance ordering or availability is invented.
+
+Existing native filter state/URL updates, modal ownership, commerce handlers and FLIP animation remain shared. Native checkbox semantics have custom visual selection/focus treatment; collection links remain independently accessible beside manufacturer options.
+
+Verification: build, lint, typecheck and all 13 test files pass. Category regression tests cover original SEO/links, titles, manufacturer logo/link presence, simplified gallery versus unchanged homepage details and unavailable-product action. Browser inspected final gallery at 1920,1440,1280,768,430,390,375; no horizontal overflow. Screenshots here. Also inspected mobile filter and desktop dropdown, exercised manufacturer + weight selection, clear, Quick Buy for an inquiry item, wishlist, comparison and add/remove in shared mini-cart. Test commerce state was restored. Existing large lazy map/3D bundle warning is unrelated. Remote delivery must be checked separately; prior pushes lacked GitHub authentication.

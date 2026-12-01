@@ -213,7 +213,7 @@ export default function CategoryPage({
             ref={grid}
             className={
               state.view === "gallery"
-                ? "relative grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4"
+                ? "relative grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3 xl:grid-cols-4"
                 : "relative space-y-3"
             }
           >
