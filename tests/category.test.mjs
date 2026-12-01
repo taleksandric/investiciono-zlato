@@ -25,6 +25,7 @@ function bundle(file) {
     setTimeout,
     clearTimeout,
     URLSearchParams,
+    URL,
   });
   return module.exports;
 }
@@ -142,4 +143,39 @@ test("Category server-rendered markup preserves source H1, SEO content and real 
   );
   assert.equal(original.seoHtml, platesCategory.seoHtml);
   assert.equal(original.intro, platesCategory.intro);
+});
+
+test("Upper category navigation keeps six source links, local images and route selection", () => {
+  const { CategoryNavigation } = bundle(
+    "src/components/category/CategoryNavigation.tsx",
+  );
+  for (const link of platesCategory.subcategories)
+    assert.ok(fs.existsSync("public" + link.image));
+  const parent = renderToStaticMarkup(
+    createElement(CategoryNavigation, { category: platesCategory }),
+  );
+  assert.equal((parent.match(/aria-current="page"/g) || []).length, 1);
+  for (const link of platesCategory.subcategories)
+    assert.ok(parent.includes(link.href));
+  for (const manufacturer of platesCategory.manufacturers)
+    assert.ok(parent.includes(manufacturer.href));
+  const child = {
+    ...platesCategory,
+    path: new URL(platesCategory.subcategories[2].href).pathname,
+  };
+  const childHtml = renderToStaticMarkup(
+    createElement(CategoryNavigation, { category: child }),
+  );
+  assert.equal((childHtml.match(/aria-current="page"/g) || []).length, 1);
+  assert.ok(
+    childHtml.includes(
+      `href="${platesCategory.subcategories[2].href}" aria-current="page"`,
+    ),
+  );
+  const absent = renderToStaticMarkup(
+    createElement(CategoryNavigation, {
+      category: { ...platesCategory, subcategories: [], manufacturers: [] },
+    }),
+  );
+  assert.doesNotMatch(absent, /<nav/);
 });

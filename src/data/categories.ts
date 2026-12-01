@@ -12,7 +12,7 @@ export interface Category {
   intro: string;
   parent: { label: string; href: string };
   seoHtml: string;
-  hero: { desktop: string; mobile: string; alt: string };
+  hero: { desktop: string; mobile: string; alt: string; theme?: "vault" };
   subcategories: { label: string; href: string; image?: string }[];
   manufacturers: typeof manufacturers;
   products: Product[];
@@ -45,14 +45,23 @@ export const platesCategory: Category = {
     href: "https://investiciono-zlato.rs/investiciono-zlato.html",
   },
   hero: {
-    desktop: "/images/category/plates-hero.webp",
-    mobile: "/images/category/plates-hero-mobile.webp",
-    alt: "Urednička kompozicija zlatne pločice u zaštitnom pakovanju na svetlom kamenu",
+    theme: "vault",
+    desktop: "/images/category/plates-vault-desktop.webp",
+    mobile: "/images/category/plates-vault-mobile.webp",
+    alt: "Urednička kompozicija zlatne pločice u zaštitnom pakovanju na tamnom kamenu i bronzanoj podlozi",
   },
   subcategories: goldCategories
     .find((c) => c.href === "/zlatne-plocice.html")!
-    .children!.map((c) => ({
+    .children!.map((c, index) => ({
       ...c,
+      image: [
+        "/images/category/catalog-0.webp",
+        "/images/category/catalog-2.webp",
+        "/images/category/catalog-4.webp",
+        "/images/category/catalog-9.webp",
+        "/images/category/catalog-11.webp",
+        "/images/category/weight-20g.webp",
+      ][index],
       href: "https://investiciono-zlato.rs" + c.href,
     })),
   manufacturers: manufacturers.filter((m) =>

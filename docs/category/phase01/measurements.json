@@ -1,0 +1,66 @@
+[
+  {
+    "documentWidth": 1905,
+    "h1": 1,
+    "heroHeight": 370,
+    "heroSource": "http://localhost:4176/images/category/plates-vault-desktop.webp",
+    "productStart": 995,
+    "width": 1920
+  },
+  {
+    "documentWidth": 1425,
+    "h1": 1,
+    "heroHeight": 370,
+    "heroSource": "http://localhost:4176/images/category/plates-vault-desktop.webp",
+    "productStart": 995,
+    "width": 1440
+  },
+  {
+    "documentWidth": 1265,
+    "h1": 1,
+    "heroHeight": 370,
+    "heroSource": "http://localhost:4176/images/category/plates-vault-desktop.webp",
+    "productStart": 995,
+    "width": 1280
+  },
+  {
+    "documentWidth": 1009,
+    "h1": 1,
+    "heroHeight": 370,
+    "heroSource": "http://localhost:4176/images/category/plates-vault-desktop.webp",
+    "productStart": 995,
+    "width": 1024
+  },
+  {
+    "documentWidth": 753,
+    "h1": 1,
+    "heroHeight": 517.21875,
+    "heroSource": "http://localhost:4176/images/category/plates-vault-mobile.webp",
+    "productStart": 1142.21875,
+    "width": 768
+  },
+  {
+    "documentWidth": 415,
+    "h1": 1,
+    "heroHeight": 519.75,
+    "heroSource": "http://localhost:4176/images/category/plates-vault-mobile.webp",
+    "productStart": 1212.875,
+    "width": 430
+  },
+  {
+    "documentWidth": 375,
+    "h1": 1,
+    "heroHeight": 546.140625,
+    "heroSource": "http://localhost:4176/images/category/plates-vault-mobile.webp",
+    "productStart": 1229.609375,
+    "width": 390
+  },
+  {
+    "documentWidth": 360,
+    "h1": 1,
+    "heroHeight": 546.140625,
+    "heroSource": "http://localhost:4176/images/category/plates-vault-mobile.webp",
+    "productStart": 1227.640625,
+    "width": 375
+  }
+]

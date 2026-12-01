@@ -3,14 +3,36 @@ export function revealCategory(root: HTMLElement) {
   const m = gsap.matchMedia();
   m.add("(prefers-reduced-motion: no-preference)", () => {
     const ctx = gsap.context(() => {
-      gsap.from("[data-category-title]", {
-        y: 30,
-        opacity: 0,
-        duration: 0.7,
-        ease: "power2.out",
-      });
-      gsap.from("[data-category-copy]", { y: 6, opacity: 0, duration: 0.6 });
-      gsap.from("[data-category-photo]", { scale: 1.025, duration: 0.85 });
+      const entrance = gsap.timeline({ defaults: { ease: "power3.out" } });
+      entrance
+        .from(
+          "[data-category-curtain]",
+          { clipPath: "inset(0 0 0 100%)", duration: 0.85 },
+          0,
+        )
+        .from("[data-category-photo]", { scale: 1.035, duration: 1 }, 0)
+        .from(
+          "[data-category-breadcrumb]",
+          { opacity: 0, y: 5, duration: 0.45 },
+          0.05,
+        )
+        .from(
+          "[data-category-eyebrow]",
+          { opacity: 0, y: 6, duration: 0.5 },
+          0.1,
+        )
+        .from("[data-category-title]", { yPercent: 110, duration: 0.75 }, 0.12)
+        .from("[data-category-copy]", { opacity: 0, y: 8, duration: 0.6 }, 0.22)
+        .from(
+          "[data-weight]",
+          { opacity: 0, y: 10, duration: 0.5, stagger: 0.065 },
+          0.25,
+        )
+        .from(
+          "[data-category-brand]",
+          { opacity: 0, y: 6, duration: 0.5, stagger: 0.07 },
+          0.4,
+        );
     }, root);
     return () => ctx.revert();
   });
