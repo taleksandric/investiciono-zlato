@@ -1,3 +1,4 @@
+import { StoreLocator } from "./components/home/StoreLocator";
 import { InvestmentJournal } from "./components/home/InvestmentJournal";
 import { PrivateClientService } from "./components/home/PrivateClientService";
 import { ConsultationDrawer } from "./components/consultation/ConsultationDrawer";
@@ -161,6 +162,7 @@ export function App() {
           onConsultation={() => setOverlay("consultation")}
         />
         <InvestmentJournal />
+        <StoreLocator />
       </main>
       <footer className="flex flex-wrap justify-between gap-3 bg-ivory px-6 pb-6 text-xs text-espresso/60 md:px-12 xl:px-20">
         <span>© Zlatni Standard</span>

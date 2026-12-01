@@ -322,3 +322,17 @@ article[aria-hidden="true"] .scene-copy {
   .commerce-panel[data-consultation="true"][open],
   .commerce-panel[data-consultation="true"]::backdrop { animation: none; }
 }
+
+/* MapLibre owns geographic transforms; animate only the marker's inner symbol. */
+.location-map-marker { border:0; background:none; padding:0; width:56px; height:62px; cursor:pointer; color:#F3EDE3; }
+.location-map-marker[hidden] { display:none; }
+.location-map-marker:focus-visible { outline:2px solid #352A23; outline-offset:5px; }
+.location-map-pin { display:flex; align-items:center; justify-content:center; width:54px; height:54px; border:1px solid #AD8A4D; background:#352A23; border-radius:50% 50% 50% 8%; transform:rotate(-45deg); box-shadow:0 3px 8px #352a2325; transition:opacity .35s; }
+.location-map-pin svg { transform:rotate(45deg); }
+.location-map-marker[data-active="false"] .location-map-pin { background:#897B68; }
+.location-map-marker[data-arriving="true"] .location-map-pin { opacity:.2; }
+.location-map-label { position:absolute; top:69px; left:50%; transform:translateX(-50%); white-space:nowrap; padding:6px 10px; background:#FCFAF7; color:#352A23; font:500 13px 'Josefin Sans',sans-serif; border:1px solid #C9B69A; transition:opacity .35s; }
+.location-map-marker[data-arriving="true"] .location-map-label { opacity:0; }
+#store-locator .maplibregl-ctrl-attrib { background:#fcfaf7ed; color:#352A23; font-size:10px; }
+#store-locator .maplibregl-canvas:focus-visible { outline:2px solid #AD8A4D; outline-offset:-3px; }
+@media (prefers-reduced-motion: reduce) { .location-map-pin,.location-map-label { transition:none; } }

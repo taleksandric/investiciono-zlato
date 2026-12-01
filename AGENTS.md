@@ -135,3 +135,10 @@ This is a React/Vite/TypeScript interactive frontend design prototype, later man
 - Single-flow introduction and blog CTA above asymmetric featured article and two stacked editorial cards. Stack on mobile, no carousel.
 - Preserve original homepage H17–H20 and P35–P38 and verified article URLs; fourth article stays as a compact related reading link. Dates are verified update dates, never invented publication dates or reading times.
 - Local AI editorial illustrations are not product photographs. No fabricated charts, market values, branding or inscriptions. Use accessible alt descriptions, lazy imagery, reduced-motion-aware masked reveal and cleanup.
+
+## Store locator
+- StoreLocator follows Investment Journal. No later sections without a request.
+- Use verified branch data in src/data/storeLocations.ts; never copy fictional reference-image addresses/hours. Preserve branch URLs, phone and email anchors. Resolve official-source conflicts with the client; unknown hours remain unknown.
+- Keep a single lazy MapLibre instance and replaceable authorized provider/style, visible attribution, honest loading/error/retry. No iframe, fake map, visitor geolocation, secret frontend key or paid subscription.
+- Map camera and business-hours logic stay independent of React/GSAP. Stop prior flights on selection; reduced motion jumps. Animate only marker interiors; preserve geographic anchors. Cooperative mobile gestures and disabled wheel zoom must not trap page scrolling.
+- See docs/store-locator.md for provenance, Saturday conflict, provider terms and Hyvä migration.

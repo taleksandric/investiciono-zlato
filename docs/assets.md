@@ -244,3 +244,6 @@ Generated with built-in imagegen, optimized as local WebP. No actual manufacture
 - `public/images/blog/coin-detail.webp`: close oblique editorial view of unmarked gold rounds on linen/walnut, authentic metallic texture and reeded rims; no invented coin inscriptions, branding or financial data.
 - `public/images/blog/private-research.webp`: photorealistic warm research desk with blank cream notebook, fountain pen, brass magnifier, closed walnut presentation case, blurred books; no text, numbers, charts, logos or packshots.
 These are editorial interpretations, not commerce images. Original article content and links: docs/investment-journal.md.
+
+## Store locator (2026-12-01)
+No generated imagery or store photography. Existing logo-original.png remains unchanged in the map nameplate. The neutral location pin is a geometric UI symbol, not recreated branding. Local Private Vault vector style derives from OpenFreeMap Positron; live vector data/fonts and visible OpenFreeMap/OpenMapTiles/OSM attribution remain provider-owned. See docs/store-locator.md for source links and terms.
