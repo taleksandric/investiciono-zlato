@@ -247,3 +247,9 @@ These are editorial interpretations, not commerce images. Original article conte
 
 ## Store locator (2026-12-01)
 No generated imagery or store photography. Existing logo-original.png remains unchanged in the map nameplate. The neutral location pin is a geometric UI symbol, not recreated branding. Local Private Vault vector style derives from OpenFreeMap Positron; live vector data/fonts and visible OpenFreeMap/OpenMapTiles/OSM attribution remain provider-owned. See docs/store-locator.md for source links and terms.
+
+## Newsletter macro gold — 2026-12-01
+- Local asset: `public/images/newsletter/gold-relief.png` (2172 × 724).
+- Generated with built-in imagegen; original output `~/.codex/generated_images/01a2290c-322a-7c21-b278-e10c17e7895d/exec-4c31dea7-6de0-4629-9f08-63a242a82ebc.png`.
+- Editorial interpretation of sculptural gold, not an authenticated artifact, catalog product or brand. Empty alt as decorative background; actual headings and form are HTML.
+- Prompt: Create a photorealistic luxury editorial website background, panoramic 3:1. Private Vault art direction. Left third extreme macro of sculptural gold relief: a cropped classical face and laurel craftsmanship, tactile fine engraved metal, not an identifiable historical coin or catalog product, no inscriptions, no lettering, no logo. Warm directional amber light, deep espresso natural shadows. Right two thirds quiet very dark espresso #191512 negative space for HTML typography. Along the lower edge a single elegant organic folded sheet of real gold, low sweeping undulation from left to right, softly lit edge, not a vector wave, not a glowing graphic. Bottom edge fades naturally to nearly solid #191512 so it joins a footer. No text, no UI, no particles, no vault, no bars, no packaging, no gradients drawn as graphics. Museum-quality macro photography, restrained sophisticated material realism.

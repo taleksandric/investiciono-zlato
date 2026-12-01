@@ -37,3 +37,6 @@ New owner-supplied marketing section follows GoldThroughTheAges, with verified `
 
 ## FAQ addition — 2026-12-01
 FrequentlyAskedQuestions follows StoreLocator. Original `/najcesce-postavljana-pitanja-faq` Q28/32/13/15, Q2/10, Q19/20/21/30 and Q4/23/16 are integrated verbatim in four homepage categories; complete answer HTML and links are preserved. All 39 source questions and original structured data are archived in docs/faq. A visible full-FAQ link retains access to the remainder. Existing FAQ URL and Magento schema ownership are unchanged; archived items are not approved deletions. Certification scope and Belgrade-only pickup wording require client review. New owner-provided introduction complements original FAQ content.
+
+### Newsletter and footer — 2026-12-01
+Owner's cinematic newsletter copy replaces the original newsletter marketing introduction. Original footer product/company/legal/social/contact destinations are represented in `src/data/footer.ts` and `NewsletterFooter`; branch data is shared with StoreLocator. Original Google Maps anchor remains archived while the locator supplies verified directions. Original newsletter POST action is intentionally inactive in this frontend prototype. See `docs/newsletter-footer.md`; production SEO reconciliation remains required.

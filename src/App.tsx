@@ -1,3 +1,4 @@
+import { NewsletterFooter } from "./components/footer/NewsletterFooter";
 import { FrequentlyAskedQuestions } from "./components/home/FrequentlyAskedQuestions";
 import { StoreLocator } from "./components/home/StoreLocator";
 import { InvestmentJournal } from "./components/home/InvestmentJournal";
@@ -166,9 +167,7 @@ export function App() {
         <StoreLocator />
       <FrequentlyAskedQuestions />
       </main>
-      <footer className="flex flex-wrap justify-between gap-3 bg-ivory px-6 pb-6 text-xs text-espresso/60 md:px-12 xl:px-20">
-        <span>© Zlatni Standard</span>
-      </footer>
+      <NewsletterFooter />
     </>
   );
 }

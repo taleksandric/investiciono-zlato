@@ -149,3 +149,10 @@ This is a React/Vite/TypeScript interactive frontend design prototype, later man
 - Preserve original FAQ questions/complete answers/links in src/data/faqs.ts and archived inventory in docs/faq. Never invent payment/delivery/buyback terms. Retain client-review flags for original certification claims and Belgrade-only collection wording.
 - One expanded question, native accessible buttons, closed panels inert, all answers in HTML before interaction. Interrupted transitions must not clip content; respect reduced motion and clean up animations. No fetch-on-click.
 - Magento owns FAQPage schema; avoid duplicate schema and never promise rich results. See docs/faq/README.md.
+
+## Cinematic newsletter and footer
+- Newsletter and global footer follow FAQ as one connected espresso composition. Preserve all earlier sections and keep Live Gold Market disabled.
+- Use authentic unchanged logo, local macro gold editorial artwork and photographic metallic transition; no fictional branding, inscriptions, investment guarantees or glossy gradient buttons.
+- Footer destinations come from the original source inventory and verified branch data. Preserve silver and legal links; never invent social accounts, company details, policies or payment badges. Copyright year is dynamic.
+- Prototype newsletter performs local email/consent validation only, with accessible errors/loading and explicit non-subscription confirmation. Never transmit, persist or log email addresses. Clear successful inputs and clean up timers. Future Magento integration owns actual subscription, CSRF and server validation.
+- Scope cinematic reveals, clean up GSAP and respect reduced motion. Keep important footer links and copy in HTML without interaction.
