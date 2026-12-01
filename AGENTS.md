@@ -142,3 +142,10 @@ This is a React/Vite/TypeScript interactive frontend design prototype, later man
 - Keep a single lazy MapLibre instance and replaceable authorized provider/style, visible attribution, honest loading/error/retry. No iframe, fake map, visitor geolocation, secret frontend key or paid subscription.
 - Map camera and business-hours logic stay independent of React/GSAP. Stop prior flights on selection; reduced motion jumps. Animate only marker interiors; preserve geographic anchors. Cooperative mobile gestures and disabled wheel zoom must not trap page scrolling.
 - See docs/store-locator.md for provenance, Saturday conflict, provider terms and Hyvä migration.
+
+## Premium FAQ
+- FrequentlyAskedQuestions follows StoreLocator; no Newsletter/Footer or later sections without request. Preserve all earlier sections and keep market disabled.
+- Centered single-column intro, compact category navigation, one 950–1100px accordion and restrained support CTA. No split columns, background imagery, decorative eyebrow lines, rounded cards or tiny typography.
+- Preserve original FAQ questions/complete answers/links in src/data/faqs.ts and archived inventory in docs/faq. Never invent payment/delivery/buyback terms. Retain client-review flags for original certification claims and Belgrade-only collection wording.
+- One expanded question, native accessible buttons, closed panels inert, all answers in HTML before interaction. Interrupted transitions must not clip content; respect reduced motion and clean up animations. No fetch-on-click.
+- Magento owns FAQPage schema; avoid duplicate schema and never promise rich results. See docs/faq/README.md.

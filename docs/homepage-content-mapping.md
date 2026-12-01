@@ -34,3 +34,6 @@ For each future block: reference source IDs → preserve approved wording/inline
 
 ## Private client service addition — 2026-12-01
 New owner-supplied marketing section follows GoldThroughTheAges, with verified `/contact` and `/pravila-privatnosti` links and phone/branch data. It does not replace H1/P2 office announcement, H21 contact utility, deferred footer contacts or existing wholesale copy/links. No earlier SEO paragraphs changed. Consultation requests are a proposed frontend-only demonstration, requiring approval and future Magento integration; see `private-client-service.md`.
+
+## FAQ addition — 2026-12-01
+FrequentlyAskedQuestions follows StoreLocator. Original `/najcesce-postavljana-pitanja-faq` Q28/32/13/15, Q2/10, Q19/20/21/30 and Q4/23/16 are integrated verbatim in four homepage categories; complete answer HTML and links are preserved. All 39 source questions and original structured data are archived in docs/faq. A visible full-FAQ link retains access to the remainder. Existing FAQ URL and Magento schema ownership are unchanged; archived items are not approved deletions. Certification scope and Belgrade-only pickup wording require client review. New owner-provided introduction complements original FAQ content.
