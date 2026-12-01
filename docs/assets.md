@@ -237,3 +237,10 @@ Full source URLs, attribution and illustration limitations: `docs/gold-history-s
 - Source: dedicated built-in imagegen output `exec-23f8e782-2761-43e3-917f-4521aa5a638a.png`; resized/compressed locally. Not a company photo or employee portrait.
 - Prompt: natural candid consultation, customer in cream jacket on left, understated professional male on right, walnut desk and shelves, ivory curtains and soft daylight, medium-wide framing with both heads and anatomically realistic resting hands visible, notebook/water/coffee, no logos/text/branding, no money or gold packshots, no camera gaze or handshake. Neutral Private Vault warm tones. Independent photograph, no baked UI.
 - Generated folder and all objects unbranded. No fictional Zlatni Standard mark used. Native original site logo untouched.
+
+## Investment Journal editorial images — 2026-12-01
+Generated with built-in imagegen, optimized as local WebP. No actual manufacturer/product representation.
+- `public/images/blog/global-research.webp`: photorealistic warm espresso library, bronze globe on right, books and negative space on left; no readable labels, charts, financial figures, logos or UI.
+- `public/images/blog/coin-detail.webp`: close oblique editorial view of unmarked gold rounds on linen/walnut, authentic metallic texture and reeded rims; no invented coin inscriptions, branding or financial data.
+- `public/images/blog/private-research.webp`: photorealistic warm research desk with blank cream notebook, fountain pen, brass magnifier, closed walnut presentation case, blurred books; no text, numbers, charts, logos or packshots.
+These are editorial interpretations, not commerce images. Original article content and links: docs/investment-journal.md.

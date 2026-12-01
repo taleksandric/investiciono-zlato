@@ -129,3 +129,9 @@ This is a React/Vite/TypeScript interactive frontend design prototype, later man
 - Warm ivory 45/55 editorial composition with dedicated local illustrative consultation photo, real HTML copy and mandatory 40px MessagesSquare/ShieldCheck/Handshake benefits. No fictional staff, premises or branding.
 - Consultation uses the one shared App overlay and native Panel; no second manager. Optional budget, method-dependent contact validation, verified branches and privacy URL. No real submission, storage, analytics or CRM; explicitly labeled demonstration and non-booking confirmation. Clear personal inputs on close/success.
 - New scheduling service needs client approval and server-side Magento integration. Keep verified contact links, no invented appointment slots, claims or policy. Calmer curtain/heading/benefit reveal and restrained parallax; no pin; reduced motion and cleanup required.
+
+## Investment Journal
+- InvestmentJournal follows PrivateClientService; no subsequent sections without request. Preserve previous sections.
+- Single-flow introduction and blog CTA above asymmetric featured article and two stacked editorial cards. Stack on mobile, no carousel.
+- Preserve original homepage H17–H20 and P35–P38 and verified article URLs; fourth article stays as a compact related reading link. Dates are verified update dates, never invented publication dates or reading times.
+- Local AI editorial illustrations are not product photographs. No fabricated charts, market values, branding or inscriptions. Use accessible alt descriptions, lazy imagery, reduced-motion-aware masked reveal and cleanup.

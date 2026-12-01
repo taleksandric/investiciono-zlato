@@ -1,3 +1,4 @@
+import { InvestmentJournal } from "./components/home/InvestmentJournal";
 import { PrivateClientService } from "./components/home/PrivateClientService";
 import { ConsultationDrawer } from "./components/consultation/ConsultationDrawer";
 import { GoldThroughTheAges } from "./components/home/GoldThroughTheAges";
@@ -159,6 +160,7 @@ export function App() {
         <PrivateClientService
           onConsultation={() => setOverlay("consultation")}
         />
+        <InvestmentJournal />
       </main>
       <footer className="flex flex-wrap justify-between gap-3 bg-ivory px-6 pb-6 text-xs text-espresso/60 md:px-12 xl:px-20">
         <span>© Zlatni Standard</span>
