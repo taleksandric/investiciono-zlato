@@ -1,4 +1,8 @@
-import { Eye, ShoppingBag, Info } from "lucide-react";
+import {
+  ProductPhotograph,
+  type ProductPhotographData,
+} from "./ProductPhotograph";
+import { Eye, ShoppingBag, Info, ArrowUpRight } from "lucide-react";
 import { galleryTitle, galleryAvailability } from "../../utils/productDisplay";
 import { unitPrice } from "../../utils/productPricing.mjs";
 import { formatPrice } from "../../data/products";
@@ -9,35 +13,26 @@ export function ProductCard(
     onQuick: () => void;
     onAdd: () => void;
     listing?: boolean;
+    scene?: ProductPhotographData;
   },
 ) {
   const p = props.product;
   if (props.listing)
     return (
       <article className="group flex h-full min-w-0 flex-col">
-        <div className="relative overflow-hidden bg-ivory">
-          <a
-            href={p.href}
-            aria-label={p.name}
-            className="block h-[260px] px-2 pb-12 pt-12 sm:h-[340px] sm:pl-2 sm:pr-12 sm:pb-12 sm:pt-4 2xl:px-5"
-          >
-            <img
-              src={p.listingImage ?? p.image}
-              alt={p.name}
-              width={400}
-              height={400}
-              loading="lazy"
-              className="h-full w-full object-contain mix-blend-multiply transition-transform duration-300 [@media(hover:hover)]:group-hover:scale-[1.04] group-focus-within:scale-[1.04] motion-reduce:transform-none motion-reduce:transition-none"
-            />
-          </a>
-          <div className="absolute right-1 top-1 flex bg-ivory/90 [&_svg]:h-5 [&_svg]:w-5 sm:right-2 sm:top-2 sm:flex-col 2xl:flex-row sm:[&_svg]:h-[22px] sm:[&_svg]:w-[22px]">
+        <div className="relative isolate overflow-hidden rounded-[3px] bg-[#b9aa96]">
+          <ProductPhotograph product={p} scene={props.scene} />
+          <div className="absolute right-1 top-1 flex bg-porcelain/90 [&_svg]:h-[22px] [&_svg]:w-[22px] sm:right-2 sm:top-2">
             <ProductActions {...props} />
           </div>
           <button
             onClick={props.onQuick}
-            className="absolute inset-x-0 bottom-0 flex min-h-11 items-center justify-center gap-2 bg-sand/15 text-sm text-espresso transition-[transform,opacity,background-color] duration-300 hover:bg-sand/35 [@media(hover:hover)]:translate-y-1 [@media(hover:hover)]:opacity-80 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 motion-reduce:transform-none motion-reduce:transition-none sm:text-base"
+            className="absolute inset-x-0 bottom-0 flex min-h-11 items-center justify-center gap-2 bg-vault/80 px-2 text-sm text-ivory backdrop-blur-sm transition-[background-color,padding] duration-300 hover:bg-vault/95 group-focus-within:bg-vault/95 motion-reduce:transition-none sm:text-base"
           >
-            <Eye size={19} strokeWidth={1.5} /> Brzi pregled
+            <span className="flex items-center gap-2 transition-transform duration-300 group-hover:-translate-y-0.5 group-focus-within:-translate-y-0.5 motion-reduce:transform-none motion-reduce:transition-none">
+              <Eye size={20} strokeWidth={1.5} className="text-sand" /> Brzi
+              pregled <ArrowUpRight size={17} className="hidden sm:block" />
+            </span>
           </button>
         </div>
         <div className="flex flex-1 flex-col pt-3 sm:pt-4">

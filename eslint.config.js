@@ -15,5 +15,8 @@ export default tseslint.config(
       "@typescript-eslint/no-explicit-any": "error",
     },
   },
-  { files: ["tests/**/*.mjs"], languageOptions: { globals: globals.node } },
+  {
+    files: ["tests/**/*.mjs", "scripts/**/*.mjs"],
+    languageOptions: { globals: globals.node },
+  },
 );

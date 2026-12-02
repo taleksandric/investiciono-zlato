@@ -1,0 +1,145 @@
+[
+  {
+    "source": "public/images/category/catalog-0.png",
+    "output": "public/images/category/commerce/product-0.webp",
+    "bounds": {
+      "left": 77,
+      "top": 19,
+      "width": 200,
+      "height": 314
+    },
+    "method": "edge-connected neutral background alpha only; opaque RGB preserved; lossless WebP"
+  },
+  {
+    "source": "public/images/category/catalog-1.png",
+    "output": "public/images/category/commerce/product-1.webp",
+    "bounds": {
+      "left": 60,
+      "top": 5,
+      "width": 235,
+      "height": 340
+    },
+    "method": "edge-connected neutral background alpha only; opaque RGB preserved; lossless WebP"
+  },
+  {
+    "source": "public/images/category/catalog-2.png",
+    "output": "public/images/category/commerce/product-2.webp",
+    "bounds": {
+      "left": 81,
+      "top": 32,
+      "width": 183,
+      "height": 291
+    },
+    "method": "edge-connected neutral background alpha only; opaque RGB preserved; lossless WebP"
+  },
+  {
+    "source": "public/images/category/catalog-3.png",
+    "output": "public/images/category/commerce/product-3.webp",
+    "bounds": {
+      "left": 68,
+      "top": 16,
+      "width": 209,
+      "height": 327
+    },
+    "method": "edge-connected neutral background alpha only; opaque RGB preserved; lossless WebP"
+  },
+  {
+    "source": "public/images/category/catalog-4.png",
+    "output": "public/images/category/commerce/product-4.webp",
+    "bounds": {
+      "left": 80,
+      "top": 27,
+      "width": 188,
+      "height": 298
+    },
+    "method": "edge-connected neutral background alpha only; opaque RGB preserved; lossless WebP"
+  },
+  {
+    "source": "public/images/category/catalog-5.png",
+    "output": "public/images/category/commerce/product-5.webp",
+    "bounds": {
+      "left": 73,
+      "top": 16,
+      "width": 205,
+      "height": 320
+    },
+    "method": "edge-connected neutral background alpha only; opaque RGB preserved; lossless WebP"
+  },
+  {
+    "source": "public/images/category/catalog-6.png",
+    "output": "public/images/category/commerce/product-6.webp",
+    "bounds": {
+      "left": 72,
+      "top": 15,
+      "width": 206,
+      "height": 322
+    },
+    "method": "edge-connected neutral background alpha only; opaque RGB preserved; lossless WebP"
+  },
+  {
+    "source": "public/images/category/catalog-7.png",
+    "output": "public/images/category/commerce/product-7.webp",
+    "bounds": {
+      "left": 73,
+      "top": 15,
+      "width": 204,
+      "height": 321
+    },
+    "method": "edge-connected neutral background alpha only; opaque RGB preserved; lossless WebP"
+  },
+  {
+    "source": "public/images/category/catalog-8.png",
+    "output": "public/images/category/commerce/product-8.webp",
+    "bounds": {
+      "left": 60,
+      "top": 7,
+      "width": 233,
+      "height": 338
+    },
+    "method": "edge-connected neutral background alpha only; opaque RGB preserved; lossless WebP"
+  },
+  {
+    "source": "public/images/category/catalog-9.png",
+    "output": "public/images/category/commerce/product-9.webp",
+    "bounds": {
+      "left": 77,
+      "top": 28,
+      "width": 189,
+      "height": 298
+    },
+    "method": "edge-connected neutral background alpha only; opaque RGB preserved; lossless WebP"
+  },
+  {
+    "source": "public/images/category/catalog-10.png",
+    "output": "public/images/category/commerce/product-10.webp",
+    "bounds": {
+      "left": 58,
+      "top": 6,
+      "width": 235,
+      "height": 341
+    },
+    "method": "edge-connected neutral background alpha only; opaque RGB preserved; lossless WebP"
+  },
+  {
+    "source": "public/images/category/catalog-11.png",
+    "output": "public/images/category/commerce/product-11.webp",
+    "bounds": {
+      "left": 77,
+      "top": 28,
+      "width": 188,
+      "height": 297
+    },
+    "method": "edge-connected neutral background alpha only; opaque RGB preserved; lossless WebP"
+  },
+  {
+    "source": "public/images/category/catalog-12.png",
+    "output": "public/images/category/commerce/product-12.webp",
+    "bounds": {
+      "left": 20,
+      "top": 39,
+      "width": 308,
+      "height": 275
+    },
+    "method": "edge-connected neutral background alpha only; opaque RGB preserved; lossless WebP"
+  }
+]

@@ -209,7 +209,7 @@ export function FilterDropdown({
         ref={button}
         aria-expanded={open}
         onClick={() => setOpen(!open)}
-        className="flex min-h-12 items-center gap-3 border border-gold/25 px-4 text-sm"
+        className="flex min-h-12 items-center gap-2 px-3 text-[15px] transition-colors hover:bg-sand/20"
       >
         {label}
         <ChevronDown size={18} />

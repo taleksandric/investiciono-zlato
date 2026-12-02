@@ -145,18 +145,17 @@ test("Category server-rendered markup preserves source H1, SEO content and real 
   assert.equal(original.intro, platesCategory.intro);
 });
 
-test("Upper category navigation keeps six source links, local images and route selection", () => {
+test("Upper category navigation keeps six source links, text-only weights and route selection", () => {
   const { CategoryNavigation } = bundle(
     "src/components/category/CategoryNavigation.tsx",
   );
-  for (const link of platesCategory.subcategories)
-    assert.ok(fs.existsSync("public" + link.image));
   const parent = renderToStaticMarkup(
     createElement(CategoryNavigation, { category: platesCategory }),
   );
   assert.equal((parent.match(/aria-current="page"/g) || []).length, 1);
   for (const link of platesCategory.subcategories)
     assert.ok(parent.includes(link.href));
+  assert.doesNotMatch(parent, /<img/);
   const { FilterFields } = bundle(
     "src/components/category/CategoryFilters.tsx",
   );
@@ -236,4 +235,19 @@ test("Gallery presentation preserves canonical names and exposes detail actions 
   );
   assert.ok(unavailable.includes("Opcije kupovine"));
   assert.ok(!unavailable.includes("Dodaj u korpu"));
+});
+
+test("Photographic assets preserve catalog identity and stay local", () => {
+  for (const product of platesCategory.products) {
+    const scene = platesCategory.gallery[product.id];
+    assert.ok(scene);
+    assert.ok(fs.existsSync("public" + scene.cutout));
+    assert.ok(fs.existsSync("public" + scene.backdrop));
+  }
+  const { CategoryGuide } = bundle("src/components/category/CategoryGuide.tsx");
+  const html = renderToStaticMarkup(
+    createElement(CategoryGuide, { guide: platesCategory.education[3] }),
+  );
+  assert.ok(html.includes(platesCategory.education[3].href));
+  assert.doesNotMatch(html, /data-product-id/);
 });

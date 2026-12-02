@@ -1,9 +1,10 @@
+import { CategoryGuide } from "../components/category/CategoryGuide";
 import { CategoryHero } from "../components/category/CategoryHero";
 import { CategoryNavigation } from "../components/category/CategoryNavigation";
 import { CategorySort } from "../components/category/CategorySort";
 import { FaqAccordion } from "../components/faq/FaqAccordion";
 import { faqs, faqSource } from "../data/faqs";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   SlidersHorizontal,
   LayoutGrid,
@@ -91,7 +92,7 @@ export default function CategoryPage({
     >
       <CategoryHero category={category} />
       <CategoryNavigation category={category} />
-      <div className="mx-auto max-w-[1960px] px-5 md:px-12 xl:px-20">
+      <div className="mx-auto max-w-[1960px] px-4 md:px-12 xl:px-20">
         <section aria-label="Katalog proizvoda" className="pb-12">
           <div className="sticky top-[var(--header-height,118px)] z-20 flex flex-wrap items-center gap-2 border-y border-gold/20 bg-ivory py-3">
             <button
@@ -101,7 +102,7 @@ export default function CategoryPage({
               <SlidersHorizontal size={21} />
               Filteri {activeCount(state) > 0 && `(${activeCount(state)})`}
             </button>
-            <div className="hidden gap-2 2xl:flex">
+            <div className="hidden gap-1 xl:flex">
               {filterGroups.map(([group, label]) => (
                 <FilterDropdown
                   key={group}
@@ -213,35 +214,46 @@ export default function CategoryPage({
             ref={grid}
             className={
               state.view === "gallery"
-                ? "relative grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3 xl:grid-cols-4"
+                ? "relative grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-4"
                 : "relative space-y-3"
             }
           >
-            {visible.map((p) => (
-              <div key={p.id} data-product-id={p.id}>
-                {state.view === "gallery" ? (
-                  <ProductCard
-                    listing
-                    product={p}
-                    saved={commerce.saved.includes(p.id)}
-                    compared={commerce.compared.includes(p.id)}
-                    onSave={() => commerce.onSave(p.id)}
-                    onCompare={() => commerce.onCompare(p.id)}
-                    onQuick={() => commerce.onQuick(p)}
-                    onAdd={() => commerce.onAdd(p, 1)}
-                  />
-                ) : (
-                  <InvestmentProductRow
-                    product={p}
-                    saved={commerce.saved.includes(p.id)}
-                    compared={commerce.compared.includes(p.id)}
-                    onSave={() => commerce.onSave(p.id)}
-                    onCompare={() => commerce.onCompare(p.id)}
-                    onQuick={() => commerce.onQuick(p)}
-                    onAdd={() => commerce.onAdd(p, 1)}
-                  />
-                )}
-              </div>
+            {visible.map((p, index) => (
+              <Fragment key={p.id}>
+                <div key={p.id} data-product-id={p.id}>
+                  {state.view === "gallery" ? (
+                    <ProductCard
+                      listing
+                      scene={category.gallery?.[p.id]}
+                      product={p}
+                      saved={commerce.saved.includes(p.id)}
+                      compared={commerce.compared.includes(p.id)}
+                      onSave={() => commerce.onSave(p.id)}
+                      onCompare={() => commerce.onCompare(p.id)}
+                      onQuick={() => commerce.onQuick(p)}
+                      onAdd={() => commerce.onAdd(p, 1)}
+                    />
+                  ) : (
+                    <InvestmentProductRow
+                      product={p}
+                      saved={commerce.saved.includes(p.id)}
+                      compared={commerce.compared.includes(p.id)}
+                      onSave={() => commerce.onSave(p.id)}
+                      onCompare={() => commerce.onCompare(p.id)}
+                      onQuick={() => commerce.onQuick(p)}
+                      onAdd={() => commerce.onAdd(p, 1)}
+                    />
+                  )}
+                </div>
+                {index === 3 &&
+                  state.view === "gallery" &&
+                  state.page === 1 &&
+                  activeCount(state) === 0 &&
+                  visible.length >= 8 &&
+                  category.education?.[3] && (
+                    <CategoryGuide guide={category.education[3]} />
+                  )}
+              </Fragment>
             ))}
           </div>
           {!filtered.length && (

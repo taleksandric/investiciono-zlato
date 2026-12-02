@@ -1,4 +1,6 @@
 import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+gsap.registerPlugin(ScrollTrigger);
 export function revealCategory(root: HTMLElement) {
   const m = gsap.matchMedia();
   m.add("(prefers-reduced-motion: no-preference)", () => {
@@ -29,9 +31,29 @@ export function revealCategory(root: HTMLElement) {
           0.25,
         )
         .from(
-          "[data-category-brand]",
+          "[data-category-trust]",
           { opacity: 0, y: 6, duration: 0.5, stagger: 0.07 },
           0.4,
+        );
+      gsap.to("[data-category-photo]", {
+        y: 14,
+        ease: "none",
+        scrollTrigger: {
+          trigger: "[data-category-hero]",
+          start: "top top",
+          end: "bottom top",
+          scrub: true,
+        },
+      });
+      root
+        .querySelectorAll("[data-category-guide]")
+        .forEach((banner) =>
+          gsap.from(banner, {
+            opacity: 0,
+            y: 12,
+            duration: 0.6,
+            scrollTrigger: { trigger: banner, start: "top 94%", once: true },
+          }),
         );
     }, root);
     return () => ctx.revert();

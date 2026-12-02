@@ -58,10 +58,11 @@ export function CategorySort({
         aria-expanded={open}
         aria-controls="category-sort-options"
         onClick={() => setOpen(!open)}
-        className="flex h-12 w-full items-center justify-between gap-2 border border-gold/25 bg-porcelain px-3 text-sm lg:min-w-56 lg:px-4"
+        className="flex h-12 w-full items-center justify-between gap-2 border border-gold/25 bg-porcelain px-3 text-[15px] lg:min-w-56 lg:px-4"
       >
         <ArrowDownWideNarrow size={18} className="shrink-0" />
-        <span className="truncate">
+        <span className="sm:hidden">Sortiranje</span>
+        <span className="hidden truncate sm:inline">
           {sorts.find(([key]) => key === value)?.[1]}
         </span>
         <ChevronDown size={15} className="shrink-0" />

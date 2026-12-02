@@ -15,6 +15,7 @@ export interface Category {
   hero: { desktop: string; mobile: string; alt: string; theme?: "vault" };
   subcategories: { label: string; href: string; image?: string }[];
   manufacturers: typeof manufacturers;
+  gallery?: Record<string, { cutout: string; backdrop: string }>;
   products: Product[];
   faqIds?: string[];
   education?: { title: string; href: string; description: string }[];
@@ -46,24 +47,39 @@ export const platesCategory: Category = {
   },
   hero: {
     theme: "vault",
-    desktop: "/images/category/plates-vault-desktop.webp",
-    mobile: "/images/category/plates-vault-mobile.webp",
+    desktop: "/images/category/commerce/hero-desktop.webp",
+    mobile: "/images/category/commerce/hero-mobile.webp",
     alt: "Urednička kompozicija zlatne pločice u zaštitnom pakovanju na tamnom kamenu i bronzanoj podlozi",
   },
   subcategories: goldCategories
     .find((c) => c.href === "/zlatne-plocice.html")!
-    .children!.map((c, index) => ({
+    .children!.map((c) => ({
       ...c,
-      image: [
-        "/images/category/weights/0-5g.svg",
-        "/images/category/weights/1g.svg",
-        "/images/category/weights/2g.svg",
-        "/images/category/weights/5g.svg",
-        "/images/category/weights/10g.svg",
-        "/images/category/weights/20g.svg",
-      ][index],
       href: "https://investiciono-zlato.rs" + c.href,
     })),
+  gallery: Object.fromEntries(
+    [
+      "plate-0",
+      "plate-1",
+      "gold-1g",
+      "plate-3",
+      "plate-4",
+      "plate-5",
+      "plate-6",
+      "plate-7",
+      "plate-8",
+      "plate-9",
+      "plate-10",
+      "gold-10g",
+      "plate-12",
+    ].map((id, index) => [
+      id,
+      {
+        cutout: `/images/category/commerce/product-${index}.webp`,
+        backdrop: `/images/category/commerce/stone-${index % 2 ? "champagne" : "espresso"}.webp`,
+      },
+    ]),
+  ),
   manufacturers: manufacturers.filter((m) =>
     ["c_hafner", "argor_heraeus"].includes(m.id),
   ),

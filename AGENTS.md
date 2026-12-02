@@ -177,3 +177,10 @@ This is a React/Vite/TypeScript interactive frontend design prototype, later man
 - Owner rejected white photographic blocks and undersized packaging. Blend original catalog imagery into the surrounding Warm Ivory and enlarge intact packaging; no replacement artwork, stretching or altered markings. This supersedes the initial Porcelain photo-surface request for category gallery cards.
 - Quick Buy stays along the photograph bottom, always discoverable and fully visible on touch/focus. Wishlist/comparison remain in the photograph area without covering packaging. Preserve reduced-motion behavior and existing FLIP transitions.
 - Manufacturer selection uses shared filters with authentic logos/names, custom visible checkbox states, compact weight choices, native details sections and preserved collection destinations. Keep modest space between denomination navigation and toolbar.
+
+## High-End Commerce category direction (owner-approved 2026-12-02)
+- Supersedes the earlier category weight illustrations and flat ivory product-photo treatment. Text-only 65–80px weight navigation preserves all real category destinations; no gold illustrations or thumbnails.
+- Compact dark hero with original SEO copy, prominent factual trust icons and dedicated desktop/mobile scenes. Preserve approved global chrome and typography.
+- Category Gallery uses authentic intact catalog packaging over dedicated photographic mineral environments, restrained contact shadows and a dark always-discoverable Quick Buy overlay. Never generate replacement product pixels or alter marks, proportions or colors. Original sources remain separate.
+- Keep shared commerce, filters, URL state, Investment View and Quick Buy contents unchanged. One dark editorial guide banner may interrupt complete gallery rows; exclude it from counts and hide it for filtered/paginated results.
+- Actual browser screenshots at all eight required widths and Quick Buy interaction are mandatory before visual sign-off. Static asset previews and successful builds do not replace browser verification.

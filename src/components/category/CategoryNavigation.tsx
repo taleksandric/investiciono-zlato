@@ -19,13 +19,12 @@ export function CategoryNavigation({ category }: { category: Category }) {
     {
       label: "Sve gramaže",
       href: category.originalUrl,
-      image: "/images/category/weights/all.svg",
     },
     ...category.subcategories,
   ];
   return (
-    <div ref={navigation} className="bg-ivory">
-      <div className="mx-auto max-w-[1960px] px-5 pb-6 pt-3 md:px-12 md:pb-8 md:pt-4 xl:px-20">
+    <div ref={navigation} className="border-b border-gold/20 bg-porcelain">
+      <div className="mx-auto max-w-[1960px] px-5 md:px-12 xl:px-20">
         {category.subcategories.length > 0 && (
           <nav aria-label="Gramaže kategorije">
             <div className="relative -mx-5 flex snap-x snap-mandatory scroll-px-5 overflow-x-auto overscroll-x-contain px-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:justify-center md:px-0">
@@ -39,18 +38,8 @@ export function CategoryNavigation({ category }: { category: Category }) {
                     data-weight
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className="group relative flex w-[96px] shrink-0 snap-center flex-col items-center pb-4 pt-1 text-espresso outline-offset-[-2px] md:w-[14.28%] md:max-w-[180px]"
+                    className="group relative flex h-[74px] w-[110px] shrink-0 snap-center flex-col items-center justify-center text-espresso outline-offset-[-2px] md:w-[14.28%] md:max-w-[180px]"
                   >
-                    {item.image && (
-                      <img
-                        src={item.image}
-                        alt=""
-                        width="140"
-                        height="100"
-                        loading="lazy"
-                        className="h-[82px] w-[115px] max-w-none object-contain transition-[transform,filter] duration-300 group-hover:-translate-y-1 group-hover:brightness-110 group-focus-visible:-translate-y-1 group-focus-visible:brightness-110 motion-reduce:transform-none motion-reduce:transition-none md:h-[96px] md:w-[140px]"
-                      />
-                    )}
                     <span className="whitespace-nowrap font-editorial text-xl leading-tight transition-colors duration-300 group-hover:text-gold group-focus-visible:text-gold group-aria-[current=page]:text-gold motion-reduce:transition-none md:text-2xl">
                       <span className="sr-only">
                         {item.label.replace(/\s*[\d,.]+\s*g$/, "") !==
@@ -64,7 +53,7 @@ export function CategoryNavigation({ category }: { category: Category }) {
                     </span>
                     <span
                       aria-hidden="true"
-                      className="absolute bottom-1 h-[2px] w-8 origin-center scale-x-0 bg-gold transition-transform duration-300 group-hover:scale-x-100 group-focus-visible:scale-x-100 group-aria-[current=page]:scale-x-100 motion-reduce:transition-none"
+                      className="absolute bottom-0 h-[2px] w-8 origin-center scale-x-0 bg-gold transition-transform duration-300 group-hover:scale-x-100 group-focus-visible:scale-x-100 group-aria-[current=page]:scale-x-100 motion-reduce:transition-none"
                     />
                   </a>
                 );

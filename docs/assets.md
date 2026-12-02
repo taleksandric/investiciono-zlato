@@ -270,3 +270,11 @@ Built-in imagegen produced two dedicated editorial interpretations, optimized lo
 
 ## Category denomination navigation — 2026-12-01
 `public/images/category/weights/{all,0-5g,1g,2g,5g,10g,20g}.svg` are original code-crafted transparent decorative illustrations, authorized by the category navigation refinement request. Shared bevels, muted metallic gradients and contact shadows; no brands or inscriptions. Progressive visual sizes do not represent verified physical dimensions and these are not commerce photographs. No image generation prompt or external source was used. Existing authentic manufacturer logos remain unchanged.
+
+## High-End Commerce category environments — 2026-12-02
+
+Built-in imagegen produced five local editorial scenes in `public/images/category/commerce/`; product imagery remains original catalog photography. Preparation and source/crop mapping: `docs/category/high-end-commerce/README.md` and `product-assets.json`. Reproduction script: `scripts/prepare-category-assets.mjs` (SHARP_MODULE points to installed sharp; no production dependency added).
+
+Prompt briefs: (1) Empty espresso limestone tabletop, lower fifth ground plane, textured warm charcoal mineral wall, directional upper-left light, no products/logos/text. (2) Matching empty muted champagne limestone studio, same product contact plane, soft upper-left light. (3) Wide 3:1 dark architectural category hero, left 55% negative space, right mineral wall and restrained bronze edge, stone floor below 60%, no product or markings. (4) Dedicated mobile dark stone tabletop, warm right light and bronze edge, empty lower-third floor. (5) Wide dark editorial buying guide scene, unmarked gold material and blank cream paper on left third, dark negative space on right; no branding, fictional inscriptions, charts or promises. Mobile guide derivative crops the left 1000×724 region of its 2172×724 source.
+
+Generation source filenames are recorded in the preparation script. All final WebPs are local. Generated environments must never substitute for actual catalog packshots. Browser integration verification is still pending due to a tool policy block.
