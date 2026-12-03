@@ -48,6 +48,10 @@ export const products: Product[] = [
   },
   {
     id: "silver",
+    metal: "silver",
+    manufacturer: "Engelhard",
+    // Audited catalog weight: 10 troy ounces; no purity deduction (source purity conflict remains).
+    grams: 10 * 31.1034768,
     weight: "10 trojskih unci",
     price: 192289,
     name: "Srebrna poluga 10 oz",

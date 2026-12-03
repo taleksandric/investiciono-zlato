@@ -47,7 +47,7 @@ export function ProductRecommendations({
       id="povezani-proizvodi"
       className="scroll-mt-[calc(var(--header-height,126px)_+_72px)] bg-[#EAE2D6] px-5 py-12 md:px-10 md:py-16"
     >
-      <div className="mx-auto max-w-[1268px]">
+      <div className="mx-auto max-w-[1704px]">
         <p
           data-product-reveal
           className="mb-3 text-xs uppercase tracking-[.18em] text-espresso/60"

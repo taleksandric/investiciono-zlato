@@ -71,7 +71,6 @@ export function ProductContent({
       {!!detail.descriptionHtml && (
         <ProductEditorialDescription
           detail={detail}
-          gold={gold}
           headings={data?.specHeading ?? []}
         />
       )}
@@ -113,7 +112,7 @@ export function ProductContent({
           id="product-articles"
           className="bg-porcelain px-5 py-12 md:px-10 md:py-16"
         >
-          <div className="mx-auto max-w-[1268px]">
+          <div className="mx-auto max-w-[1704px]">
             <p className="mb-3 text-xs uppercase tracking-[.18em] text-espresso/60">
               Znanje pre odluke
             </p>

@@ -1,0 +1,51 @@
+import type { Product } from "../products";
+export type CheckoutForm = {
+  type: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  identity: string;
+  company: string;
+  pib: string;
+  street: string;
+  city: string;
+  postcode: string;
+  differentShipping: boolean;
+  shippingStreet: string;
+  shippingCity: string;
+  shippingPostcode: string;
+  fulfillment: string;
+  payment: string;
+  accepted: boolean;
+};
+export type PurchaseLine = {
+  product: Product;
+  id: string;
+  quantity: number;
+  mode: string;
+  sku: string;
+  unitMinor: number;
+  totalMinor: number;
+  max: number;
+  error: string;
+};
+export type PurchaseSummary = {
+  lines: PurchaseLine[];
+  count: number;
+  subtotalMinor: number;
+  weights: Partial<Record<"gold" | "silver", number>>;
+  errors: string[];
+  deliveryEligible: boolean;
+  feeMinor: number | null;
+  totalMinor: number | null;
+  eligible: boolean;
+};
+export type DemoOrder = {
+  reference: string;
+  createdAt: string;
+  summary: PurchaseSummary;
+  fulfillment: string;
+  payment: string;
+  status: string;
+};

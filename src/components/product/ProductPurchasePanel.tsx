@@ -1,4 +1,11 @@
-import { ArrowRight, ShoppingBag } from "lucide-react";
+import {
+  ArrowRight,
+  ShoppingBag,
+  Truck,
+  Plus,
+  CreditCard,
+  Scale,
+} from "lucide-react";
 import type { RefObject } from "react";
 import type { Product } from "../../data/products";
 import { formatPrice } from "../../data/products";
@@ -47,7 +54,7 @@ export function ProductPurchasePanel({
         </span>
       </div>
       <div className="mb-6">
-        <p className="mb-2 text-sm text-espresso/60">
+        <p className="mb-2 text-sm text-espresso/85">
           {displayedOption?.label} ·{" "}
           {mode && quantity > 1 ? `ukupno za ${quantity} komada` : "po komadu"}
         </p>
@@ -62,13 +69,10 @@ export function ProductPurchasePanel({
               : "Cena nije dostupna"}
         </p>
         {quantity > 1 && summary.unitMinor !== null && (
-          <p className="mt-2 text-sm text-espresso/65">
+          <p className="mt-2 text-sm text-espresso/85">
             {formatPrice(summary.unitMinor / 100)} po komadu
           </p>
         )}
-        <p className="mt-3 text-xs text-espresso/55">
-          Snimak kataloga: {detail.snapshotDate}
-        </p>
       </div>
       <PurchaseOptionSelector
         compact
@@ -82,7 +86,7 @@ export function ProductPurchasePanel({
           {summary.option.tiers.map((t: { min: number; price: number }) => (
             <p
               key={t.min}
-              className={`flex justify-between py-2 ${quantity + existing >= t.min ? "font-medium" : "text-espresso/65"}`}
+              className={`flex justify-between py-2 ${quantity + existing >= t.min ? "font-medium" : "text-espresso/85"}`}
             >
               {t.min}+ komada <span>{formatPrice(t.price)} / kom.</span>
             </p>
@@ -98,8 +102,8 @@ export function ProductPurchasePanel({
         ref={buttonsRef}
         className="mt-5 grid grid-cols-[140px_1fr] items-end gap-3"
       >
-        <div className="[&_input]:h-14">
-          <p className="mb-2 text-sm text-espresso/65">Količina</p>
+        <div className="[&_input]:h-14 [&>div]:border-espresso/40 [&>div]:bg-porcelain">
+          <p className="mb-2 text-sm text-espresso/85">Količina</p>
           <QuantitySelector
             value={quantity}
             max={Math.max(1, summary.max - existing)}
@@ -107,63 +111,84 @@ export function ProductPurchasePanel({
           />
         </div>
         <button
-          disabled={!summary.eligible}
-          onClick={() => onPurchase(false)}
-          className="flex min-h-14 items-center justify-center gap-2 bg-espresso px-3 text-sm sm:text-base text-ivory hover:bg-vault disabled:opacity-40"
+          disabled={mode !== null && !summary.eligible}
+          onClick={() => {
+            if (!mode)
+              buttonsRef.current?.parentElement
+                ?.querySelector<HTMLInputElement>('input[type="radio"]')
+                ?.focus();
+            else onPurchase(false);
+          }}
+          className="flex min-h-14 items-center justify-center gap-2 bg-espresso px-3 text-sm sm:text-base text-ivory hover:bg-vault disabled:cursor-not-allowed disabled:bg-sand disabled:text-espresso"
         >
           <ShoppingBag size={22} />
-          Dodaj u korpu
+          {mode ? "Dodaj u korpu" : "Izaberite način kupovine"}
         </button>
         <button
           disabled={!summary.eligible}
           onClick={() => onPurchase(true)}
-          className="col-span-2 flex min-h-11 items-center justify-center gap-3 px-4 text-sm underline decoration-sand underline-offset-4 hover:decoration-espresso disabled:opacity-40"
+          className="col-span-2 flex min-h-11 items-center justify-center gap-3 px-4 text-sm underline decoration-sand underline-offset-4 hover:decoration-espresso disabled:cursor-not-allowed disabled:text-espresso/65"
         >
           Kupi odmah <ArrowRight size={21} />
         </button>
       </div>
-      <p className="mt-2 text-xs text-espresso/55">
-        Troškovi isporuke nisu uključeni.
+      <p className="mt-2 flex items-start gap-2 text-sm leading-relaxed text-espresso/80">
+        <Truck size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
+        Cena proizvoda ne obuhvata dostavu.
       </p>
       {related.length > 1 && (
         <nav
           aria-label="Dostupne gramaže"
-          className="mt-5 flex flex-wrap items-center gap-x-4"
+          className="mt-7 flex flex-wrap gap-2"
         >
-          <span className="text-sm text-espresso/60">Druge gramaže</span>
+          <span className="mb-1 w-full text-sm font-medium">
+            Izaberite gramažu
+          </span>
           {related.map((p) => (
             <a
               key={p.id}
               href={p.href}
               aria-current={p.id === product.id ? "page" : undefined}
-              className={`inline-flex min-h-11 items-center text-sm ${p.id === product.id ? "font-medium underline decoration-gold underline-offset-8" : "text-espresso/65 hover:text-espresso"}`}
+              className={`inline-flex min-h-12 min-w-16 items-center justify-center border px-4 text-base transition-colors ${p.id === product.id ? "border-espresso bg-espresso font-medium text-ivory" : "border-sand bg-porcelain text-espresso hover:border-espresso"}`}
             >
               {p.weight}
             </a>
           ))}
         </nav>
       )}
-      <div className="mt-3 border-t border-sand/50 text-sm">
+      <div className="mt-7 space-y-3 text-sm">
         {detail.modes.some((m) => m.id === "advance") && (
           <details
             key={mode === "advance" ? "advance" : "other"}
             open={mode === "advance"}
-            className="border-b border-sand/50 py-3"
+            className="group border border-sand/70 bg-porcelain px-4 sm:px-5"
           >
-            <summary className="cursor-pointer py-1">
+            <summary className="flex min-h-16 cursor-pointer list-none items-center gap-3 text-base font-medium [&::-webkit-details-marker]:hidden">
+              <CreditCard size={21} strokeWidth={1.5} aria-hidden="true" />
               Uslovi avansne kupovine
+              <Plus
+                size={18}
+                className="ml-auto shrink-0 transition-transform group-open:rotate-45"
+                aria-hidden="true"
+              />
             </summary>
             <div
-              className="pt-3 text-espresso/70 leading-relaxed [&_a]:underline"
+              className="border-t border-sand/50 py-5 text-[15px] text-espresso/85 leading-[1.85] [&_a]:underline [&_a]:underline-offset-4"
               dangerouslySetInnerHTML={{ __html: detail.conditionsHtml }}
             />
           </details>
         )}
-        <details className="border-b border-sand/50 py-3">
-          <summary className="cursor-pointer py-1">
+        <details className="group border border-sand/70 bg-porcelain px-4 sm:px-5">
+          <summary className="flex min-h-16 cursor-pointer list-none items-center gap-3 text-base font-medium [&::-webkit-details-marker]:hidden">
+            <Scale size={21} strokeWidth={1.5} aria-hidden="true" />
             Cena po gramu i otkup
+            <Plus
+              size={18}
+              className="ml-auto shrink-0 transition-transform group-open:rotate-45"
+              aria-hidden="true"
+            />
           </summary>
-          <dl className="space-y-3 py-3 text-espresso/70">
+          <dl className="space-y-4 border-t border-sand/50 py-5 text-[15px] text-espresso/85">
             <div className="flex flex-wrap justify-between gap-2">
               <dt>Cena po gramu bruto mase</dt>
               <dd>
@@ -187,9 +212,8 @@ export function ProductPurchasePanel({
           </a>
         </details>
       </div>
-      <p className="mt-4 text-xs leading-relaxed text-espresso/50">
-        SKU: {summary.option?.sku ?? product.sku} · Najviše 99 komada po stavci
-        u prototipu.
+      <p className="mt-4 text-xs leading-relaxed text-espresso/65">
+        Šifra proizvoda: {summary.option?.sku ?? product.sku}
       </p>
     </div>
   );

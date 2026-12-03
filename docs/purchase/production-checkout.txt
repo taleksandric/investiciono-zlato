@@ -1,0 +1,214 @@
+- link "Slažem se":
+  - /url: "#null"
+- paragraph:
+  - strong: Naša internet stranica koristi kolačiće (cookies) koji omogućavaju praćenje i analizu korisničkog ponašanja na internet stranici, kao i normalno korišćenje usluga dostupnih na internet stranici.
+  - text: Korišćenjem ovog sajta, prihvatate Obaveštenje o obradi podataka o ličnosti i korišćenje kolačića (cookies) kako je detaljnije opisano u navedenom obaveštenju.
+- link "Saznaj više":
+  - /url: /obavestenje-o-obradi-podataka-o-licnosti
+- banner:
+  - list:
+    - paragraph: Pozovite nas
+    - link "+381 63 7709 128":
+      - /url: tel:+381637709128
+  - list:
+    - listitem: Default welcome msg!
+    - link "Prijavite se":
+      - /url: https://investiciono-zlato.rs/customer/account/login/referer/aHR0cHM6Ly9pbnZlc3RpY2lvbm8temxhdG8ucnMvY2hlY2tvdXQv/
+    - link "Registrujte se":
+      - /url: https://investiciono-zlato.rs/customer/account/create/
+  - text:   
+  - link "store logo":
+    - /url: https://investiciono-zlato.rs/
+  - tablist:
+    - tabpanel:
+      - navigation:
+        - menu:
+          - menuitem "Investiciono zlato ":
+            - text: Investiciono zlato
+            - generic: 
+          - menuitem "Investiciono srebro":
+            - generic: Investiciono srebro
+          - menuitem "Cena zlata":
+            - generic: Cena zlata
+          - menuitem "O nama":
+            - generic: O nama
+          - menuitem "Veleprodaja":
+            - generic: Veleprodaja
+          - menuitem "Press ":
+            - text: Press
+            - generic: 
+          - menuitem "Blog ":
+            - text: Blog
+            - generic: 
+          - menuitem "Česta pitanja":
+            - generic: Česta pitanja
+          - menuitem "Kontakt":
+            - generic: Kontakt
+  - generic: 
+  - text: Ažurirane cene pre 2 minuta
+- main:
+  - heading "Korpa" [level=1]
+  - generic: Unesite neophodne podatke da biste dovršili porudžbinu
+  - button "Prijavite se"
+  - paragraph: Adresa za dostavu
+  - generic: E-mail adresa*
+  - textbox "E-mail adresa*"
+  - generic: 
+  - generic: Možete kreirati nalog nakon kupovine.
+  - generic: Ime*
+  - textbox "Ime*"
+  - generic: Prezime*
+  - textbox "Prezime*"
+  - generic: JMBG*
+  - textbox "JMBG*"
+  - generic: Ime pravnog lica
+  - textbox "Ime pravnog lica"
+  - generic: Poreski identifikacioni broj (PIB), ako kupujete kao pravno lice
+  - textbox "Poreski identifikacioni broj (PIB), ako kupujete kao pravno lice"
+  - group "Ulica i broj *":
+    - generic: Ulica i broj *
+    - generic: "Ulica i broj: Line 1"
+    - 'textbox "Ulica i broj: Line 1"'
+    - generic: "Ulica i broj: Line 2"
+    - 'textbox "Ulica i broj: Line 2"'
+  - generic: Grad*
+  - textbox "Grad*"
+  - generic: Poštanski broj*
+  - textbox "Poštanski broj*"
+  - generic: Broj telefona*
+  - textbox "Broj telefona*"
+  - generic: 
+  - paragraph: Način dostave
+  - table:
+    - rowgroup:
+      - row
+    - rowgroup:
+      - row "Preuzimanje proizvoda u prostorijama kompanije Zlatni Standard Lično Preuzimanje 0,00 din":
+        - cell "Preuzimanje proizvoda u prostorijama kompanije Zlatni Standard Lično Preuzimanje":
+          - radio "Preuzimanje proizvoda u prostorijama kompanije Zlatni Standard Lično Preuzimanje"
+        - cell "0,00 din":
+          - generic: 0,00 din
+        - cell "Preuzimanje proizvoda u prostorijama kompanije Zlatni Standard"
+        - cell "Lično Preuzimanje"
+      - row "Dostava putem kurirske službe. Predviđeno vreme dostave je 2 radna dana. Post Express 360,00 din":
+        - cell "Dostava putem kurirske službe. Predviđeno vreme dostave je 2 radna dana. Post Express":
+          - radio "Dostava putem kurirske službe. Predviđeno vreme dostave je 2 radna dana. Post Express"
+        - cell "360,00 din":
+          - generic: 360,00 din
+        - cell "Dostava putem kurirske službe. Predviđeno vreme dostave je 2 radna dana."
+        - cell "Post Express"
+  - tabpanel:
+    - group "Payment Information":
+      - generic: Payment Information
+      - generic: Način plaćanja
+      - radio "Uplatom na Zlatni Standard bankarski račun"
+      - generic: Uplatom na Zlatni Standard bankarski račun
+      - text: "* * * * * * * "
+      - radio "U gotovini"
+      - generic: U gotovini
+      - text: "* * * * * * * "
+  - paragraph: Detalji porudžbine
+  - tablist:
+    - tab "1 Proizvod u korpi " [expanded]:
+      - heading "1 Proizvod u korpi" [level=1]
+      - text: 
+    - tabpanel:
+      - list:
+        - img "C. Hafner Zlatna pločica 10 grama"
+        - strong: C. Hafner Zlatna pločica 10 grama
+        - generic: "Količina:"
+        - text: "1"
+        - generic: 139.429,95 din
+        - tablist:
+          - tab "Vidi detalje "
+          - text: ":"
+  - table "Detalji porudžbine":
+    - text: Na promet investicionog zlata ne plaća se PDV saglasno članu 36 b. stav 4. tačka 1. Zakona o PDV-u
+    - rowgroup:
+      - row "Korpa Bez PDV-a 139.429,95 din":
+        - rowheader "Korpa Bez PDV-a"
+        - cell "139.429,95 din"
+      - row "Korpa Ukupno 139.429,95 din":
+        - rowheader "Korpa Ukupno"
+        - cell "139.429,95 din"
+      - row "Isporuka":
+        - rowheader "Isporuka": Isporuka
+        - cell
+      - row "Ukupno 139.429,95 din":
+        - rowheader "Ukupno":
+          - strong: Ukupno
+        - cell "139.429,95 din":
+          - strong: 139.429,95 din
+  - checkbox "Prihvatam opšte uslove kupovine na internet stranici www.investiciono-zlato.rs i dajem saglasnost za zaštitu privatnosti *"
+  - button "Prihvatam opšte uslove kupovine na internet stranici www.investiciono-zlato.rs i dajem saglasnost za zaštitu privatnosti"
+  - text: "*"
+  - tablist: 
+  - button "POTVRDI KUPOVINU"
+- contentinfo:
+  - generic: "Prijavite se na Periodični Bilten:"
+  - textbox "Prijavite se na Periodični Bilten:":
+    - /placeholder: Unesite Vašu E-mail adresu
+  - button "Subscribe" [disabled]:  Prijavi se
+  - checkbox "SAGLASAN SAM SA PRAVILIMA PRIVATNOSTI"
+  - text: SAGLASAN SAM SA
+  - link "PRAVILIMA PRIVATNOSTI":
+    - /url: /pravila-privatnosti
+  - generic: Čekirajte saglasan sam sa Pravilima privanosti da biste se pretplatili na periodični bilten
+  - iframe [name="a-3vlgkjteq5bp"]:
+    - text: protected by
+    - strong: reCAPTCHA
+  - text: 
+  - list:
+    - generic: Beograd
+    - generic: Balkanska 2, 11000 Beograd
+    - link "+381 63 7709 128":
+      - /url: tel:+381637709128
+    - generic: Novi Sad
+    - generic: Radnička 21, 21101 Novi Sad
+    - link "+381 64 7709 128":
+      - /url: tel:+381647709128
+    - generic: Niš
+    - generic: Blagoja Parovića 1L, 18000 Niš
+    - link "+381 64 18 11 000":
+      - /url: tel:+381641811000
+    - link "internet.prodavnica@zlatnistandard.rs":
+      - /url: mailto:internet.prodavnica@zlatnistandard.rs
+    - link "":
+      - /url: https://www.google.com/maps/place/Zlatni+Standard+-+Investiciono+Zlato:+Plo%C4%8Dice+i+Poluge/@44.8125321,20.4572336,17z/data=!3m1!4b1!4m5!3m4!1s0x475a7b7969d3d3b5:0x215cf236f3bb01cc!8m2!3d44.8127137!4d20.4600064
+      - generic: 
+    - link "":
+      - /url: https://www.linkedin.com/company/zlatnistandard
+      - generic: 
+    - link:
+      - /url: https://twitter.com/ZlatniStandard
+    - link "":
+      - /url: https://www.facebook.com/ZlatniStandarddoo
+      - generic: 
+  - list:
+    - link "INVESTICIONO ZLATO":
+      - /url: /investiciono-zlato.html
+    - link "Investiciono srebro":
+      - /url: /investiciono-srebro.html
+    - link "Veleprodaja":
+      - /url: /veleprodaja
+  - list:
+    - link "O nama":
+      - /url: /o-nama
+    - link "Blog":
+      - /url: /blog.html
+    - link "Kontakt":
+      - /url: /contact
+  - list:
+    - link "OPŠTI USLOVI KUPOVINE":
+      - /url: /opsti-uslovi-kupovine
+    - link "PRAVILA PRIVATNOSTI":
+      - /url: /pravila-privatnosti
+    - link "ZAKON O ZAŠTITI POTROŠAČA":
+      - /url: /zakon-o-zastiti-potrosaca
+- generic: © 2026 Zlatni Standard. Sva prava zadržana.
+- text: 
+- region "Chat widget":
+  - alert:
+    - paragraph
+  - button "Kontaktirajte nas!":
+    - text: Kontaktirajte nas!

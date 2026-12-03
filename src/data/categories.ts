@@ -54,7 +54,11 @@ export const cartProducts: Product[] = commerceProducts.flatMap((product) => {
       buybackPrice: detail.buybackPrice ?? undefined,
     });
   return [
-    product,
+    {
+      ...product,
+      sku: stock?.sku ?? product.sku,
+      purchaseMode: "stock" as const,
+    },
     ...detail.modes
       .filter((m) => m.id !== "stock")
       .map((m) => ({

@@ -13,7 +13,7 @@ export function PurchaseOptionSelector({
 }) {
   return (
     <fieldset>
-      <legend className="mb-3 text-sm text-espresso/70">
+      <legend className="mb-3 text-base text-espresso">
         Izaberite način kupovine
       </legend>
       <div
@@ -22,7 +22,7 @@ export function PurchaseOptionSelector({
         {detail.modes.map((option) => (
           <label
             key={option.id}
-            className={`relative flex cursor-pointer items-center gap-3 border px-4 py-3 transition-colors motion-reduce:transition-none ${compact ? "min-h-14" : "min-h-[76px]"} ${mode === option.id ? "border-espresso bg-espresso text-ivory" : "border-sand/70 bg-transparent"}`}
+            className={`relative flex cursor-pointer items-center gap-3 border px-4 py-3 transition-colors motion-reduce:transition-none ${compact ? "min-h-14" : "min-h-[76px]"} ${mode === option.id ? "border-espresso bg-espresso text-ivory" : "border-espresso/40 bg-porcelain hover:border-espresso"}`}
           >
             <input
               type="radio"
@@ -33,7 +33,9 @@ export function PurchaseOptionSelector({
               className="mt-0.5 h-4 w-4 shrink-0 accent-[#352A23]"
             />
             <span>
-              <span className="block text-sm font-medium">{option.label}</span>
+              <span className="block text-base font-medium">
+                {option.label}
+              </span>
               {!compact && (
                 <span className="mt-1 block whitespace-nowrap text-[18px] font-medium leading-tight">
                   {formatPrice(option.price)}

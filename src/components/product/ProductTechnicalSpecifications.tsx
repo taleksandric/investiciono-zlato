@@ -15,7 +15,7 @@ export function ProductTechnicalSpecifications({
       id="specifikacije"
       className="scroll-mt-[calc(var(--header-height,126px)_+_72px)] bg-porcelain px-5 py-12 md:px-10 md:py-16"
     >
-      <div className="mx-auto max-w-[1268px]">
+      <div className="mx-auto max-w-[1704px]">
         <div data-product-reveal>
           <p className="mb-3 text-xs uppercase tracking-[.18em] text-espresso/60">
             Tehničke specifikacije

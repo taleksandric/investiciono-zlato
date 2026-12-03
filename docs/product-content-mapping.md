@@ -37,3 +37,7 @@ Deferred lower content has **not** been approved for deletion. Before final Hyv�
 | Upper gallery/purchase/cart/pricing | Existing Phase 01 components | Preserved; bottom sticky hides at newsletter/footer and shared overlays |
 
 `product/phase02/content-verification.json` records rendered paragraph preservation across all four audited routes. This resolves the Phase 01 **visual lower-content deferral**; it does not certify production SEO. Initial server HTML/no-JS crawlability, canonical/HTTP/meta/schema and complete Magento link parity still need migration/release verification.
+
+## Owner visual correction — 2026-12-03
+
+Removed the visible snapshot date from the main purchase panel at the owner’s explicit request; underlying dated catalog provenance is unchanged. Delivery wording now reads “Cena proizvoda ne obuhvata dostavu.” Weight links retain their original URLs and use distinct selected controls. Advance terms retain the complete original HTML and link within a restyled native disclosure. Removed the rejected duplicate reverse-packaging illustration from the description; complete source description remains visible in a text-led editorial section. Purchase limits and validation remain unchanged; the implementation-specific cap caption is no longer shown below the disclosures.

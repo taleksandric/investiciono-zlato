@@ -1,3 +1,10 @@
+import {
+  CheckoutHeader,
+  PurchaseFooter,
+} from "./components/checkout/PurchaseChrome";
+import { purchaseRules } from "./data/purchase/rules.mjs";
+import { emptyCheckout, createDemoOrder } from "./utils/purchaseJourney.mjs";
+import type { DemoOrder } from "./data/purchase/types";
 import { ProductReviewDrawer } from "./components/product/ProductReviewDrawer";
 import { productDetails, detailFor } from "./data/product/details";
 import type { PurchaseMode } from "./data/product/types";
@@ -16,6 +23,14 @@ import { QuickBuyDrawer } from "./components/products/QuickBuyDrawer";
 import { ProductComparison } from "./components/products/ProductComparison";
 import { products, type Product } from "./data/products";
 
+const CartPage = lazy(() => import("./pages/CartPage"));
+const CheckoutPage = lazy(() => import("./pages/CheckoutPage"));
+const CheckoutSuccessPage = lazy(() => import("./pages/CheckoutSuccessPage"));
+const purchasePaths: string[] = [
+  purchaseRules.cartPath,
+  purchaseRules.checkoutPath,
+  purchaseRules.successPath,
+];
 const CategoryPage = lazy(() => import("./pages/CategoryPage"));
 const ProductPage = lazy(() => import("./pages/ProductPage"));
 const FullscreenGallery = lazy(() =>
@@ -63,6 +78,17 @@ function readCommerce<T>(key: string, fallback: T): T {
 export function App() {
   const plan = useInvestmentPlan();
   const [path, setPath] = useState(location.pathname);
+  const isCart = path === purchaseRules.cartPath;
+  const isCheckout = path === purchaseRules.checkoutPath;
+  const isSuccess = path === purchaseRules.successPath;
+  const transactionLayout = isCheckout || isSuccess;
+  const [checkoutForm, setCheckoutForm] = useState(emptyCheckout);
+  const [order, setOrder] = useState<DemoOrder | null>(null);
+  const orderLock = useRef(false);
+  const navigate = (destination: string) => {
+    history.pushState({}, "", destination);
+    window.dispatchEvent(new PopStateEvent("popstate"));
+  };
   const category = categories.find((c) => c.path === path);
   const browsing = useCategoryBrowsing();
   const detail = productDetails.find((p) => p.path === path);
@@ -98,6 +124,7 @@ export function App() {
         !(
           categories.some((c) => c.path === u.pathname) ||
           productDetails.some((p) => p.path === u.pathname) ||
+          purchasePaths.includes(u.pathname) ||
           u.pathname === "/"
         ) ||
         u.hash
@@ -177,9 +204,10 @@ export function App() {
         ? { ...c, [id]: (c[id] ?? 0) + n }
         : c,
     );
-    setCartReview(buyNow);
+    setCartReview(false);
     setNotice(`${p.name} · ${result.option?.label} — dodato u korpu.`);
-    setOverlay("cart");
+    if (buyNow) navigate(purchaseRules.checkoutPath);
+    else setOverlay("cart");
   };
   const addCombination = () => {
     if (Date.now() < submitLock.current) return;
@@ -223,6 +251,24 @@ export function App() {
         : "Dodato za poređenje.",
     );
   };
+  const confirmOrder = async () => {
+    if (orderLock.current) return;
+    orderLock.current = true;
+    try {
+      const snapshot = await createDemoOrder(
+        cartProducts,
+        productDetails,
+        cart,
+        checkoutForm,
+      );
+      setOrder(snapshot);
+      setCart({});
+      setCheckoutForm(emptyCheckout());
+      navigate(purchaseRules.successPath);
+    } finally {
+      orderLock.current = false;
+    }
+  };
   const commerce = {
     saved,
     compared,
@@ -238,76 +284,82 @@ export function App() {
   };
   return (
     <>
-      <Header
-        solid={!!category || !!detail}
-        onObstructed={setObstructed}
-        cart={cart}
-        cartReview={cartReview}
-        quantity={quantity}
-        overlay={overlay}
-        setOverlay={setOverlay}
-        commerceContent={
-          overlay === "review" && detail ? (
-            <ProductReviewDrawer key={detail.id} name={detail.name} />
-          ) : overlay === "gallery" && detail && detailProduct ? (
-            <Suspense fallback={<p>Učitavanje galerije…</p>}>
-              <FullscreenGallery
-                fullscreen
-                product={detailProduct}
-                detail={detail}
-                index={galleryIndex}
-                onIndex={setGalleryIndex}
-                saved={saved.includes(detailProduct.id)}
-                compared={compared.includes(detailProduct.id)}
-                onSave={() => save(detailProduct.id)}
-                onCompare={() => compare(detailProduct.id)}
+      {transactionLayout ? (
+        <CheckoutHeader />
+      ) : (
+        <Header
+          solid={!!category || !!detail || isCart}
+          onObstructed={setObstructed}
+          cart={cart}
+          cartReview={cartReview}
+          quantity={quantity}
+          overlay={overlay}
+          setOverlay={setOverlay}
+          commerceContent={
+            overlay === "review" && detail ? (
+              <ProductReviewDrawer key={detail.id} name={detail.name} />
+            ) : overlay === "gallery" && detail && detailProduct ? (
+              <Suspense fallback={<p>Učitavanje galerije…</p>}>
+                <FullscreenGallery
+                  fullscreen
+                  product={detailProduct}
+                  detail={detail}
+                  index={galleryIndex}
+                  onIndex={setGalleryIndex}
+                  saved={saved.includes(detailProduct.id)}
+                  compared={compared.includes(detailProduct.id)}
+                  onSave={() => save(detailProduct.id)}
+                  onCompare={() => compare(detailProduct.id)}
+                />
+              </Suspense>
+            ) : overlay === "filters" && category ? (
+              <CategoryFilterDrawer
+                products={category.products}
+                state={browsing.state}
+                update={browsing.update}
+                close={() => setOverlay(null)}
               />
-            </Suspense>
-          ) : overlay === "filters" && category ? (
-            <CategoryFilterDrawer
-              products={category.products}
-              state={browsing.state}
-              update={browsing.update}
-              close={() => setOverlay(null)}
-            />
-          ) : overlay === "consultation" ? (
-            <ConsultationDrawer />
-          ) : overlay === "customize" ? (
-            <CustomizeInvestmentDrawer
-              plan={plan}
-              onQuick={builderQuick}
-              onAdd={addCombination}
-            />
-          ) : overlay === "quick" && selected ? (
-            <div className="flex min-h-0 flex-1 flex-col">
-              {quickReturn && (
-                <button
-                  className="mb-3 min-h-11 text-left text-sm underline"
-                  onClick={() => setOverlay("customize")}
-                >
-                  ← Nazad na kombinaciju
-                </button>
-              )}
-              <QuickBuyDrawer
-                key={selected.id}
-                product={selected}
-                saved={saved.includes(selected.id)}
-                compared={compared.includes(selected.id)}
-                onSave={() => save(selected.id)}
-                onCompare={() => compare(selected.id)}
-                onAdd={(n) => add(selected, n)}
-                cart={cart}
-                onPurchase={(mode, n) => purchase(selected, mode, n, false)}
+            ) : overlay === "consultation" ? (
+              <ConsultationDrawer />
+            ) : overlay === "customize" ? (
+              <CustomizeInvestmentDrawer
+                plan={plan}
+                onQuick={builderQuick}
+                onAdd={addCombination}
               />
-            </div>
-          ) : (
-            <ProductComparison
-              products={commerceProducts.filter((p) => compared.includes(p.id))}
-              onRemove={compare}
-            />
-          )
-        }
-      />
+            ) : overlay === "quick" && selected ? (
+              <div className="flex min-h-0 flex-1 flex-col">
+                {quickReturn && (
+                  <button
+                    className="mb-3 min-h-11 text-left text-sm underline"
+                    onClick={() => setOverlay("customize")}
+                  >
+                    ← Nazad na kombinaciju
+                  </button>
+                )}
+                <QuickBuyDrawer
+                  key={selected.id}
+                  product={selected}
+                  saved={saved.includes(selected.id)}
+                  compared={compared.includes(selected.id)}
+                  onSave={() => save(selected.id)}
+                  onCompare={() => compare(selected.id)}
+                  onAdd={(n) => add(selected, n)}
+                  cart={cart}
+                  onPurchase={(mode, n) => purchase(selected, mode, n, false)}
+                />
+              </div>
+            ) : (
+              <ProductComparison
+                products={commerceProducts.filter((p) =>
+                  compared.includes(p.id),
+                )}
+                onRemove={compare}
+              />
+            )
+          }
+        />
+      )}
       <div role="status" className="sr-only">
         {notice}
       </div>
@@ -320,7 +372,23 @@ export function App() {
             />
           }
         >
-          {detail && detailProduct ? (
+          {isCart ? (
+            <CartPage
+              cart={cart}
+              quantity={quantity}
+              saved={saved}
+              onSave={save}
+            />
+          ) : isCheckout ? (
+            <CheckoutPage
+              cart={cart}
+              form={checkoutForm}
+              setForm={setCheckoutForm}
+              onConfirm={confirmOrder}
+            />
+          ) : isSuccess ? (
+            <CheckoutSuccessPage order={order} />
+          ) : detail && detailProduct ? (
             <ProductPage
               key={detail.id}
               commerce={commerce}
@@ -374,7 +442,7 @@ export function App() {
           )}
         </Suspense>
       </main>
-      <NewsletterFooter />
+      {transactionLayout ? <PurchaseFooter /> : <NewsletterFooter />}
     </>
   );
 }

@@ -1,24 +1,21 @@
 import { cartProducts } from "../../data/categories";
-import { useState } from "react";
 import { ArrowRight, ArrowUpRight, Minus, Plus, Trash2 } from "lucide-react";
 import { products, formatPrice, priceSnapshotDate } from "../../data/products";
 import { url } from "../../data/navigation";
 import { unitPrice } from "../../utils/productPricing.mjs";
-import { cartSubtotal } from "../../utils/cart.mjs";
+import { summarizePurchase } from "../../utils/purchaseJourney.mjs";
+import { productDetails } from "../../data/product/details";
 export function MiniCart({
   cart,
   setQuantity,
-  initialStage = "cart",
 }: {
   cart: Record<string, number>;
   initialStage?: "cart" | "review" | "checkout";
   setQuantity: (id: string, n: number) => void;
 }) {
-  const [stage, setStage] = useState<"cart" | "review" | "checkout">(
-    initialStage,
-  );
   const entries = cartProducts.filter((p) => cart[p.id] > 0);
-  const subtotal = cartSubtotal(cartProducts, cart);
+  const subtotal =
+    summarizePurchase(cartProducts, productDetails, cart).subtotalMinor / 100;
   return (
     <>
       {entries.length === 0 ? (
@@ -110,36 +107,6 @@ export function MiniCart({
         </>
       ) : (
         <>
-          {stage === "checkout" ? (
-            <div
-              className="mb-6 border-l-2 border-gold bg-ivory p-5"
-              role="status"
-            >
-              <h3 className="font-editorial text-3xl">Pregled kupovine</h3>
-              <p className="mt-3 text-sm leading-relaxed">
-                Porudžbina nije poslata i naplata nije omogućena. Za kupovinu i
-                važeće cene kontaktirajte naš tim.
-              </p>
-              <a
-                href={url("/contact")}
-                className="editorial-link mt-4 inline-block text-sm"
-              >
-                Kontaktirajte Zlatni Standard
-              </a>
-              <button
-                onClick={() => setStage("cart")}
-                className="mt-4 block min-h-11 text-sm underline underline-offset-4"
-              >
-                Nazad na korpu
-              </button>
-            </div>
-          ) : (
-            stage === "review" && (
-              <p role="status" className="mb-4 text-sm text-espresso/70">
-                Pregled korpe · proverite proizvode i količine.
-              </p>
-            )
-          )}
           <div>
             {entries.map((p) => (
               <div
@@ -165,7 +132,6 @@ export function MiniCart({
                       aria-label={`Ukloni: ${p.name}`}
                       onClick={() => {
                         setQuantity(p.id, 0);
-                        setStage("cart");
                       }}
                     >
                       <Trash2 size={16} strokeWidth={1.4} />
@@ -188,7 +154,6 @@ export function MiniCart({
                         aria-label={`Smanji količinu: ${p.name}`}
                         onClick={() => {
                           setQuantity(p.id, cart[p.id] - 1);
-                          setStage("cart");
                         }}
                       >
                         <Minus size={14} />
@@ -229,19 +194,19 @@ export function MiniCart({
             <p className="mb-6 text-xs leading-relaxed text-espresso/60">
               Troškovi isporuke nisu uključeni. Cene su snimak kataloga.
             </p>
-            <button
-              onClick={() => setStage("checkout")}
+            <a
+              href="/checkout/cart/"
               className="group flex min-h-14 w-full items-center justify-between bg-espresso px-6 py-4 text-ivory transition-colors hover:bg-vault"
             >
-              Nastavite na kupovinu
-              <ArrowRight size={18} strokeWidth={1.4} />
-            </button>
-            <button
-              onClick={() => setStage("review")}
-              className="mt-3 min-h-11 w-full text-center text-sm underline decoration-gold underline-offset-4"
-            >
               Pregledajte korpu
-            </button>
+              <ArrowRight size={18} strokeWidth={1.4} />
+            </a>
+            <a
+              href="/checkout/"
+              className="mt-3 flex min-h-11 w-full items-center justify-center text-center text-sm underline decoration-gold underline-offset-4"
+            >
+              Nastavite na kupovinu
+            </a>
           </div>
         </>
       )}

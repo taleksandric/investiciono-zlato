@@ -56,7 +56,7 @@ export function ProductContentNavigation({
       <nav
         ref={nav}
         aria-label="Sadržaj proizvoda"
-        className="relative mx-auto flex h-14 max-w-[1380px] gap-6 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden px-5 text-base md:justify-center md:gap-10 md:px-10"
+        className="relative mx-auto flex h-14 max-w-[1800px] gap-6 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden px-5 text-base md:justify-center md:gap-10 md:px-10"
       >
         {items.map((item) => (
           <a

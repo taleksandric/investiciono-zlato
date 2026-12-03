@@ -14,7 +14,7 @@ export function ProductManufacturerStory({
       id="proizvodjac"
       className="scroll-mt-[calc(var(--header-height,126px)_+_72px)] px-5 py-12 md:px-10 md:py-16"
     >
-      <div className="mx-auto grid max-w-[1268px] items-start gap-8 lg:grid-cols-[.75fr_1.25fr] lg:gap-16">
+      <div className="mx-auto grid max-w-[1704px] items-start gap-8 lg:grid-cols-[.75fr_1.25fr] lg:gap-16">
         <div className="lg:sticky lg:top-[calc(var(--header-height,126px)_+_90px)]">
           <div
             data-product-mask
@@ -72,7 +72,7 @@ export function ProductManufacturerStory({
         </div>
       </div>
       {why?.html && (
-        <div className="mx-auto mt-12 max-w-[1268px] border-t border-sand/60 pt-10">
+        <div className="mx-auto mt-12 max-w-[1704px] border-t border-sand/60 pt-10">
           <h2 className="mb-6 font-editorial text-[34px] md:text-[42px]">
             {why.title}
           </h2>
