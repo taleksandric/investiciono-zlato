@@ -1,3 +1,4 @@
+import { ProductReviewDrawer } from "./components/product/ProductReviewDrawer";
 import { productDetails, detailFor } from "./data/product/details";
 import type { PurchaseMode } from "./data/product/types";
 import { purchaseSummary } from "./utils/productPurchase.mjs";
@@ -246,7 +247,9 @@ export function App() {
         overlay={overlay}
         setOverlay={setOverlay}
         commerceContent={
-          overlay === "gallery" && detail && detailProduct ? (
+          overlay === "review" && detail ? (
+            <ProductReviewDrawer key={detail.id} name={detail.name} />
+          ) : overlay === "gallery" && detail && detailProduct ? (
             <Suspense fallback={<p>Učitavanje galerije…</p>}>
               <FullscreenGallery
                 fullscreen
@@ -320,6 +323,8 @@ export function App() {
           {detail && detailProduct ? (
             <ProductPage
               key={detail.id}
+              commerce={commerce}
+              onReview={() => setOverlay("review")}
               product={detailProduct}
               detail={detail}
               cart={cart}

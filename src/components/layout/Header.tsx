@@ -16,6 +16,7 @@ import { SearchOverlay } from "../navigation/SearchOverlay";
 import { MiniCart } from "../products/MiniCart";
 import { url } from "../../data/navigation";
 export type Overlay =
+  | "review"
   | "gallery"
   | "filters"
   | "menu"
@@ -260,6 +261,7 @@ export function Header({
           navigation={overlay === "menu"}
           title={
             {
+              review: "Napišite recenziju",
               gallery: "Galerija proizvoda",
               filters: "Filteri",
               menu: "Istražite Zlatni Standard",
@@ -277,7 +279,8 @@ export function Header({
           returnFocus={opener.current}
           wide={overlay === "search" || overlay === "compare"}
         >
-          {(overlay === "gallery" ||
+          {(overlay === "review" ||
+            overlay === "gallery" ||
             overlay === "filters" ||
             overlay === "consultation" ||
             overlay === "quick" ||

@@ -18,3 +18,22 @@ Source: public original product pages captured on 2026-12-03; see `product-detai
 Original assertions about guarantees, lowest prices, LBMA oversight, ethical sourcing, recycled gold and founding/history claims remain source claims requiring owner review. Archiving these statements is not independent verification. Original typos are not silently rewritten.
 
 Deferred lower content has **not** been approved for deletion. Before final Hyvä release, reconcile every source block, review and anchor against Magento-rendered initial HTML, title/description/canonical, structured data, robots/HTTP behavior and no-JS crawlability. This React prototype uses route-level CSR and environment noindex; it does not replace Magento SEO rendering.
+
+## Phase 02 reconciliation
+
+| Source block/function | Current rendered destination | Verification / integration |
+|---|---|---|
+| Original description and authenticity/packaging paragraphs | `ProductEditorialDescription`, `#o-proizvodu` | Complete unchanged `descriptionHtml`; original product subheadings retained; no fake macro markings |
+| Technical specification list | `ProductTechnicalSpecifications`, `#specifikacije` | Every original label/value preserved in semantic `dl`; four primary icons; no guessed dimensions/fine weight |
+| Istorija | `ProductManufacturerStory`, `#proizvodjac` | Full original history and headings; original logo and exact collection URL; omitted only when source empty |
+| Zašto kupiti | Connected lower manufacturer reading area | All seven original list items retained; source claims still flagged |
+| Additional-information Grafikon | Same single visible description/spec/history blocks | Responsive/source repetitions consolidated, not duplicated; internal Stiker flag not a new product feature |
+| Manufacturer/weight alternatives | `ProductRecommendations`, `#povezani-proizvodi` | Canonical catalog matching; standard/gift/multipack separation; authentic photos, dated prices, saved/compare state, shared Quick Buy; configure before add |
+| Review list | `ProductReviews`, `#recenzije` | Four source endpoints empty; honest empty state; reusable real-data type, valid-only summary and load-more support |
+| Review form | `ProductReviewDrawer`, App/Header shared `review` overlay | Source Cena/Kvalitet/name/Email/comment fields; client validation only; clear-on-close/success; original `title`/Email mismatch documented |
+| Product-related source article titles/URLs | `#product-articles` on gold pages | Two existing editorial cards; remaining four exact source destinations as readable links; no invented dates |
+| Original payment/visit FAQ | Existing `FaqAccordion`, `#product-faq` | Complete source answers 32/19/20; single expanded state; all answers present in HTML |
+| Newsletter/global footer | Existing App-level component | No duplicate section, same original links and local-only submission |
+| Upper gallery/purchase/cart/pricing | Existing Phase 01 components | Preserved; bottom sticky hides at newsletter/footer and shared overlays |
+
+`product/phase02/content-verification.json` records rendered paragraph preservation across all four audited routes. This resolves the Phase 01 **visual lower-content deferral**; it does not certify production SEO. Initial server HTML/no-JS crawlability, canonical/HTTP/meta/schema and complete Magento link parity still need migration/release verification.

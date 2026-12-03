@@ -1,0 +1,94 @@
+{
+  "gold-10g": {
+    "attributes": [
+      {
+        "label": "Gramaža",
+        "value": "10gr"
+      },
+      {
+        "label": "Finoća",
+        "value": "999.9"
+      },
+      {
+        "label": "Brend",
+        "value": "C. Hafner"
+      },
+      {
+        "label": "Zemlja porekla",
+        "value": "Nemačka"
+      }
+    ],
+    "specHeading": ["C. HAFNER ZLATNA POLUGA"],
+    "manufacturerId": "c_hafner",
+    "reviews": []
+  },
+  "plate-1": {
+    "attributes": [
+      {
+        "label": "Gramaža",
+        "value": "1gr"
+      },
+      {
+        "label": "Finoća",
+        "value": "999.9"
+      },
+      {
+        "label": "Brend",
+        "value": "Argor-Heraeus"
+      },
+      {
+        "label": "Zemlja porekla",
+        "value": "Švajcarska"
+      }
+    ],
+    "specHeading": ["ARGOR-HERAEUS ZLATNA PLOČICA"],
+    "manufacturerId": "argor_heraeus",
+    "reviews": []
+  },
+  "ducat": {
+    "attributes": [
+      {
+        "label": "Gramaža",
+        "value": "3.49gr"
+      },
+      {
+        "label": "Finoća",
+        "value": "986"
+      },
+      {
+        "label": "Brend",
+        "value": "Münze Österreich"
+      },
+      {
+        "label": "Zemlja porekla",
+        "value": "Austrija"
+      }
+    ],
+    "specHeading": ["DUKAT FRANC JOZEF"],
+    "manufacturerId": "munze_osterreich",
+    "reviews": []
+  },
+  "silver": {
+    "attributes": [
+      {
+        "label": "Gramaža",
+        "value": "10oz"
+      },
+      {
+        "label": "Finoća",
+        "value": "999.9"
+      },
+      {
+        "label": "Brend",
+        "value": "Engelhard"
+      },
+      {
+        "label": "Zemlja porekla",
+        "value": "USA"
+      }
+    ],
+    "specHeading": [],
+    "manufacturerId": "engelhard",
+    "reviews": []
+  }
+}

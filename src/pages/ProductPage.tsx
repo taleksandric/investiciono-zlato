@@ -13,7 +13,11 @@ import { purchaseLineId, purchaseSummary } from "../utils/productPurchase.mjs";
 import { ProductImageGallery } from "../components/product/ProductImageGallery";
 import { ProductPurchasePanel } from "../components/product/ProductPurchasePanel";
 import { revealProduct } from "../animations/productDetail";
+import { ProductContent } from "../components/product/ProductContent";
+import type { CommerceProps } from "./CategoryPage";
 type Props = {
+  commerce: CommerceProps;
+  onReview: () => void;
   product: Product;
   detail: ProductDetail;
   related: Product[];
@@ -64,7 +68,9 @@ export default function ProductPage(props: Props) {
         ) || 126;
       const box = buttons.current?.getBoundingClientRect();
       setPast(!!box && box.bottom <= headerHeight);
-      const footer = document.querySelector("footer");
+      const footer =
+        document.querySelector("#newsletter") ??
+        document.querySelector("footer");
       setFooterVisible(
         !!footer &&
           footer.getBoundingClientRect().top <= window.innerHeight + 100,
@@ -137,21 +143,21 @@ export default function ProductPage(props: Props) {
       </nav>
       <section
         aria-label="Proizvod i kupovina"
-        className="mx-auto grid max-w-[2040px] lg:grid-cols-2 lg:grid-rows-[auto_1fr]"
+        className="mx-auto grid max-w-[1380px] py-6 lg:grid-cols-[1fr_1fr] lg:grid-rows-[auto_1fr] lg:gap-x-12 lg:px-10 lg:py-10 xl:gap-x-16 xl:px-14"
       >
         <div
           data-pdp-heading
-          className="bg-porcelain px-5 pb-1 pt-6 sm:px-8 lg:col-start-2 lg:row-start-1 lg:px-9 xl:px-12 xl:pt-6"
+          className="px-5 pb-1 pt-1 sm:px-8 lg:col-start-2 lg:row-start-1 lg:px-0"
         >
           <p className="mb-3 text-sm uppercase tracking-[.1em] text-espresso/65">
             {product.manufacturer}
             {product.country && ` · ${product.country}`}
           </p>
-          <h1 className="mb-5 font-editorial text-[34px] leading-[1.05] lg:mb-0 lg:text-[42px] xl:text-[50px]">
+          <h1 className="mb-5 font-editorial text-[32px] leading-[1.08] lg:mb-0 lg:text-[36px] xl:text-[40px]">
             {detail.name}
           </h1>
         </div>
-        <div className="grid min-w-0 self-start lg:sticky lg:top-[var(--header-height,126px)] lg:col-start-1 lg:row-start-1 lg:row-span-2">
+        <div className="grid min-w-0 self-start lg:sticky lg:top-[calc(var(--header-height,126px)_+_24px)] lg:col-start-1 lg:row-start-1 lg:row-span-2">
           <ProductImageGallery
             product={product}
             detail={detail}
@@ -181,7 +187,7 @@ export default function ProductPage(props: Props) {
       </section>
       <section
         aria-label="Informacije o proizvodu"
-        className="mx-auto grid max-w-[1800px] gap-6 px-5 py-8 md:grid-cols-3 md:px-12 md:py-10"
+        className="mx-auto grid max-w-[1450px] gap-6 border-t border-sand/40 px-5 py-6 md:grid-cols-3 md:px-12 md:py-8"
       >
         {detail.packaging && (
           <div data-pdp-trust className="flex items-center gap-5">
@@ -225,16 +231,12 @@ export default function ProductPage(props: Props) {
           </div>
         </a>
       </section>
-      <div className="mx-auto max-w-[1800px] px-5 pb-8 text-sm md:px-12">
-        <a
-          href={detail.source + "#tab1"}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex min-h-11 items-center underline decoration-gold underline-offset-4"
-        >
-          Originalni opis, specifikacije i recenzije proizvoda ↗
-        </a>
-      </div>
+      <ProductContent
+        product={product}
+        detail={detail}
+        commerce={props.commerce}
+        onReview={props.onReview}
+      />
       <div
         aria-hidden={!past || props.obstructed || footerVisible}
         inert={!past || props.obstructed || footerVisible}

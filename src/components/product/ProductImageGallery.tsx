@@ -39,7 +39,7 @@ export function ProductImageGallery({
     <section
       aria-label="Galerija proizvoda"
       data-pdp-gallery
-      className="relative isolate flex min-w-0 flex-col overflow-hidden bg-vault text-ivory"
+      className="relative isolate flex min-w-0 flex-col overflow-hidden bg-[#EAE2D6] text-espresso"
       onKeyDown={(event) => {
         if (event.key === "ArrowLeft") {
           event.preventDefault();
@@ -51,15 +51,7 @@ export function ProductImageGallery({
         }
       }}
     >
-      <img
-        src="/images/category/commerce/stone-espresso.webp"
-        alt=""
-        aria-hidden="true"
-        width="720"
-        height="720"
-        className="pointer-events-none absolute inset-x-0 top-0 bottom-[110px] -z-10 h-[calc(100%_-_110px)] w-full object-cover opacity-55"
-      />
-      <div className="absolute right-3 top-3 z-10 flex bg-vault/75 [&_button]:text-ivory [&_svg]:h-[23px] [&_svg]:w-[23px]">
+      <div className="absolute right-3 top-3 z-10 flex bg-[#EAE2D6]/90 [&_button]:text-espresso [&_svg]:h-[23px] [&_svg]:w-[23px]">
         <ProductActions {...actions} />
         {!fullscreen && (
           <button
@@ -74,7 +66,7 @@ export function ProductImageGallery({
       <div
         tabIndex={0}
         aria-label={`Fotografija ${index + 1} od ${images.length}. Strelicama menjate prikaz.`}
-        className={`relative flex items-center justify-center overflow-auto ${fullscreen ? "h-[60dvh] min-h-[300px]" : "h-[350px] sm:h-[430px] lg:h-[520px] xl:h-[570px]"}`}
+        className={`relative flex items-center justify-center overflow-auto ${fullscreen ? "h-[60dvh] min-h-[300px]" : "h-[330px] sm:h-[430px] lg:h-[460px] xl:h-[490px]"}`}
         onTouchStart={(e) => {
           touch.current = e.touches[0].clientX;
         }}
@@ -90,7 +82,7 @@ export function ProductImageGallery({
         {images.map((image, i) => (
           <img
             key={image.src}
-            src={zoom && i === index ? image.full : (image.cutout ?? image.src)}
+            src={zoom && i === index ? image.full : image.src}
             alt={i === index ? image.alt : ""}
             aria-hidden={i !== index}
             width={image.width}
@@ -102,7 +94,7 @@ export function ProductImageGallery({
                 ? { maxWidth: image.width, maxHeight: image.height }
                 : undefined
             }
-            className={`pointer-events-none absolute h-[80%] w-[90%] sm:h-[90%] object-contain transition-opacity duration-[400ms] motion-reduce:transition-none ${i === index ? "opacity-100" : "opacity-0"} ${zoom ? "" : "drop-shadow-[10px_12px_10px_rgba(0,0,0,.4)]"}`}
+            className={`pointer-events-none absolute h-[80%] w-[90%] sm:h-[90%] object-contain transition-opacity duration-[400ms] motion-reduce:transition-none ${i === index ? "opacity-100" : "opacity-0"} ${zoom ? "" : "mix-blend-multiply"}`}
           />
         ))}
         {images.length > 1 && (
@@ -110,14 +102,14 @@ export function ProductImageGallery({
             <button
               onClick={() => step(-1)}
               aria-label="Prethodna fotografija"
-              className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-sand/45 bg-vault/80 hover:bg-espresso"
+              className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-sand/45 bg-[#EAE2D6]/90 hover:bg-sand/30"
             >
               <ChevronLeft size={24} />
             </button>
             <button
               onClick={() => step(1)}
               aria-label="Sledeća fotografija"
-              className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-sand/45 bg-vault/80 hover:bg-espresso"
+              className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center border border-sand/45 bg-[#EAE2D6]/90 hover:bg-sand/30"
             >
               <ChevronRight size={24} />
             </button>
@@ -125,7 +117,7 @@ export function ProductImageGallery({
         )}
         <button
           onClick={() => (fullscreen ? setZoom(!zoom) : onFullscreen?.())}
-          className="absolute bottom-3 right-3 flex min-h-11 items-center gap-2 border border-sand/40 bg-vault/80 px-4 text-sm"
+          className="absolute bottom-3 right-3 flex min-h-11 items-center gap-2 border border-sand/40 bg-[#EAE2D6]/90 px-4 text-sm"
         >
           {zoom ? <ZoomOut size={21} /> : <ZoomIn size={21} />}{" "}
           {fullscreen
@@ -149,22 +141,22 @@ export function ProductImageGallery({
               }}
               aria-label={`Prikaži fotografiju ${i + 1}`}
               aria-pressed={i === index}
-              className={`h-[76px] w-[100px] shrink-0 border p-1 transition-colors sm:h-[90px] sm:w-[120px] ${i === index ? "border-sand bg-sand/15" : "border-sand/25 bg-vault/35 hover:border-sand"}`}
+              className={`h-[76px] w-[100px] shrink-0 border p-1 transition-colors sm:h-[90px] sm:w-[120px] ${i === index ? "border-gold bg-sand/15" : "border-transparent bg-transparent hover:border-sand"}`}
             >
               <img
-                src={image.cutout ?? image.src}
+                src={image.src}
                 alt=""
                 width="100"
                 height="90"
                 loading="lazy"
-                className="h-full w-full object-contain"
+                className="h-full w-full object-contain mix-blend-multiply"
               />
             </button>
           ))}
         </div>
       )}
       {fullscreen && (
-        <p className="px-5 pb-4 text-center text-xs text-sand">
+        <p className="px-5 pb-4 text-center text-xs text-espresso/60">
           Izvorna rezolucija: {current.width} × {current.height} px. Dodatni
           detalji nisu veštački generisani.
         </p>

@@ -1,0 +1,99 @@
+{
+  "gold-10g": {
+    "source": "https://investiciono-zlato.rs/zlatna-poluga-10g.html",
+    "reviewEndpoint": "https://investiciono-zlato.rs/review/product/listAjax/id/72/",
+    "reviewText": "",
+    "hasReviewItems": false,
+    "articleLinks": [
+      "https://investiciono-zlato.rs/blog/post/100-g-zlata-ili-10-dukata-franc-jozef-sta-je-prakticnije.html",
+      "https://investiciono-zlato.rs/blog/post/fizicko-zlato-vs-digitalna-imovina-zasto-je-opipljivost-kljucna.html",
+      "https://investiciono-zlato.rs/blog/post/kupovna-i-otkupna-cena-zlata-stvarni-trosak-ulaganja.html",
+      "https://investiciono-zlato.rs/blog/post/vodic-za-kupovinu-i-cuvanje-zlata-u-srbiji-2026-diskrecija-i-bezbednost.html",
+      "https://investiciono-zlato.rs/blog/post/zlatna-poluga-ili-dukat-franc-jozef-sta-je-bolje-za-investitora.html",
+      "https://investiciono-zlato.rs/blog/post/zlato-ili-s-p-500-sta-je-bolje-za-dugorocnu-stednju.html"
+    ],
+    "hasRelatedBlock": false,
+    "fields": {
+      "ratings[3]": "Cena, required, 1–5",
+      "ratings[1]": "Kvalitet, required, 1–5",
+      "nickname": "Vaše ime, required",
+      "title": "Email label; text type; required, no email rule in original",
+      "detail": "Komentar za proizvod, required"
+    }
+  },
+  "plate-1": {
+    "source": "https://investiciono-zlato.rs/argor-heraeus-gold-bar-1g.html",
+    "reviewEndpoint": "https://investiciono-zlato.rs/review/product/listAjax/id/108/",
+    "reviewText": "",
+    "hasReviewItems": false,
+    "articleLinks": [
+      "https://investiciono-zlato.rs/blog/post/10-g-20-g-50-g-ili-100-g-zlata-kako-izabrati-pravu-gramazu.html",
+      "https://investiciono-zlato.rs/blog/post/100-g-zlata-ili-10-dukata-franc-jozef-sta-je-prakticnije.html",
+      "https://investiciono-zlato.rs/blog/post/avansno-fiksiranje-cene-zlata-optimizacija-ulaznih-troskova.html",
+      "https://investiciono-zlato.rs/blog/post/da-li-kupiti-zlato-odjednom-ili-u-vise-rata-dca.html",
+      "https://investiciono-zlato.rs/blog/post/jedna-velika-ili-vise-manjih-zlatnih-poluga-sta-je-pametnije.html",
+      "https://investiciono-zlato.rs/blog/post/kako-pobediti-volatilnost-berze-kroz-kupovinu-dukata-dca-strategija.html",
+      "https://investiciono-zlato.rs/blog/post/koliko-zlata-kupiti-za-5-000-10-000-20-000-ili-50-000-evra.html",
+      "https://investiciono-zlato.rs/blog/post/kupovna-i-otkupna-cena-zlata-stvarni-trosak-ulaganja.html",
+      "https://investiciono-zlato.rs/blog/post/premija-na-zlato-koliko-zaista-placate-iznad-vrednosti-metala.html",
+      "https://investiciono-zlato.rs/blog/post/zasto-cena-zlata-nije-isto-sto-i-cena-zlatne-poluge.html",
+      "https://investiciono-zlato.rs/blog/post/zlatna-poluga-ili-dukat-franc-jozef-sta-je-bolje-za-investitora.html",
+      "https://investiciono-zlato.rs/blog/post/zlato-ili-s-p-500-sta-je-bolje-za-dugorocnu-stednju.html"
+    ],
+    "hasRelatedBlock": false,
+    "fields": {
+      "ratings[3]": "Cena, required, 1–5",
+      "ratings[1]": "Kvalitet, required, 1–5",
+      "nickname": "Vaše ime, required",
+      "title": "Email label; text type; required, no email rule in original",
+      "detail": "Komentar za proizvod, required"
+    }
+  },
+  "ducat": {
+    "source": "https://investiciono-zlato.rs/mali-dukat-franc-jozef-3-49-g.html",
+    "reviewEndpoint": "https://investiciono-zlato.rs/review/product/listAjax/id/105/",
+    "reviewText": "",
+    "hasReviewItems": false,
+    "articleLinks": [
+      "https://investiciono-zlato.rs/blog/post/100-g-zlata-ili-10-dukata-franc-jozef-sta-je-prakticnije.html",
+      "https://investiciono-zlato.rs/blog/post/agilnost-portfolija-miks-zlatnih-poluga-od-250g-i-dukata.html",
+      "https://investiciono-zlato.rs/blog/post/cbdc-i-ukidanje-gotovine-zlato-kao-stit-od-programabilnog-novca.html",
+      "https://investiciono-zlato.rs/blog/post/kako-pobediti-volatilnost-berze-kroz-kupovinu-dukata-dca-strategija.html",
+      "https://investiciono-zlato.rs/blog/post/kupovna-i-otkupna-cena-zlata-stvarni-trosak-ulaganja.html",
+      "https://investiciono-zlato.rs/blog/post/petrodolar-je-mrtav-uspon-petrozlata-i-slom-zapadnih-valuta.html",
+      "https://investiciono-zlato.rs/blog/post/qe-2-0-i-deficit-zasto-je-novo-stampanje-novca-neizbezno.html",
+      "https://investiciono-zlato.rs/blog/post/zakon-i-granice-2026-vodic-za-carinu-i-prenos-investicionog-zlata.html",
+      "https://investiciono-zlato.rs/blog/post/zlatna-poluga-ili-dukat-franc-jozef-sta-je-bolje-za-investitora.html",
+      "https://investiciono-zlato.rs/blog/post/zlatni-standard-safe-haven-pravilna-diversifikacija-portfolija.html",
+      "https://investiciono-zlato.rs/blog/post/zlato-ili-s-p-500-sta-je-bolje-za-dugorocnu-stednju.html"
+    ],
+    "hasRelatedBlock": false,
+    "fields": {
+      "ratings[3]": "Cena, required, 1–5",
+      "ratings[1]": "Kvalitet, required, 1–5",
+      "nickname": "Vaše ime, required",
+      "title": "Email label; text type; required, no email rule in original",
+      "detail": "Komentar za proizvod, required"
+    }
+  },
+  "silver": {
+    "source": "https://investiciono-zlato.rs/srebrna-poluga-10-oz.html",
+    "reviewEndpoint": "https://investiciono-zlato.rs/review/product/listAjax/id/117/",
+    "reviewText": "",
+    "hasReviewItems": false,
+    "articleLinks": [
+      "https://investiciono-zlato.rs/blog/post/100-g-zlata-ili-10-dukata-franc-jozef-sta-je-prakticnije.html",
+      "https://investiciono-zlato.rs/blog/post/kupovna-i-otkupna-cena-zlata-stvarni-trosak-ulaganja.html",
+      "https://investiciono-zlato.rs/blog/post/zlatna-poluga-ili-dukat-franc-jozef-sta-je-bolje-za-investitora.html",
+      "https://investiciono-zlato.rs/blog/post/zlato-ili-s-p-500-sta-je-bolje-za-dugorocnu-stednju.html"
+    ],
+    "hasRelatedBlock": false,
+    "fields": {
+      "ratings[3]": "Cena, required, 1–5",
+      "ratings[1]": "Kvalitet, required, 1–5",
+      "nickname": "Vaše ime, required",
+      "title": "Email label; text type; required, no email rule in original",
+      "detail": "Komentar za proizvod, required"
+    }
+  }
+}

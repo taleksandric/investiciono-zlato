@@ -4,7 +4,9 @@ export function PurchaseOptionSelector({
   detail,
   mode,
   onChange,
+  compact = false,
 }: {
+  compact?: boolean;
   detail: ProductDetail;
   mode: PurchaseMode | null;
   onChange: (mode: PurchaseMode) => void;
@@ -15,12 +17,12 @@ export function PurchaseOptionSelector({
         Izaberite način kupovine
       </legend>
       <div
-        className={`grid gap-3 ${detail.modes.length > 1 ? "sm:grid-cols-2" : ""}`}
+        className={`grid gap-3 ${detail.modes.length > 1 ? "grid-cols-2" : ""}`}
       >
         {detail.modes.map((option) => (
           <label
             key={option.id}
-            className={`relative flex min-h-[96px] cursor-pointer items-start gap-3 border px-4 py-3 transition-colors motion-reduce:transition-none ${mode === option.id ? "border-espresso bg-sand/15" : "border-sand/70 bg-porcelain"}`}
+            className={`relative flex cursor-pointer items-center gap-3 border px-4 py-3 transition-colors motion-reduce:transition-none ${compact ? "min-h-14" : "min-h-[76px]"} ${mode === option.id ? "border-espresso bg-espresso text-ivory" : "border-sand/70 bg-transparent"}`}
           >
             <input
               type="radio"
@@ -28,15 +30,15 @@ export function PurchaseOptionSelector({
               value={option.id}
               checked={mode === option.id}
               onChange={() => onChange(option.id)}
-              className="mt-1 h-5 w-5 shrink-0 accent-[#352A23]"
+              className="mt-0.5 h-4 w-4 shrink-0 accent-[#352A23]"
             />
             <span>
-              <span className="block text-base font-medium">
-                {option.label}
-              </span>
-              <span className="mt-1 block whitespace-nowrap font-editorial text-[30px] font-semibold leading-tight">
-                {formatPrice(option.price)}
-              </span>
+              <span className="block text-sm font-medium">{option.label}</span>
+              {!compact && (
+                <span className="mt-1 block whitespace-nowrap text-[18px] font-medium leading-tight">
+                  {formatPrice(option.price)}
+                </span>
+              )}
               {!option.available && (
                 <span className="mt-1 block text-xs">
                   Nije dostupno u snimku

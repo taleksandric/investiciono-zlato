@@ -1,0 +1,24 @@
+[
+  {
+    "id": "gold-10g",
+    "missing": []
+  },
+  {
+    "addDisabled": true,
+    "h1": 1,
+    "id": "plate-1",
+    "missing": []
+  },
+  {
+    "h1": 1,
+    "id": "ducat",
+    "missing": []
+  },
+  {
+    "goldArticles": false,
+    "h1": 1,
+    "id": "silver",
+    "manufacturerSection": false,
+    "missing": []
+  }
+]

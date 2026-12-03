@@ -285,3 +285,10 @@ Thirteen additional original product-gallery photographs were fetched from their
 
 ### Private Showroom product photography (3 December 2026)
 Original front/reverse assets for C. Hafner 10 g, Argor-Heraeus 1 g, Franc Jozef ducat and Engelhard silver 10 oz are stored in `public/images/product-detail`. Exact media source URLs and original dimensions are retained in `src/data/product/details.json` and the public-source audits in `docs/product`. Full originals are 342–500 px despite the source gallery's full-image designation. Optimized WebP and alpha-only exterior studio derivatives preserve original product RGB and markings; `scripts/prepare-product-detail-assets.mjs` reproduces the alpha preparation. No AI replacement photographs or invented macro details. The existing local unbranded `category/commerce/stone-espresso.webp` supplies the editorial background, not a product authenticity claim.
+
+## PDP Phase 02 — neutral material editorial, 2026-12-03
+
+- `public/images/product/editorial/material-desktop.webp` and `material-mobile.webp`: new AI editorial material illustration, generated with the built-in imagegen tool. Source output `exec-14000820-6126-42d6-a700-527410b38367.png`; optimized local WebP desktop and dedicated mobile crop. Not a catalog product, certificate or manufacturer process photograph.
+- Prompt: photorealistic extreme macro of an unmarked softly curved gold surface, fine brushed grain and cast edge, one broad restrained warm reflection, deep espresso shadows, diagonal material composition. No identifiable product shape, packaging, factory, engravings, serials, logos, text, stone pedestal, particles, flares or artificial streaks.
+- Reused `manufacturers/engelhard-craftsmanship.webp` as neutral illustrated gravers' tools for manufacturer stories and the silver editorial. It does not depict any named manufacturer's facility or actual production. Existing source/prompt attribution remains valid. Original product gallery and commerce photos unchanged.
+- Existing blog illustrations and authentic transparent logos reused unchanged. No essential hotlinks or generated replacement product photographs.
