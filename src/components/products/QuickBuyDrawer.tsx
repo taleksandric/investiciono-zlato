@@ -1,3 +1,10 @@
+import { detailFor } from "../../data/product/details";
+import type { PurchaseMode } from "../../data/product/types";
+import {
+  purchaseSummary,
+  purchaseLineId,
+} from "../../utils/productPurchase.mjs";
+import { PurchaseOptionSelector } from "../product/PurchaseOptionSelector";
 import { useState } from "react";
 import { ArrowRight, ShoppingBag } from "lucide-react";
 import { formatPrice, priceSnapshotDate } from "../../data/products";
@@ -8,10 +15,25 @@ import { ProductPrice } from "./ProductPrice";
 import { QuantitySelector } from "./QuantitySelector";
 import { ProductActions, type ProductActionsProps } from "./ProductActions";
 export function QuickBuyDrawer(
-  props: ProductActionsProps & { onAdd: (quantity: number) => void },
+  props: ProductActionsProps & {
+    onAdd: (quantity: number) => void;
+    onPurchase?: (mode: PurchaseMode, quantity: number) => void;
+    cart?: Record<string, number>;
+  },
 ) {
   const [quantity, setQuantity] = useState(1);
   const p = props.product;
+  const detail = detailFor(p.id);
+  const [mode, setMode] = useState<PurchaseMode | null>(
+    detail?.defaultMode ?? null,
+  );
+  const existing = mode ? (props.cart?.[purchaseLineId(p.id, mode)] ?? 0) : 0;
+  const purchase = detail
+    ? purchaseSummary(p, detail, mode, quantity, existing)
+    : null;
+  const priced = purchase?.option
+    ? { ...p, price: purchase.option.price, tiers: purchase.option.tiers }
+    : p;
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain pb-6">
@@ -28,7 +50,24 @@ export function QuickBuyDrawer(
               <ProductActions {...props} />
             </div>
           </div>
-          <ProductPrice product={p} quantity={quantity} />
+          {detail && (
+            <div className="my-5">
+              <PurchaseOptionSelector
+                detail={detail}
+                mode={mode}
+                onChange={setMode}
+              />
+            </div>
+          )}
+          {(!detail || mode) && (
+            <ProductPrice product={priced} quantity={quantity} />
+          )}
+          {detail && mode === "advance" && (
+            <div
+              className="my-4 bg-sand/15 p-4 text-sm leading-relaxed [&_a]:underline"
+              dangerouslySetInnerHTML={{ __html: detail.conditionsHtml }}
+            />
+          )}
           {p.buybackPrice && (
             <p className="mt-2 text-sm">
               Otkupna cena iz snimka: {formatPrice(p.buybackPrice)}
@@ -49,7 +88,9 @@ export function QuickBuyDrawer(
               Proizvođač: {p.manufacturer}
               <br />
               Lager cena iz kataloga: {p.snapshotDate ?? priceSnapshotDate}.
-              Avansne opcije i raspoloživost proverite na originalnom sajtu.
+              {detail
+                ? "Kupovne opcije i uslovi prikazani su iz istog snimka kataloga."
+                : "Avansne opcije i raspoloživost proverite na originalnom sajtu."}
             </p>
             {p.tiers?.map((t) => (
               <p key={t.min}>
@@ -70,22 +111,35 @@ export function QuickBuyDrawer(
         <div className="mb-3 flex items-baseline justify-between text-sm">
           <span>Ukupno · {quantity} kom.</span>
           <strong className="text-xl tabular-nums" aria-live="polite">
-            {formatPrice(unitPrice(p, quantity) * quantity)}
+            {purchase
+              ? purchase.totalMinor === null
+                ? "—"
+                : formatPrice(purchase.totalMinor / 100)
+              : formatPrice(unitPrice(p, quantity) * quantity)}
           </strong>
         </div>
+        {purchase && !purchase.eligible && (
+          <p className="mb-3 text-sm" role="status">
+            {purchase.error}
+          </p>
+        )}
         <div className="flex flex-wrap gap-3">
           <QuantitySelector
             value={quantity}
             onChange={setQuantity}
-            max={p.stock}
+            max={purchase ? Math.max(1, purchase.max - existing) : p.stock}
           />
           <button
-            disabled={p.available === false}
-            onClick={() => props.onAdd(quantity)}
+            disabled={purchase ? !purchase.eligible : p.available === false}
+            onClick={() =>
+              detail && mode && props.onPurchase
+                ? props.onPurchase(mode, quantity)
+                : props.onAdd(quantity)
+            }
             className="flex min-h-12 flex-1 items-center justify-center gap-2 bg-espresso px-4 text-sm text-ivory hover:bg-vault"
           >
             <ShoppingBag size={18} />
-            {p.available === false ? "Proverite dostupnost" : "Dodaj u korpu"}
+            Dodaj u korpu
           </button>
         </div>
       </div>

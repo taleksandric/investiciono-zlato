@@ -184,3 +184,19 @@ This is a React/Vite/TypeScript interactive frontend design prototype, later man
 - Category Gallery uses authentic intact catalog packaging over dedicated photographic mineral environments, restrained contact shadows and a dark always-discoverable Quick Buy overlay. Never generate replacement product pixels or alter marks, proportions or colors. Original sources remain separate.
 - Keep shared commerce, filters, URL state, Investment View and Quick Buy contents unchanged. One dark editorial guide banner may interrupt complete gallery rows; exclude it from counts and hide it for filtered/paginated results.
 - Actual browser screenshots at all eight required widths and Quick Buy interaction are mandatory before visual sign-off. Static asset previews and successful builds do not replace browser verification.
+
+### Owner correction to category photography
+- Supersedes textured product environments: all category product photographs use the same flat, light studio background, without relief or stone texture. Preserve complete original packaging; do not use the rejected alpha-extracted cutouts or hover enlargement in gallery cards.
+- Price amount and RSD must share coherent typography. Lower SEO content must remain complete but visually scannable, with wider desktop composition and readable mobile flow.
+- Latest category correction: owner-sampled light cream #F8F3ED replaces previous photo surfaces consistently. Lower category SEO uses a full introduction beside editorial photography, then complete topic blocks; keep all original paragraphs and anchors discoverable.
+
+### Unified product cards — owner reference, 2026-12-03
+- Homepage and category galleries use the same ProductCard presentation: complete photograph on #F8F3ED, Porcelain information area, manufacturer, canonical name in Josefin Sans, weight/purity, selling price and verified price per pure gram, availability, full-width espresso purchase action, then Quick Buy/wishlist/comparison along the bottom.
+- This supersedes the minimal category-only card and photo-overlay Quick Buy direction. Preserve genuine alternate-photo hover and shared commerce behavior. Unavailable items open existing purchase options, never add unavailable stock.
+
+## Private Showroom PDP — Phase 01
+- Reuse the one App commerce/overlay owner and audited product schema for four existing routes. Fullscreen gallery shares the active genuine view, native Panel, focus restoration and scroll lock. No invented reverse images or generated commerce details.
+- Preserve configurable lager/advance SKU identity, source default-selection behavior, price, availability and genuine tiers. `productPurchase.mjs` validates merged quantities and integer minor-unit totals for PDP/Quick Buy/sticky/cart. Buy Now opens the existing non-transactional review only.
+- Advance remains blocked until owner resolves source 08–17 versus terms 08–16, holiday calendar and order-minimum scope. Never enable by guessing; preserve original disclaimer and display the conflict.
+- Source originals are only 342–500 px; do not promise high-resolution macro detail. Retain original files and provenance. Lower original product content remains in data and source archive for separate visual refinement; never treat deferred content as deleted.
+- See docs/product-detail-audit.md and docs/product-content-mapping.md for audit, limitations and Hyvä requirements. Keep snapshot date distinct from product update time and gross gram price distinct from pure-gold investment calculations.

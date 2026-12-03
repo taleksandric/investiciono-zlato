@@ -1,0 +1,295 @@
+{
+  "gold-10g": {
+    "id": "gold-10g",
+    "path": "/zlatna-poluga-10g.html",
+    "name": "C. Hafner Zlatna pločica 10 grama",
+    "source": "https://investiciono-zlato.rs/zlatna-poluga-10g.html",
+    "snapshotDate": "03.12.2026.",
+    "priceUpdatedAt": null,
+    "defaultMode": null,
+    "modes": [
+      {
+        "id": "stock",
+        "label": "Lager cena",
+        "sku": "CHFG10GS",
+        "price": 139303.66,
+        "available": true,
+        "tiers": []
+      },
+      {
+        "id": "advance",
+        "label": "Avansna cena",
+        "sku": "CHFG10GA",
+        "price": 138643.46,
+        "available": true,
+        "tiers": [],
+        "minimumMinor": 10000000,
+        "minimumScope": "purchase",
+        "blockedReason": "Potrebna je potvrda uslova: stranica proizvoda navodi 08–17 h, a opšti uslovi 08–16 h radnim danima."
+      }
+    ],
+    "buybackPrice": 130619,
+    "conditionsHtml": "<p>U skladu sa <a href=\"https://investiciono-zlato.rs/opsti-uslovi-kupovine\">opštim uslovima kupovine u Internet Prodavnici</a> , avansna kupoprodaja proizvoda je moguća od<strong> 08:00 - 17:00</strong>svakog radnog dana, i to samo za kupovinu u vrednosti od najmanje <strong>100.000 din.</strong> Rok isporuke proizvoda u avansnoj kupoprodaji je <strong>od 2 do 4 nedelje.</strong></p>",
+    "descriptionHtml": " <p> Zlatne poluge C. HAFNER dolaze u originalnom zaštitnom plastičnom pakovanju, koje služi kao sertifikat o autentičnosti poluge. Procesi prerade se vrše u strogo kontrolisanim  uslovima koje nadgleda organizacija LBMA ( London Bullion Market Association ) , garantujući kvalitet I čistoću zlatnih pločica. </p>\n<p> Zlatna poluga od 10g je veoma pristupačna poluga za svakog investitora koja i dalje nudi veliku likvidnost po odličnim cenama , i jedna je od najtraženijih poluga na tržištu. </p>",
+    "sections": [
+      {
+        "title": "Tehničke specifikacije",
+        "html": "<ul> <li> Zemlja porekla Nemačka</li>    <li> Gramaža 10gr</li>   <li> Finoća 999.9</li>   <li> Brend C. Hafner</li> </ul> <h3>C. HAFNER ZLATNA POLUGA</h3>\n"
+      },
+      {
+        "title": "Istorija",
+        "html": "<h3>C.HAFNER</h3>\n<p>  Zlatne poluge iz C.HAFNER-a imaju čistoću od 999,9 i odgovaraju standardu isporuke LBMA (London Bullion Market Association). One predstavljaju siguran način investiranja u neizvesnim vremenima i logičan su dodatak za investitore koji žele da oplemene svoj portfolio uz prednosti koje zlato donosi kao globalno priznata i likvidna imovina. </p>\n<p> C.Hafner je porodična firma iz Pforzheima, Nemačka. Kompanija postoji već više od 160 godina i uvek je isporučivala visokokvalitetne proizvode. Održivost je važna za C.Hafner i oni se pridržavaju najstrožih standarda etičkog poslovanja. </p>\n<p>  Za razliku od mnogih drugih proizvođača, C.Hafner ima proizvodnju zlatnih poluga u vlastitoj radionici i proizvode isključivo od recikliranog zlata. Sa privlačnim estetikom, istorijom koja stoji iza kompanije i aspektom održivosti, zlatne poluge iz C.Hafnera predstavljaju zaista jedinstvenu investiciju. </p>\n<p>Poluge od čistog zlata iz C.Hafnera garantuju najviši nivo sigurnosti:</p>\n<p>Sve poluge isporučuju se u &quot;CertiCard&quot; ambalaži, što omogućava proveru autentičnosti i integriteta pakovanja pre otvaranja. Priloženi sertifikat pruža informacije o serijskom broju i potvrđuje testiranu čistoću poluga.</p>\n"
+      },
+      {
+        "title": "Zašto kupiti",
+        "html": "<ul>\n<li>Naši osnivači imaju izuzetnu domaću i internacionalnu profesionalnu reputaciju</li>\n<li>Naši osnivači su prvi pionirski krenuli sa ovim poslom i otvorili tržište u Srbiji još 2013. godine</li>\n<li>Naši osnivači su inicirali i istrajno se izborili za ukidanje PDV-a na investiciono zlato u Srbiji</li>\n<li>Imamo kontinuitet u snabdevanju i raspoložive robu na zalihama</li>\n<li>Nudimo opciju avansne kupovine i nabavke koja je još povoljnija za kupca</li>\n<li>Naša roba uvezena legalno sa svim zakonom propisanim dozvolama, uz završen carinski postupak</li>\n<li>Nudimo najbolje otkupne cene zlata, uz upotrebu najnovije tehnologije za analizu dragocenih metala (Vanta™ GX)</li>\n</ul>"
+      }
+    ],
+    "images": [
+      {
+        "src": "/images/product-detail/gold-10g-0.webp",
+        "full": "/images/product-detail/gold-10g-0-original.png",
+        "source": "https://investiciono-zlato.rs/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/c/h/chaf_10g_feingoldbarren_vs_pk_druck_5.png",
+        "alt": "C. Hafner Zlatna pločica 10 grama — prednja strana",
+        "width": 342,
+        "height": 342,
+        "originalSource": "https://investiciono-zlato.rs/media/catalog/product/c/h/chaf_10g_feingoldbarren_vs_pk_druck_5.png",
+        "cutout": "/images/product-detail/gold-10g-0-studio.webp"
+      },
+      {
+        "src": "/images/product-detail/gold-10g-1.webp",
+        "full": "/images/product-detail/gold-10g-1-original.png",
+        "source": "https://investiciono-zlato.rs/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/c/h/chaf_10g_feingoldbarren_rs_pk_druck_6.png",
+        "alt": "C. Hafner Zlatna pločica 10 grama — dodatni prikaz",
+        "width": 342,
+        "height": 342,
+        "originalSource": "https://investiciono-zlato.rs/media/catalog/product/c/h/chaf_10g_feingoldbarren_rs_pk_druck_6.png",
+        "cutout": "/images/product-detail/gold-10g-1-studio.webp"
+      }
+    ],
+    "metadata": {
+      "title": "Zlatna poluga 10g - C.Hafner",
+      "canonical": "https://investiciono-zlato.rs/zlatna-poluga-10g.html"
+    },
+    "reviewUrl": "https://investiciono-zlato.rs/zlatna-poluga-10g.html#review-form",
+    "packaging": true,
+    "grossPricePerGramSource": " Cena po gramu: 13.930  din  Indikativna otkupna cena: 130.619  din Za sva pitanja vezana za otkup pozovite nas  +381 63 7709 128."
+  },
+  "plate-1": {
+    "id": "plate-1",
+    "path": "/argor-heraeus-gold-bar-1g.html",
+    "name": "Argor-Heraeus zlatna pločica 1 gram",
+    "source": "https://investiciono-zlato.rs/argor-heraeus-gold-bar-1g.html",
+    "snapshotDate": "03.12.2026.",
+    "priceUpdatedAt": null,
+    "defaultMode": null,
+    "modes": [
+      {
+        "id": "stock",
+        "label": "Lager cena",
+        "sku": "AHGB1GS",
+        "price": 16043.48,
+        "available": false,
+        "tiers": []
+      },
+      {
+        "id": "advance",
+        "label": "Avansna cena",
+        "sku": "AHGB1GA",
+        "price": 15520.89,
+        "available": true,
+        "tiers": [],
+        "minimumMinor": 10000000,
+        "minimumScope": "purchase",
+        "blockedReason": "Potrebna je potvrda uslova: stranica proizvoda navodi 08–17 h, a opšti uslovi 08–16 h radnim danima."
+      }
+    ],
+    "buybackPrice": 14018,
+    "conditionsHtml": "<p>U skladu sa <a href=\"https://investiciono-zlato.rs/opsti-uslovi-kupovine\">opštim uslovima kupovine u Internet Prodavnici</a> , avansna kupoprodaja proizvoda je moguća od<strong> 08:00 - 17:00</strong>svakog radnog dana, i to samo za kupovinu u vrednosti od najmanje <strong>100.000 din.</strong> Rok isporuke proizvoda u avansnoj kupoprodaji je <strong>od 2 do 4 nedelje.</strong></p>",
+    "descriptionHtml": " <p>Zlatne pločice ARGOR-HERAEUS dolaze u originalnom zaštitnom plastičnom pakovanju, koje služi kao sertifikat o autentičnosti poluge. Procesi prerade se vrše u strogo kontrolisanim  uslovima koje nadgleda organizacija LBMA ( London Bullion Market Association ) , garantujući kvalitet I čistoću zlatnih pločica. </p>\n<p>Pločica od 1g je odlično rešenje za svaki portfolio zbog svoje velike likvidnosti i lakog čuvanja. Takođe predstavlja savršen poklon za sve prilike.</p>",
+    "sections": [
+      {
+        "title": "Tehničke specifikacije",
+        "html": "<ul> <li> Zemlja porekla Švajcarska</li>    <li> Gramaža 1gr</li>   <li> Finoća 999.9</li>   <li> Brend Argor-Heraeus</li> </ul> <h3>ARGOR-HERAEUS ZLATNA PLOČICA</h3>\n"
+      },
+      {
+        "title": "Istorija",
+        "html": "<h3>Argor Heraeus</h3>\n<p> Argor-Heraeus, Švajcarska livnica, jedan je od najstarijih svetskih prerađivača plemenitih metala, akreditovan je od strane Londonske asocijacije (LBMA) i ispunjava najviše standarde sistema dobre isporuke. Njihovo pakovanje je otporno na neovlašćeno otvaranje garantuje težinu i  .9999 čistoću ove zlatne poluge. </p>\n<p> Argor-Heraeus je osnovan kao Argor SA u gradu Kjaso, Švajcarska, 1951. godine. U 1960, Union Bank of Switzerland (UBS) je stekao 80% vlasništva, da bi potpunu svojinu dobio 1973. godine. U 1986, Argor-Heraeus SA je osnovana kao zajedničko preduzeće između UBS-a i Heraeus Holding GmbH.1999, kada se UBS povukao, Heraeus i menadžment Argor-Heraeus su preuzeli kompaniju. Iste godine, Commerzbank International SA je postao akcionar, a 2002. godine im se pridružila i Austrijska kovnica. Sedište livnice je sada u gradu Mendrizio u Švajcarskoj. </p>"
+      },
+      {
+        "title": "Zašto kupiti",
+        "html": "<ul>\n<li>Naši osnivači imaju izuzetnu domaću i internacionalnu profesionalnu reputaciju</li>\n<li>Naši osnivači su prvi pionirski krenuli sa ovim poslom i otvorili tržište u Srbiji još 2013. godine</li>\n<li>Naši osnivači su inicirali i istrajno se izborili za ukidanje PDV-a na investiciono zlato u Srbiji</li>\n<li>Imamo kontinuitet u snabdevanju i raspoložive robu na zalihama</li>\n<li>Nudimo opciju avansne kupovine i nabavke koja je još povoljnija za kupca</li>\n<li>Naša roba uvezena legalno sa svim zakonom propisanim dozvolama, uz završen carinski postupak</li>\n<li>Nudimo najbolje otkupne cene zlata, uz upotrebu najnovije tehnologije za analizu dragocenih metala (Vanta™ GX)</li>\n</ul>"
+      }
+    ],
+    "images": [
+      {
+        "src": "/images/product-detail/plate-1-0.webp",
+        "full": "/images/product-detail/plate-1-0-original.png",
+        "source": "https://investiciono-zlato.rs/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/1/g/1g_gold_argor-heraeus_front.jpg",
+        "alt": "Argor-Heraeus zlatna pločica 1 gram — prednja strana",
+        "width": 500,
+        "height": 500,
+        "originalSource": "https://investiciono-zlato.rs/media/catalog/product/1/g/1g_gold_argor-heraeus_front.jpg",
+        "cutout": "/images/product-detail/plate-1-0-studio.webp"
+      },
+      {
+        "src": "/images/product-detail/plate-1-1.webp",
+        "full": "/images/product-detail/plate-1-1-original.png",
+        "source": "https://investiciono-zlato.rs/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/g/o/goldbarren_argor_heraeus_1g_back.jpg",
+        "alt": "Argor-Heraeus zlatna pločica 1 gram — dodatni prikaz",
+        "width": 500,
+        "height": 500,
+        "originalSource": "https://investiciono-zlato.rs/media/catalog/product/g/o/goldbarren_argor_heraeus_1g_back.jpg",
+        "cutout": "/images/product-detail/plate-1-1-studio.webp"
+      }
+    ],
+    "metadata": {
+      "title": "Argor Heraeus gold bar 1g",
+      "canonical": "https://investiciono-zlato.rs/argor-heraeus-gold-bar-1g.html"
+    },
+    "reviewUrl": "https://investiciono-zlato.rs/argor-heraeus-gold-bar-1g.html#review-form",
+    "packaging": false,
+    "grossPricePerGramSource": " Cena po gramu: 16.043  din  Indikativna otkupna cena: 14.018  din Za sva pitanja vezana za otkup pozovite nas  +381 63 7709 128."
+  },
+  "ducat": {
+    "id": "ducat",
+    "path": "/mali-dukat-franc-jozef-3-49-g.html",
+    "name": "MALI DUKAT FRANC JOZEF 3,49 grama",
+    "source": "https://investiciono-zlato.rs/mali-dukat-franc-jozef-3-49-g.html",
+    "snapshotDate": "03.12.2026.",
+    "priceUpdatedAt": null,
+    "defaultMode": null,
+    "modes": [
+      {
+        "id": "stock",
+        "label": "Lager cena",
+        "sku": "DUC1FJS",
+        "price": 50611.42,
+        "available": false,
+        "tiers": []
+      },
+      {
+        "id": "advance",
+        "label": "Avansna cena",
+        "sku": "DUC1FJA",
+        "price": 50155.46,
+        "available": true,
+        "tiers": [],
+        "minimumMinor": 10000000,
+        "minimumScope": "purchase",
+        "blockedReason": "Potrebna je potvrda uslova: stranica proizvoda navodi 08–17 h, a opšti uslovi 08–16 h radnim danima."
+      }
+    ],
+    "buybackPrice": 46051,
+    "conditionsHtml": "<p>U skladu sa <a href=\"https://investiciono-zlato.rs/opsti-uslovi-kupovine\">opštim uslovima kupovine u Internet Prodavnici</a> , avansna kupoprodaja proizvoda je moguća od<strong> 08:00 - 17:00</strong>svakog radnog dana, i to samo za kupovinu u vrednosti od najmanje <strong>100.000 din.</strong> Rok isporuke proizvoda u avansnoj kupoprodaji je <strong>od 2 do 4 nedelje.</strong></p>",
+    "descriptionHtml": " <p>Autentični mali dukat težine 3,49 grama, sa motivom cara Franca Jozefa, izrađen od čistog zlata visoke finosti. Ovaj dukat je prepoznatljiv kao simbol tradicionalne investicione vrednosti i istorijske važnosti. Idealna je kombinacija kolekcionarskog predmeta i investicije, sa visokim stepenom likvidnosti i jednostavnim čuvanjem. Dolazi u zaštitnom pakovanju koje potvrđuje autentičnost i kvalitet.</p>",
+    "sections": [
+      {
+        "title": "Tehničke specifikacije",
+        "html": "<ul> <li> Zemlja porekla Austrija</li>    <li> Gramaža 3.49gr</li>   <li> Finoća 986</li>   <li> Brend Münze Österreich</li> </ul> <h3>DUKAT FRANC JOZEF</h3>\n"
+      },
+      {
+        "title": "Istorija",
+        "html": "<h3>DUKAT FRANC JOZEF</h3>\n<p>Dobrodošli u svet jedne od najprestižnijih investicionih kovanica - Dukat Franc Jozef! Ova izuzetna zlatna kovanica, 4nosi sa sobom bogato istorijsko nasleđe i predstavlja simbol moći, elegancije i finansijske sigurnosti.</p>\n<p>Dizajn ove kovanice je prvi put izrađen 1872. godine, a i danas ga primenjuje renomirana austrijska kovnica Münze Österreich.</p>\n<p>Godina 1915. koja je utisnuta na Dukatu Franc Jozef predstavlja značajnu tačku u istoriji kovanice. To je godina kada je, usled ekonomskih ograničenja prouzrokovanih Prvim svetskim ratom, privremeno prekinuto kovanje zlatnih kovanica. Takođe, godina 1915. bila je jedna godina pre smrti cara Franca Josifa, koji je bio vladar Austro-Ugarske imperije tokom dugih 68 godina, čime je ostavio trajan pečat u istoriji. Utiskivanje 1915. godine na Dukatu Franc Jozef ima poseban simbolički značaj, obeležavajući prekretnicu u istoriji Austrije i cara koji je bio povezan sa tim periodom.</p>\n<p>Ali Dukat Franc Jozef nije samo prelepi komad istorije. On je i izvanredan investicioni proizvod koji pruža finansijsku sigurnost . Zlato, kao materijal od kojeg je izrađen, ima dokazanu sposobnost da održi svoju vrednost tokom vremena i pruža zaštitu od ekonomskih neizvesnosti. Kao međunarodno priznata kovanica, Dukat Franc Jozef ima visoku likvidnost, omogućavajući vam da brzo pristupite gotovini kada vam je to potrebno.</p>\n<p>Dukat Franc Jozef može biti prelepo nasleđe koje ćete moći preneti na buduće generacije. Takođe, može biti izvanredan poklon za posebne prilike, poput proslava rođendana, venčanja ili diplomiranja.</p>\n<p>Iskoristite mogućnost da postanete vlasnik ovog dragocenog investicionog zlata i obezbedite svoju budućnost.</p>"
+      },
+      {
+        "title": "Zašto kupiti",
+        "html": "<ul>\n<li>Naši osnivači imaju izuzetnu domaću i internacionalnu profesionalnu reputaciju</li>\n<li>Naši osnivači su prvi pionirski krenuli sa ovim poslom i otvorili tržište u Srbiji još 2013. godine</li>\n<li>Naši osnivači su inicirali i istrajno se izborili za ukidanje PDV-a na investiciono zlato u Srbiji</li>\n<li>Imamo kontinuitet u snabdevanju i raspoložive robu na zalihama</li>\n<li>Nudimo opciju avansne kupovine i nabavke koja je još povoljnija za kupca</li>\n<li>Naša roba uvezena legalno sa svim zakonom propisanim dozvolama, uz završen carinski postupak</li>\n<li>Nudimo najbolje otkupne cene zlata, uz upotrebu najnovije tehnologije za analizu dragocenih metala (Vanta™ GX)</li>\n</ul>"
+      }
+    ],
+    "images": [
+      {
+        "src": "/images/product-detail/ducat-0.webp",
+        "full": "/images/product-detail/ducat-0-original.png",
+        "source": "https://investiciono-zlato.rs/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/1/f/1fach-dukaten-av.png",
+        "alt": "MALI DUKAT FRANC JOZEF 3,49 grama — prednja strana",
+        "width": 433,
+        "height": 433,
+        "originalSource": "https://investiciono-zlato.rs/media/catalog/product/1/f/1fach-dukaten-av.png",
+        "cutout": "/images/product-detail/ducat-0-studio.webp"
+      },
+      {
+        "src": "/images/product-detail/ducat-1.webp",
+        "full": "/images/product-detail/ducat-1-original.png",
+        "source": "https://investiciono-zlato.rs/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/1/f/1fach-dukaten-rv.png",
+        "alt": "MALI DUKAT FRANC JOZEF 3,49 grama — dodatni prikaz",
+        "width": 433,
+        "height": 433,
+        "originalSource": "https://investiciono-zlato.rs/media/catalog/product/1/f/1fach-dukaten-rv.png",
+        "cutout": "/images/product-detail/ducat-1-studio.webp"
+      }
+    ],
+    "metadata": {
+      "title": "MALI DUKAT FRANC JOZEF cena za 3,49 G.",
+      "canonical": "https://investiciono-zlato.rs/mali-dukat-franc-jozef-3-49-g.html"
+    },
+    "reviewUrl": "https://investiciono-zlato.rs/mali-dukat-franc-jozef-3-49-g.html#review-form",
+    "packaging": false,
+    "grossPricePerGramSource": " Cena po gramu: 14.502  din  Indikativna otkupna cena: 46.051  din Za sva pitanja vezana za otkup pozovite nas  +381 63 7709 128."
+  },
+  "silver": {
+    "id": "silver",
+    "path": "/srebrna-poluga-10-oz.html",
+    "name": "Srebrna poluga 10 oz",
+    "source": "https://investiciono-zlato.rs/srebrna-poluga-10-oz.html",
+    "snapshotDate": "03.12.2026.",
+    "priceUpdatedAt": null,
+    "defaultMode": null,
+    "modes": [
+      {
+        "id": "stock",
+        "label": "Lager cena",
+        "sku": "ENGAG10OZS",
+        "price": 192289,
+        "available": true,
+        "tiers": []
+      }
+    ],
+    "buybackPrice": null,
+    "conditionsHtml": "<p>U skladu sa <a href=\"https://investiciono-zlato.rs/opsti-uslovi-kupovine\">opštim uslovima kupovine u Internet Prodavnici</a> , avansna kupoprodaja proizvoda je moguća od<strong> 08:00 - 17:00</strong>svakog radnog dana, i to samo za kupovinu u vrednosti od najmanje <strong>100.000 din.</strong> Rok isporuke proizvoda u avansnoj kupoprodaji je <strong>od 2 do 4 nedelje.</strong></p>",
+    "descriptionHtml": " <p>Srebrna poluga težine 10 unci (približno 311 grama) izrađena je od srebra finoće 999 i predstavlja pouzdanu investicionu opciju sa odličnom likvidnošću i prepoznatljivošću na međunarodnom tržištu. Zbog svoje praktične veličine, lako se skladišti i prenosi, a dolazi u zaštitnom pakovanju koje čuva autentičnost i kvalitet. Idealna je kako za diverzifikaciju portfolija, tako i kao vredan poklon sa trajnom materijalnom vrednošću.</p>",
+    "sections": [
+      {
+        "title": "Tehničke specifikacije",
+        "html": "<ul> <li> Zemlja porekla USA</li>    <li> Gramaža 10oz</li>   <li> Finoća 999.9</li>   <li> Brend Engelhard</li> </ul>"
+      },
+      {
+        "title": "Istorija",
+        "html": ""
+      },
+      {
+        "title": "Zašto kupiti",
+        "html": ""
+      }
+    ],
+    "images": [
+      {
+        "src": "/images/product-detail/silver-0.webp",
+        "full": "/images/product-detail/silver-0-original.png",
+        "source": "https://investiciono-zlato.rs/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/i/m/img-s-3.png",
+        "alt": "Srebrna poluga 10 oz — prednja strana",
+        "width": 342,
+        "height": 342,
+        "originalSource": "https://investiciono-zlato.rs/media/catalog/product/i/m/img-s-3.png",
+        "cutout": "/images/product-detail/silver-0-studio.webp"
+      },
+      {
+        "src": "/images/product-detail/silver-1.webp",
+        "full": "/images/product-detail/silver-1-original.png",
+        "source": "https://investiciono-zlato.rs/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/i/m/img-s-2.png",
+        "alt": "Srebrna poluga 10 oz — dodatni prikaz",
+        "width": 342,
+        "height": 342,
+        "originalSource": "https://investiciono-zlato.rs/media/catalog/product/i/m/img-s-2.png",
+        "cutout": "/images/product-detail/silver-1-studio.webp"
+      }
+    ],
+    "metadata": {
+      "title": "Srebrna poluga 10 oz",
+      "canonical": "https://investiciono-zlato.rs/srebrna-poluga-10-oz.html"
+    },
+    "reviewUrl": "https://investiciono-zlato.rs/srebrna-poluga-10-oz.html#review-form",
+    "packaging": false,
+    "grossPricePerGramSource": " Cena po gramu: 618  din "
+  }
+}

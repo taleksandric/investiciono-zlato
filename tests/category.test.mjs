@@ -134,7 +134,12 @@ test("Category server-rendered markup preserves source H1, SEO content and real 
   );
   assert.equal((html.match(/<h1\b/g) || []).length, 1);
   assert.ok(html.includes(platesCategory.h1));
-  assert.ok(html.includes(platesCategory.seoHtml));
+  const { editorialSections } = bundle(
+    "src/components/category/CategoryEditorial.tsx",
+  );
+  const fragments = editorialSections(platesCategory.seoHtml);
+  assert.equal(fragments.join(""), platesCategory.seoHtml);
+  for (const fragment of fragments) assert.ok(html.includes(fragment));
   assert.ok(html.includes("zlatne-plocice/zlatna-plocica-20g.html"));
   assert.ok(html.includes("Prikazano 8 od 13 proizvoda"));
   assert.doesNotMatch(platesCategory.seoHtml, /<script|onerror=|javascript:/i);
@@ -223,9 +228,11 @@ test("Gallery presentation preserves canonical names and exposes detail actions 
   assert.ok(gallery.includes(product.name));
   assert.ok(gallery.includes(product.href));
   assert.ok(gallery.includes("Brzi pregled"));
-  assert.doesNotMatch(gallery, /Finoća|RSD\/g|Otkup:|Lager opcija dostupna/);
+  assert.match(gallery, /Finoća/);
+  assert.match(gallery, /RSD\/g/);
   const home = renderToStaticMarkup(createElement(ProductCard, props));
   assert.ok(home.includes("Finoća"));
+  assert.equal(gallery, home);
   const unavailable = renderToStaticMarkup(
     createElement(ProductCard, {
       ...props,

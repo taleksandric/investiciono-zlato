@@ -37,7 +37,7 @@ export function FilterFields({
                 min="0"
                 value={state[k]}
                 onChange={(e) => update({ [k]: e.target.value })}
-                className="mt-2 h-11 w-full border border-gold/30 bg-porcelain px-3"
+                className="mt-2 h-12 w-full border border-sand/50 bg-[#F8F3ED] px-3 focus:border-gold focus:outline-gold"
               />
             </label>
           ))}
@@ -102,10 +102,10 @@ export function FilterFields({
         return (
           <div
             key={value}
-            className={`flex items-center border transition-colors motion-reduce:transition-none ${selected ? "border-gold bg-sand/15" : "border-sand/35 bg-porcelain"}`}
+            className={`flex items-center border transition-colors motion-reduce:transition-none ${selected ? "border-gold bg-[#EEE5D7]" : "border-transparent bg-[#F8F3ED] hover:border-sand/70"}`}
           >
             <label
-              className={`relative flex min-w-0 flex-1 cursor-pointer items-center ${group === "weight" ? "min-h-14 flex-wrap justify-center gap-x-2 px-2 py-3" : "min-h-16 gap-3 px-3 py-2"}`}
+              className={`relative flex min-w-0 flex-1 cursor-pointer items-center ${group === "weight" ? "min-h-16 flex-wrap justify-center gap-x-2 px-2 py-3" : "min-h-16 gap-3 px-3 py-2"}`}
             >
               <input
                 type="checkbox"
@@ -153,7 +153,7 @@ export function FilterFields({
                   {title}
                 </span>
               )}
-              <span className="text-xs tabular-nums text-espresso/55">
+              <span className="flex h-6 min-w-6 items-center justify-center rounded-full bg-espresso/5 px-1 text-xs tabular-nums text-espresso/60">
                 {count}
               </span>
               {group === "weight" && selected && (
@@ -185,6 +185,10 @@ export function FilterDropdown({
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
+  const selectedCount =
+    group === "price"
+      ? Number(props.state.min !== "") + Number(props.state.max !== "")
+      : props.state[group].length;
   useEffect(() => {
     if (!open) return;
     const outside = (e: PointerEvent) => {
@@ -204,18 +208,47 @@ export function FilterDropdown({
     };
   }, [open]);
   return (
-    <div ref={root} className="relative">
+    <div
+      ref={root}
+      className="relative"
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
+    >
       <button
         ref={button}
         aria-expanded={open}
         onClick={() => setOpen(!open)}
-        className="flex min-h-12 items-center gap-2 px-3 text-[15px] transition-colors hover:bg-sand/20"
+        className={`flex min-h-12 items-center gap-2 border-b-2 px-3 text-[15px] transition-colors motion-reduce:transition-none ${open || selectedCount ? "border-gold bg-sand/15 text-espresso" : "border-transparent hover:bg-sand/15"}`}
       >
         {label}
-        <ChevronDown size={18} />
+        {selectedCount > 0 && (
+          <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-espresso px-1 text-[11px] text-ivory">
+            {selectedCount}
+          </span>
+        )}
+        <ChevronDown
+          size={16}
+          className={`transition-transform motion-reduce:transition-none ${open ? "rotate-180" : ""}`}
+        />
       </button>
       {open && (
-        <div className="absolute left-0 top-full z-20 mt-2 max-h-[70vh] w-80 overflow-y-auto border border-gold/25 bg-porcelain p-5">
+        <div className="absolute left-0 top-full z-20 mt-3 max-h-[70vh] w-[340px] overflow-y-auto border border-sand/40 bg-porcelain p-5 shadow-[0_16px_40px_-16px_rgba(53,42,35,0.3)]">
+          <div className="mb-4 flex items-center justify-between gap-3">
+            <p className="font-editorial text-2xl">{label}</p>
+            {selectedCount > 0 && (
+              <button
+                onClick={() =>
+                  props.update(
+                    group === "price" ? { min: "", max: "" } : { [group]: [] },
+                  )
+                }
+                className="min-h-11 text-xs text-espresso/65 underline underline-offset-4"
+              >
+                Poništi
+              </button>
+            )}
+          </div>
           <FilterFields group={group} {...props} />
         </div>
       )}
@@ -235,9 +268,9 @@ export function CategoryFilterDrawer(
           <details
             key={group}
             open
-            className="group/filter border-t border-gold/20 py-3"
+            className="group/filter border-t border-sand/40 py-4"
           >
-            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between text-lg [&::-webkit-details-marker]:hidden">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between font-editorial text-[26px] [&::-webkit-details-marker]:hidden">
               {label}
               <ChevronDown
                 aria-hidden="true"

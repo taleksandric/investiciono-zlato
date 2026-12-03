@@ -1,3 +1,4 @@
+import { CategoryEditorial } from "../components/category/CategoryEditorial";
 import { CategoryGuide } from "../components/category/CategoryGuide";
 import { CategoryHero } from "../components/category/CategoryHero";
 import { CategoryNavigation } from "../components/category/CategoryNavigation";
@@ -94,10 +95,10 @@ export default function CategoryPage({
       <CategoryNavigation category={category} />
       <div className="mx-auto max-w-[1960px] px-4 md:px-12 xl:px-20">
         <section aria-label="Katalog proizvoda" className="pb-12">
-          <div className="sticky top-[var(--header-height,118px)] z-20 flex flex-wrap items-center gap-2 border-y border-gold/20 bg-ivory py-3">
+          <div className="sticky top-[var(--header-height,118px)] z-20 flex flex-wrap items-center gap-2 border-b border-sand/50 bg-ivory py-4">
             <button
               onClick={onFilters}
-              className="flex min-h-12 items-center gap-2 bg-espresso px-4 text-ivory"
+              className="flex min-h-12 items-center gap-3 bg-espresso px-5 text-[15px] text-ivory transition-colors hover:bg-vault"
             >
               <SlidersHorizontal size={21} />
               Filteri {activeCount(state) > 0 && `(${activeCount(state)})`}
@@ -207,7 +208,14 @@ export default function CategoryPage({
               })}
             </div>
             <p className="w-full sm:w-auto">
-              Cene i dostupnost: {priceSnapshotDate} / 01.12.2026.
+              Cene i dostupnost:{" "}
+              {Array.from(
+                new Set(
+                  category.products.map(
+                    (p) => p.snapshotDate ?? priceSnapshotDate,
+                  ),
+                ),
+              ).join(" / ")}
             </p>
           </div>
           <div
@@ -359,11 +367,7 @@ export default function CategoryPage({
             </aside>
           )}
         </section>
-        <section
-          aria-label="O zlatnim pločicama"
-          className="mx-auto max-w-[1000px] border-t border-gold/20 py-12 text-base leading-relaxed md:text-lg [&_h2]:mb-4 [&_h2]:mt-9 [&_h2]:font-editorial [&_h2]:text-4xl [&_h2]:leading-tight [&_p]:mb-5 [&_a]:underline [&_a]:decoration-gold [&_a]:underline-offset-4 [&_li]:ml-5 [&_ul]:list-disc"
-          dangerouslySetInnerHTML={{ __html: category.seoHtml }}
-        />
+        <CategoryEditorial html={category.seoHtml} />
         {category.education?.length ? (
           <section className="mx-auto mb-12 max-w-[1050px]">
             <h2 className="mb-5 font-editorial text-4xl">

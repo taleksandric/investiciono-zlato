@@ -1,3 +1,4 @@
+import auditedProducts from "./product/details.json";
 export type Product = {
   id: string;
   name: string;
@@ -19,6 +20,8 @@ export type Product = {
   available?: boolean;
   fineGoldGrams?: number;
   listingImage?: string;
+  purchaseMode?: "stock" | "advance";
+  parentId?: string;
   snapshotDate?: string;
   buybackPrice?: number;
   tiers?: { min: number; price: number }[];
@@ -147,3 +150,32 @@ export const formatPrice = (value: number) =>
   new Intl.NumberFormat("sr-Latn-RS", { maximumFractionDigits: 0 }).format(
     value,
   ) + " RSD";
+
+// One verified snapshot for audited identities across homepage, builder and category.
+for (const p of products) {
+  const audited = (
+    auditedProducts as Record<
+      string,
+      {
+        snapshotDate: string;
+        buybackPrice: number | null;
+        modes: {
+          id: string;
+          price: number;
+          available: boolean;
+          tiers: { min: number; price: number }[];
+        }[];
+      }
+    >
+  )[p.id];
+  if (!audited) continue;
+  const stock = audited.modes.find((m) => m.id === "stock");
+  if (stock)
+    Object.assign(p, {
+      price: stock.price,
+      available: stock.available,
+      tiers: stock.tiers,
+      snapshotDate: audited.snapshotDate,
+      buybackPrice: audited.buybackPrice ?? undefined,
+    });
+}

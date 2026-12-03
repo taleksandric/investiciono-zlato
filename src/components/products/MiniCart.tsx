@@ -1,4 +1,4 @@
-import { commerceProducts } from "../../data/categories";
+import { cartProducts } from "../../data/categories";
 import { useState } from "react";
 import { ArrowRight, ArrowUpRight, Minus, Plus, Trash2 } from "lucide-react";
 import { products, formatPrice, priceSnapshotDate } from "../../data/products";
@@ -8,13 +8,17 @@ import { cartSubtotal } from "../../utils/cart.mjs";
 export function MiniCart({
   cart,
   setQuantity,
+  initialStage = "cart",
 }: {
   cart: Record<string, number>;
+  initialStage?: "cart" | "review" | "checkout";
   setQuantity: (id: string, n: number) => void;
 }) {
-  const [stage, setStage] = useState<"cart" | "review" | "checkout">("cart");
-  const entries = commerceProducts.filter((p) => cart[p.id] > 0);
-  const subtotal = cartSubtotal(commerceProducts, cart);
+  const [stage, setStage] = useState<"cart" | "review" | "checkout">(
+    initialStage,
+  );
+  const entries = cartProducts.filter((p) => cart[p.id] > 0);
+  const subtotal = cartSubtotal(cartProducts, cart);
   return (
     <>
       {entries.length === 0 ? (
@@ -83,6 +87,7 @@ export function MiniCart({
               <button
                 className="icon-button border border-gold/30"
                 aria-label={`Dodaj u korpu: ${p.name}`}
+                disabled={p.available === false}
                 onClick={() => setQuantity(p.id, 1)}
               >
                 <Plus size={17} strokeWidth={1.3} />
@@ -167,7 +172,11 @@ export function MiniCart({
                     </button>
                   </div>
                   <p className="mt-1 text-xs text-espresso/60">
-                    {p.weight} · {formatPrice(unitPrice(p, cart[p.id]))} / kom.
+                    {p.purchaseMode === "advance"
+                      ? "Avansna cena"
+                      : "Lager cena"}{" "}
+                    · {p.weight} · {formatPrice(unitPrice(p, cart[p.id]))} /
+                    kom.
                     <span className="mt-1 block text-xs">
                       Snimak: {p.snapshotDate ?? priceSnapshotDate}
                     </span>

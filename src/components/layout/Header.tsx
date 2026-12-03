@@ -16,6 +16,7 @@ import { SearchOverlay } from "../navigation/SearchOverlay";
 import { MiniCart } from "../products/MiniCart";
 import { url } from "../../data/navigation";
 export type Overlay =
+  | "gallery"
   | "filters"
   | "menu"
   | "search"
@@ -31,6 +32,7 @@ export function Header({
   solid = false,
   onObstructed,
   cart,
+  cartReview = false,
   quantity,
   overlay,
   setOverlay,
@@ -39,6 +41,7 @@ export function Header({
   solid?: boolean;
   onObstructed: (v: boolean) => void;
   cart: Record<string, number>;
+  cartReview?: boolean;
   quantity: (id: string, n: number) => void;
   overlay: Overlay;
   setOverlay: (v: Overlay) => void;
@@ -226,7 +229,7 @@ export function Header({
         {mega && (
           <div
             id="mega-menu"
-            className="mega-reveal relative hidden max-h-[calc(100dvh-126px)] overflow-y-auto bg-porcelain text-espresso lg:block"
+            className="mega-reveal absolute inset-x-0 top-full hidden max-h-[calc(100dvh-var(--header-height,126px))] overflow-y-auto bg-porcelain text-espresso lg:block"
           >
             <button
               className="icon-button absolute right-3 top-2"
@@ -244,8 +247,10 @@ export function Header({
       </header>
       {overlay && (
         <Panel
+          fullscreen={overlay === "gallery"}
           filtering={overlay === "filters"}
           compact={
+            overlay === "gallery" ||
             overlay === "filters" ||
             overlay === "quick" ||
             overlay === "customize" ||
@@ -255,6 +260,7 @@ export function Header({
           navigation={overlay === "menu"}
           title={
             {
+              gallery: "Galerija proizvoda",
               filters: "Filteri",
               menu: "Istražite Zlatni Standard",
               search: "Pronađite svoju vrednost",
@@ -271,7 +277,8 @@ export function Header({
           returnFocus={opener.current}
           wide={overlay === "search" || overlay === "compare"}
         >
-          {(overlay === "filters" ||
+          {(overlay === "gallery" ||
+            overlay === "filters" ||
             overlay === "consultation" ||
             overlay === "quick" ||
             overlay === "compare" ||
@@ -289,7 +296,12 @@ export function Header({
             />
           )}
           {overlay === "cart" && (
-            <MiniCart cart={cart} setQuantity={quantity} />
+            <MiniCart
+              key={String(cartReview)}
+              initialStage={cartReview ? "checkout" : "cart"}
+              cart={cart}
+              setQuantity={quantity}
+            />
           )}
           {overlay === "account" && (
             <>

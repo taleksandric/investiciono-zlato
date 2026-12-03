@@ -1,3 +1,5 @@
+import { detailFor } from "./product/details";
+import alternateImages from "./category/alternate-images.json";
 import education from "./category/plates-education.json";
 import content from "./category/plates-content.json";
 import additions from "./category/plate-products.json";
@@ -33,7 +35,40 @@ export const commerceProducts = [
           : p.image,
   })),
   ...categoryProducts,
-];
+].map((product) => ({
+  ...product,
+  images:
+    (alternateImages as Record<string, string[]>)[product.id] ?? product.images,
+}));
+// Explicit mode identities keep advance and stock lines separate in the shared cart.
+export const cartProducts: Product[] = commerceProducts.flatMap((product) => {
+  const detail = detailFor(product.id);
+  if (!detail) return [product];
+  const stock = detail.modes.find((m) => m.id === "stock");
+  if (stock)
+    Object.assign(product, {
+      price: stock.price,
+      available: stock.available,
+      snapshotDate: detail.snapshotDate,
+      tiers: stock.tiers,
+      buybackPrice: detail.buybackPrice ?? undefined,
+    });
+  return [
+    product,
+    ...detail.modes
+      .filter((m) => m.id !== "stock")
+      .map((m) => ({
+        ...product,
+        id: `${product.id}::${m.id}`,
+        parentId: product.id,
+        purchaseMode: m.id,
+        sku: m.sku,
+        price: m.price,
+        available: m.available,
+        tiers: m.tiers,
+      })),
+  ];
+});
 export const platesCategory: Category = {
   id: "gold-plates",
   path: "/zlatne-plocice.html",

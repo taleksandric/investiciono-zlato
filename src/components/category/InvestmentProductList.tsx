@@ -1,4 +1,5 @@
-import { Eye, ShoppingBag } from "lucide-react";
+import { ProductPhotograph } from "../products/ProductPhotograph";
+import { Eye, ShoppingBag, Info } from "lucide-react";
 import { ProductPrice } from "../products/ProductPrice";
 import {
   ProductActions,
@@ -10,25 +11,16 @@ export function InvestmentProductRow(
 ) {
   const p = props.product;
   return (
-    <article className="grid grid-cols-[88px_minmax(0,1fr)] items-center gap-4 border border-gold/15 bg-porcelain p-4 sm:grid-cols-[120px_minmax(0,1fr)] sm:gap-6 lg:grid-cols-[120px_minmax(0,1fr)_190px_220px] lg:p-6 xl:grid-cols-[140px_minmax(0,1fr)_220px_240px]">
-      <a href={p.href} className="block bg-ivory/35 p-2">
-        <img
-          src={p.listingImage ?? p.image}
-          alt={p.name}
-          width={140}
-          height={160}
-          loading="lazy"
-          className="h-36 w-full object-contain mix-blend-multiply"
-        />
-      </a>
+    <article className="mx-auto grid max-w-[1600px] grid-cols-[110px_minmax(0,1fr)] items-center gap-4 bg-porcelain p-3 sm:grid-cols-[170px_minmax(0,1fr)] sm:gap-6 sm:p-5 lg:grid-cols-[170px_minmax(0,1fr)_180px_210px] xl:grid-cols-[190px_minmax(0,1fr)_210px_230px]">
+      <ProductPhotograph product={p} compact />
       <div className="min-w-0">
         <p className="text-xs uppercase tracking-[.08em] text-espresso/65">
           {p.manufacturer}
         </p>
-        <h2 className="mt-2 font-editorial text-[23px] leading-tight sm:text-[28px]">
+        <h2 className="mt-2 text-base leading-snug sm:text-xl">
           <a href={p.href}>{p.name}</a>
         </h2>
-        <dl className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+        <dl className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
           <div>
             <dt className="text-xs text-espresso/60">Gramaža</dt>
             <dd>{p.weight}</dd>
@@ -44,7 +36,7 @@ export function InvestmentProductRow(
           {p.availability}
         </p>
       </div>
-      <div className="col-span-2 border-t border-gold/15 pt-4 lg:col-span-1 lg:border-0 lg:pt-0">
+      <div className="col-span-2 border-t border-gold/15 pt-4 lg:col-span-1 lg:border-l lg:border-t-0 lg:py-3 lg:pl-5">
         <ProductPrice product={p} />
         {p.buybackPrice && (
           <p className="mt-2 text-sm text-espresso/65">
@@ -62,14 +54,14 @@ export function InvestmentProductRow(
             Dodaj u korpu
           </button>
         ) : (
-          <a
-            href={p.href}
+          <button
+            onClick={props.onQuick}
             className="flex min-h-12 items-center justify-center border border-gold/30 px-3 text-sm"
           >
-            Proverite dostupnost
-          </a>
+            <Info size={18} className="mr-2" /> Opcije kupovine
+          </button>
         )}
-        <div className="mt-2 flex items-center justify-between gap-1">
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-1">
           <button
             onClick={props.onQuick}
             className="flex min-h-11 items-center gap-2 text-sm hover:text-gold"

@@ -1,4 +1,7 @@
-import { categories, commerceProducts } from "./data/categories";
+import { productDetails, detailFor } from "./data/product/details";
+import type { PurchaseMode } from "./data/product/types";
+import { purchaseSummary } from "./utils/productPurchase.mjs";
+import { categories, commerceProducts, cartProducts } from "./data/categories";
 import { useCategoryBrowsing } from "./hooks/useCategoryBrowsing";
 import { CategoryFilterDrawer } from "./components/category/CategoryFilters";
 import { NewsletterFooter } from "./components/footer/NewsletterFooter";
@@ -11,9 +14,25 @@ import { Header, type Overlay } from "./components/layout/Header";
 import { QuickBuyDrawer } from "./components/products/QuickBuyDrawer";
 import { ProductComparison } from "./components/products/ProductComparison";
 import { products, type Product } from "./data/products";
-import { validQuantity } from "./utils/productPricing.mjs";
+
 const CategoryPage = lazy(() => import("./pages/CategoryPage"));
+const ProductPage = lazy(() => import("./pages/ProductPage"));
+const FullscreenGallery = lazy(() =>
+  import("./components/product/ProductImageGallery").then((m) => ({
+    default: m.ProductImageGallery,
+  })),
+);
 const HomePage = lazy(() => import("./pages/HomePage"));
+function validCartLine(id: string, n: number) {
+  const p = cartProducts.find((item) => item.id === id);
+  if (!p || !Number.isInteger(n) || n < 0 || n > Math.min(99, p.stock ?? 99))
+    return false;
+  if (n === 0) return true;
+  const audited = detailFor(p.parentId ?? p.id);
+  return audited
+    ? purchaseSummary(p, audited, p.purchaseMode ?? "stock", n).eligible
+    : p.available !== false;
+}
 function readCommerce<T>(key: string, fallback: T): T {
   try {
     const data = JSON.parse(sessionStorage.getItem("zs-" + key) ?? "null");
@@ -31,11 +50,7 @@ function readCommerce<T>(key: string, fallback: T): T {
       data && typeof data === "object" && !Array.isArray(data)
         ? Object.fromEntries(
             Object.entries(data).filter(
-              ([id, n]) =>
-                commerceProducts.some((p) => p.id === id) &&
-                typeof n === "number" &&
-                n >= 0 &&
-                n <= 99,
+              ([id, n]) => typeof n === "number" && validCartLine(id, n),
             ),
           )
         : fallback
@@ -49,6 +64,11 @@ export function App() {
   const [path, setPath] = useState(location.pathname);
   const category = categories.find((c) => c.path === path);
   const browsing = useCategoryBrowsing();
+  const detail = productDetails.find((p) => p.path === path);
+  const detailProduct = commerceProducts.find((p) => p.id === detail?.id);
+  const [galleryIndex, setGalleryIndex] = useState(0);
+  const [cartReview, setCartReview] = useState(false);
+  useEffect(() => setGalleryIndex(0), [path]);
   useEffect(() => {
     const pop = () => {
       setPath(location.pathname);
@@ -75,7 +95,9 @@ export function App() {
           u.origin,
         ) ||
         !(
-          categories.some((c) => c.path === u.pathname) || u.pathname === "/"
+          categories.some((c) => c.path === u.pathname) ||
+          productDetails.some((p) => p.path === u.pathname) ||
+          u.pathname === "/"
         ) ||
         u.hash
       )
@@ -117,18 +139,45 @@ export function App() {
       /* Storage may be disabled; in-memory behavior remains. */
     }
   }, [cart, saved, compared]);
-  const quantity = (id: string, n: number) =>
-    setCart((c) => ({
-      ...c,
-      [id]:
-        n <= 0
-          ? 0
-          : validQuantity(n, commerceProducts.find((p) => p.id === id)?.stock),
-    }));
+  const quantity = (id: string, n: number) => {
+    if (!validCartLine(id, n)) return;
+    setCart((c) => ({ ...c, [id]: n }));
+  };
   const add = (p: Product, n: number) => {
-    if (p.available === false || !Number.isFinite(n) || n < 1) return;
+    if (
+      !Number.isInteger(n) ||
+      n < 1 ||
+      !validCartLine(p.id, (cart[p.id] ?? 0) + n)
+    )
+      return;
     quantity(p.id, (cart[p.id] ?? 0) + n);
+    setCartReview(false);
     setNotice(`${p.name} — dodato u korpu.`);
+    setOverlay("cart");
+  };
+  const purchase = (
+    p: Product,
+    mode: PurchaseMode,
+    n: number,
+    buyNow: boolean,
+  ) => {
+    if (Date.now() < submitLock.current) return;
+    const audited = detailFor(p.id);
+    if (!audited) return;
+    const id = mode === "stock" ? p.id : `${p.id}::${mode}`;
+    const result = purchaseSummary(p, audited, mode, n, cart[id] ?? 0);
+    if (!result.eligible) {
+      setNotice(result.error);
+      return;
+    }
+    submitLock.current = Date.now() + 700;
+    setCart((c) =>
+      purchaseSummary(p, audited, mode, n, c[id] ?? 0).eligible
+        ? { ...c, [id]: (c[id] ?? 0) + n }
+        : c,
+    );
+    setCartReview(buyNow);
+    setNotice(`${p.name} · ${result.option?.label} — dodato u korpu.`);
     setOverlay("cart");
   };
   const addCombination = () => {
@@ -189,14 +238,29 @@ export function App() {
   return (
     <>
       <Header
-        solid={!!category}
+        solid={!!category || !!detail}
         onObstructed={setObstructed}
         cart={cart}
+        cartReview={cartReview}
         quantity={quantity}
         overlay={overlay}
         setOverlay={setOverlay}
         commerceContent={
-          overlay === "filters" && category ? (
+          overlay === "gallery" && detail && detailProduct ? (
+            <Suspense fallback={<p>Učitavanje galerije…</p>}>
+              <FullscreenGallery
+                fullscreen
+                product={detailProduct}
+                detail={detail}
+                index={galleryIndex}
+                onIndex={setGalleryIndex}
+                saved={saved.includes(detailProduct.id)}
+                compared={compared.includes(detailProduct.id)}
+                onSave={() => save(detailProduct.id)}
+                onCompare={() => compare(detailProduct.id)}
+              />
+            </Suspense>
+          ) : overlay === "filters" && category ? (
             <CategoryFilterDrawer
               products={category.products}
               state={browsing.state}
@@ -229,6 +293,8 @@ export function App() {
                 onSave={() => save(selected.id)}
                 onCompare={() => compare(selected.id)}
                 onAdd={(n) => add(selected, n)}
+                cart={cart}
+                onPurchase={(mode, n) => purchase(selected, mode, n, false)}
               />
             </div>
           ) : (
@@ -251,7 +317,37 @@ export function App() {
             />
           }
         >
-          {category ? (
+          {detail && detailProduct ? (
+            <ProductPage
+              key={detail.id}
+              product={detailProduct}
+              detail={detail}
+              cart={cart}
+              saved={saved.includes(detail.id)}
+              compared={compared.includes(detail.id)}
+              onSave={() => save(detail.id)}
+              onCompare={() => compare(detail.id)}
+              onPurchase={purchase}
+              galleryIndex={galleryIndex}
+              onGalleryIndex={setGalleryIndex}
+              onFullscreen={() => setOverlay("gallery")}
+              obstructed={obstructed || !!overlay}
+              related={commerceProducts
+                .filter(
+                  (p) =>
+                    p.manufacturer === detailProduct.manufacturer &&
+                    p.category === detailProduct.category &&
+                    p.grams &&
+                    !p.name.includes("x") &&
+                    !p.name.includes("×"),
+                )
+                .filter(
+                  (p, i, rows) =>
+                    rows.findIndex((other) => other.grams === p.grams) === i,
+                )
+                .sort((a, b) => (a.grams ?? 0) - (b.grams ?? 0))}
+            />
+          ) : category ? (
             <CategoryPage
               category={category}
               products={category.products}

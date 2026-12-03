@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import type { Category } from "../../data/categories";
 
 export function CategoryGuide({
@@ -9,39 +9,42 @@ export function CategoryGuide({
   return (
     <aside
       data-category-guide
-      className="relative isolate col-span-full overflow-hidden bg-vault text-ivory"
+      className="relative isolate col-span-full grid overflow-hidden bg-[#160F0A] text-ivory md:grid-cols-[.85fr_1.15fr]"
     >
-      <picture className="absolute inset-0 -z-10">
-        <source
-          media="(max-width: 639px)"
-          srcSet="/images/category/commerce/guide-mobile.webp"
-        />
+      <div className="relative h-[210px] overflow-hidden md:h-full md:min-h-[330px]">
         <img
-          src="/images/category/commerce/guide-desktop.webp"
-          alt=""
+          src="/images/category/commerce/guide-mobile.webp"
+          alt="Urednička kompozicija zlata i papira na tamnoj podlozi"
           loading="lazy"
-          width="1800"
-          height="600"
-          className="h-full w-full object-cover opacity-45 sm:opacity-80"
+          width="700"
+          height="507"
+          className="h-full w-full object-cover object-center md:absolute md:inset-0"
         />
-      </picture>
-      <div className="flex min-h-[190px] flex-col justify-center gap-4 px-6 py-7 sm:pl-[33%] sm:pr-8 lg:flex-row lg:items-center lg:gap-8">
-        <div className="flex-1">
-          <p className="mb-2 text-xs uppercase tracking-[.18em] text-sand">
-            Vodič za kupovinu
-          </p>
-          <h2 className="font-editorial text-[28px] leading-tight lg:text-[34px]">
-            {guide.title}
-          </h2>
-          <p className="mt-2 max-w-[680px] text-[15px] leading-relaxed text-ivory/80">
-            {guide.description}
-          </p>
-        </div>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#160F0A] via-transparent to-transparent md:bg-gradient-to-l"
+        />
+      </div>
+      <div className="flex flex-col items-start justify-center px-6 pb-8 pt-2 md:px-9 md:py-10 xl:px-14 xl:py-12">
+        <p className="mb-3 text-xs uppercase tracking-[.2em] text-sand">
+          Vodič za kupovinu
+        </p>
+        <h2 className="max-w-[760px] font-editorial text-[32px] leading-[1.08] md:text-[38px] xl:text-[46px]">
+          {guide.title}
+        </h2>
+        <p className="mt-4 max-w-[650px] text-base leading-relaxed text-ivory/75">
+          {guide.description}
+        </p>
         <a
           href={guide.href}
-          className="inline-flex min-h-12 shrink-0 items-center justify-center gap-4 self-start border border-sand/70 px-5 text-sm transition-colors hover:bg-ivory hover:text-vault lg:self-center"
+          className="group mt-6 inline-flex min-h-12 items-center justify-center gap-6 bg-sand px-6 text-sm text-vault transition-colors hover:bg-ivory motion-reduce:transition-none"
         >
-          Pročitajte vodič <ArrowRight size={20} aria-hidden="true" />
+          Pročitajte vodič{" "}
+          <ArrowUpRight
+            size={20}
+            aria-hidden="true"
+            className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transform-none"
+          />
         </a>
       </div>
     </aside>
