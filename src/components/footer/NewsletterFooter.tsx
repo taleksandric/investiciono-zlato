@@ -25,7 +25,7 @@ export function NewsletterFooter() {
           height="724"
           loading="lazy"
           decoding="async"
-          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[260px] w-full object-cover object-left lg:h-full lg:object-cover"
+          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[300px] w-full object-cover object-left max-lg:[mask-image:linear-gradient(to_bottom,#000_45%,transparent_92%)] lg:h-full lg:object-cover"
         />
         <div className="mx-auto max-w-[1800px]">
           <div className="relative lg:ml-[38%] lg:max-w-[920px]">

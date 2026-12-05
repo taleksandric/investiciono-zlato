@@ -123,9 +123,7 @@ test("Category server-rendered markup preserves source H1, SEO content and real 
       state: emptyBrowse,
       update: () => {},
       onFilters: () => {},
-      saved: [],
       compared: [],
-      onSave: () => {},
       onCompare: () => {},
       onQuick: () => {},
       onAdd: () => {},
@@ -215,9 +213,7 @@ test("Gallery presentation preserves canonical names and exposes detail actions 
   assert.equal(galleryAvailability(product), "Dostupno");
   const props = {
     product,
-    saved: false,
     compared: false,
-    onSave: () => {},
     onCompare: () => {},
     onQuick: () => {},
     onAdd: () => {},

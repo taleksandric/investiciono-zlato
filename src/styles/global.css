@@ -31,6 +31,25 @@
   --font-editorial: "Cormorant Garamond", Georgia, serif;
 }
 @layer base {
+  /* iOS Safari zooms on focus below 16px; important beats utilities across layers. */
+  @media (max-width: 767.98px) {
+    input:not(
+        [type="checkbox"],
+        [type="radio"],
+        [type="range"],
+        [type="color"],
+        [type="file"],
+        [type="hidden"],
+        [type="submit"],
+        [type="button"],
+        [type="reset"],
+        [type="image"]
+      ),
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
+  }
   html {
     background: var(--color-vault);
     scroll-behavior: smooth;
@@ -254,6 +273,29 @@ article[aria-hidden="true"] .scene-copy {
 
 .commerce-panel[data-quick="true"][open] {
   animation-duration: 0.44s;
+}
+
+/* Mobile bottom sheet (filters, sorting): slides up from the bottom edge. */
+@media (max-width: 639.98px) {
+  .commerce-panel[data-sheet="true"][open] {
+    animation-name: sheet-up;
+  }
+  .commerce-panel[data-sheet="true"][data-closing="true"] {
+    animation-name: sheet-down;
+  }
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes sheet-down {
+  to {
+    transform: translateY(100%);
+  }
 }
 
 .investment-range {

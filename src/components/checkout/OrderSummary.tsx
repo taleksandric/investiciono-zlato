@@ -28,15 +28,24 @@ export function OrderSummary({
     return () => media.removeEventListener("change", update);
   }, [products]);
   return (
-    <aside className="self-start bg-espresso text-ivory lg:sticky lg:top-[calc(var(--header-height,0px)_+_24px)] [@media(max-height:850px)]:static">
+    <aside className="min-w-0 self-start bg-espresso text-ivory lg:sticky lg:top-[calc(var(--header-height,0px)_+_24px)] [@media(max-height:850px)]:static">
       <details
         open={expanded}
         onToggle={(e) => setExpanded(e.currentTarget.open)}
         className="group"
       >
-        <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 text-base lg:hidden [&::-webkit-details-marker]:hidden">
-          <span>Pregled porudžbine · {summary.count}</span>
-          <span>{money(summary.totalMinor ?? summary.subtotalMinor)}</span>
+        <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 px-5 py-3 lg:hidden [&::-webkit-details-marker]:hidden">
+          <span className="min-w-0 flex-1 truncate text-sm">
+            <span aria-hidden="true" className="sm:hidden">
+              Porudžbina · {summary.count}
+            </span>
+            <span className="max-sm:sr-only">
+              Pregled porudžbine · {summary.count}
+            </span>
+          </span>
+          <span className="whitespace-nowrap text-base font-medium">
+            {money(summary.totalMinor ?? summary.subtotalMinor)}
+          </span>
           <ChevronDown className="shrink-0 group-open:rotate-180" size={18} />
         </summary>
         <div className="p-6 md:p-8 lg:block">

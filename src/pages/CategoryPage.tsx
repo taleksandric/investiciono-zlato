@@ -16,7 +16,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import type { Category } from "../data/categories";
-import { type Product, priceSnapshotDate } from "../data/products";
+import { type Product } from "../data/products";
 import { ProductCard } from "../components/products/ProductCard";
 import { InvestmentProductRow } from "../components/category/InvestmentProductList";
 import {
@@ -36,9 +36,7 @@ import {
   stopProductMotion,
 } from "../animations/category";
 export type CommerceProps = {
-  saved: string[];
   compared: string[];
-  onSave: (id: string) => void;
   onCompare: (id: string) => void;
   onQuick: (p: Product) => void;
   onAdd: (p: Product, n: number) => void;
@@ -49,9 +47,14 @@ export default function CategoryPage({
   state,
   update,
   onFilters,
+  onSort,
   ...commerce
 }: CommerceProps &
-  FilterProps & { category: Category; onFilters: () => void }) {
+  FilterProps & {
+  category: Category;
+  onFilters: () => void;
+  onSort: () => void;
+}) {
   const [openFaq, setOpenFaq] = useState<string | null>(null);
   const root = useRef<HTMLDivElement>(null),
     grid = useRef<HTMLDivElement>(null),
@@ -119,6 +122,7 @@ export default function CategoryPage({
               <CategorySort
                 value={state.sort}
                 onChange={(sort) => update({ sort })}
+                onSheet={onSort}
               />
             </div>
             <div className="hidden gap-1 sm:flex">
@@ -207,22 +211,12 @@ export default function CategoryPage({
                 );
               })}
             </div>
-            <p className="w-full sm:w-auto">
-              Cene i dostupnost:{" "}
-              {Array.from(
-                new Set(
-                  category.products.map(
-                    (p) => p.snapshotDate ?? priceSnapshotDate,
-                  ),
-                ),
-              ).join(" / ")}
-            </p>
           </div>
           <div
             ref={grid}
             className={
               state.view === "gallery"
-                ? "relative grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-4"
+                ? "relative grid grid-cols-2 gap-x-2 gap-y-3 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-4"
                 : "relative space-y-3"
             }
           >
@@ -234,9 +228,7 @@ export default function CategoryPage({
                       listing
                       scene={category.gallery?.[p.id]}
                       product={p}
-                      saved={commerce.saved.includes(p.id)}
                       compared={commerce.compared.includes(p.id)}
-                      onSave={() => commerce.onSave(p.id)}
                       onCompare={() => commerce.onCompare(p.id)}
                       onQuick={() => commerce.onQuick(p)}
                       onAdd={() => commerce.onAdd(p, 1)}
@@ -244,9 +236,7 @@ export default function CategoryPage({
                   ) : (
                     <InvestmentProductRow
                       product={p}
-                      saved={commerce.saved.includes(p.id)}
                       compared={commerce.compared.includes(p.id)}
-                      onSave={() => commerce.onSave(p.id)}
                       onCompare={() => commerce.onCompare(p.id)}
                       onQuick={() => commerce.onQuick(p)}
                       onAdd={() => commerce.onAdd(p, 1)}

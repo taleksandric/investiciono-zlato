@@ -263,14 +263,14 @@ export function CategoryFilterDrawer(
       <p className="mb-3 text-sm text-espresso/65">
         Aktivni filteri: {activeCount(props.state)}
       </p>
-      <div className="min-h-0 flex-1 overflow-auto pr-2 [scrollbar-width:thin] [scrollbar-color:#C9B69A_transparent]">
+      <div className="min-h-0 flex-1 overflow-auto pr-2 [scrollbar-width:thin] [scrollbar-color:#C9B69A_transparent] max-sm:-mx-4 max-sm:space-y-3 max-sm:px-4 max-sm:pb-3 max-sm:pr-4">
         {filterGroups.map(([group, label]) => (
           <details
             key={group}
             open
-            className="group/filter border-t border-sand/40 py-4"
+            className="group/filter border-t border-sand/40 py-4 max-sm:border max-sm:border-sand/40 max-sm:bg-porcelain max-sm:px-4 max-sm:py-1"
           >
-            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between font-editorial text-[26px] [&::-webkit-details-marker]:hidden">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between font-editorial text-[26px] max-sm:min-h-12 max-sm:font-sans max-sm:text-base max-sm:font-medium [&::-webkit-details-marker]:hidden">
               {label}
               <ChevronDown
                 aria-hidden="true"
@@ -278,16 +278,16 @@ export function CategoryFilterDrawer(
                 className="text-gold transition-transform group-open/filter:rotate-180 motion-reduce:transition-none"
               />
             </summary>
-            <div className="pb-1 pt-2">
+            <div className="pb-1 pt-2 max-sm:pb-4 max-sm:pt-1">
               <FilterFields group={group} {...props} />
             </div>
           </details>
         ))}
       </div>
-      <div className="sticky bottom-0 space-y-2 border-t border-gold/25 bg-porcelain py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+      <div className="sticky bottom-0 space-y-2 border-t border-gold/25 bg-porcelain py-4 pb-[max(1rem,env(safe-area-inset-bottom))] max-sm:-mx-4 max-sm:space-y-1 max-sm:px-4 max-sm:pb-[max(0.75rem,env(safe-area-inset-bottom))] max-sm:pt-3">
         <button
           onClick={props.close}
-          className="min-h-12 w-full bg-espresso px-4 text-ivory"
+          className="min-h-12 w-full bg-espresso px-4 text-ivory transition-colors hover:bg-vault max-sm:min-h-[52px] max-sm:text-base max-sm:font-medium"
         >
           Prikaži {browseProducts(props.products, props.state).length} proizvoda
         </button>

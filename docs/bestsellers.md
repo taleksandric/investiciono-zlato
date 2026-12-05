@@ -2,7 +2,7 @@
 
 The homepage adds only Bestsellers, after Trust & Heritage. Existing sections are preserved. The market section remains unmounted.
 
-Reusable components: ProductCard, ProductGallery, ProductPrice, ProductSpecifications, QuantitySelector, ProductActions (wishlist/compare), QuickBuyDrawer, ProductComparison. Data remains in src/data/products.ts. Price and gold-content calculations are framework-independent in src/utils/productPricing.mjs. App owns the single pre-existing cart, lifted out of Header, plus session-local wishlist/comparison. No backend or persistence/authentication is introduced.
+Reusable components: ProductCard, ProductGallery, ProductPrice, ProductSpecifications, QuantitySelector, ProductActions (compare; wishlist removed 2026-12-04), QuickBuyDrawer, ProductComparison. Data remains in src/data/products.ts. Price and gold-content calculations are framework-independent in src/utils/productPricing.mjs. App owns the single pre-existing cart, lifted out of Header, plus session-local comparison. No backend or persistence/authentication is introduced.
 
 Pure content = gross grams × fineness fraction; price per pure gram uses the applicable unit price. The 13.96 g ducat contains 13.76456 g at 986/1000. Optional verified quantity tiers are supported in cards, Quick Buy and mini-cart; no tiers were invented. All visible prices/availability are labeled dated snapshots. Prices are not connected to the header spot feed. Data URLs and photo provenance are in assets.md and product records.
 

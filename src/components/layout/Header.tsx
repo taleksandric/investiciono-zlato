@@ -19,6 +19,7 @@ export type Overlay =
   | "review"
   | "gallery"
   | "filters"
+  | "sort"
   | "menu"
   | "search"
   | "account"
@@ -249,10 +250,12 @@ export function Header({
       {overlay && (
         <Panel
           fullscreen={overlay === "gallery"}
-          filtering={overlay === "filters"}
+          filtering={overlay === "filters" || overlay === "sort"}
+          sheet={overlay === "filters" || overlay === "sort"}
           compact={
             overlay === "gallery" ||
             overlay === "filters" ||
+            overlay === "sort" ||
             overlay === "quick" ||
             overlay === "customize" ||
             overlay === "consultation"
@@ -264,6 +267,7 @@ export function Header({
               review: "Napišite recenziju",
               gallery: "Galerija proizvoda",
               filters: "Filteri",
+              sort: "Sortiraj po",
               menu: "Istražite Zlatni Standard",
               search: "Pronađite svoju vrednost",
               account: "Dobro došli.",
@@ -282,6 +286,7 @@ export function Header({
           {(overlay === "review" ||
             overlay === "gallery" ||
             overlay === "filters" ||
+            overlay === "sort" ||
             overlay === "consultation" ||
             overlay === "quick" ||
             overlay === "compare" ||

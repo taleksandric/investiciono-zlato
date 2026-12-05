@@ -21,9 +21,7 @@ export default function HomePage({
   addCombination,
   onCustomize,
   onConsultation,
-  saved,
   compared,
-  onSave,
   onCompare,
   onQuick,
   onAdd,
@@ -42,9 +40,7 @@ export default function HomePage({
       <ExploreCollections />
       <TrustHeritage />
       <Bestsellers
-        saved={saved}
         compared={compared}
-        onSave={onSave}
         onCompare={onCompare}
         onQuick={onQuick}
         onAdd={onAdd}

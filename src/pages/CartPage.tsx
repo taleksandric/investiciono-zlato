@@ -8,8 +8,9 @@ import {
   Phone,
   Landmark,
   Store,
-  Heart,
   Info,
+  Plus,
+  Tag,
 } from "lucide-react";
 import { cartProducts } from "../data/categories";
 import { productDetails } from "../data/product/details";
@@ -26,13 +27,9 @@ import { revealPurchase, removePurchaseRow } from "../animations/purchase";
 export default function CartPage({
   cart,
   quantity,
-  saved,
-  onSave,
 }: {
   cart: Record<string, number>;
   quantity: (id: string, n: number) => void;
-  saved: string[];
-  onSave: (id: string) => void;
 }) {
   const summary = summarizePurchase(cartProducts, productDetails, cart);
   const [undo, setUndo] = useState<{ id: string; quantity: number } | null>(
@@ -119,7 +116,7 @@ export default function CartPage({
       {!summary.lines.length ? (
         <EmptyPurchase />
       ) : (
-        <div className="mx-auto grid max-w-[1800px] items-start gap-8 px-5 pb-12 pt-4 md:px-10 lg:grid-cols-[minmax(0,1.9fr)_minmax(320px,1fr)] xl:gap-12 xl:px-12">
+        <div className="mx-auto grid max-w-[1800px] grid-cols-[minmax(0,1fr)] items-start gap-8 px-5 pb-12 pt-4 md:px-10 lg:grid-cols-[minmax(0,1.9fr)_minmax(320px,1fr)] xl:gap-12 xl:px-12">
           <div className="min-w-0">
             <div className="mb-5 flex flex-wrap items-baseline justify-between gap-3">
               <h2 className="font-editorial text-3xl md:text-4xl">
@@ -134,7 +131,7 @@ export default function CartPage({
                 <article
                   key={l.id}
                   data-purchase-enter
-                  className="relative grid grid-cols-[90px_minmax(0,1fr)] gap-4 bg-porcelain p-4 sm:grid-cols-[130px_minmax(0,1fr)] sm:gap-6 sm:p-6"
+                  className="relative grid grid-cols-[84px_minmax(0,1fr)] gap-x-4 gap-y-4 border-b border-espresso/15 pb-5 sm:grid-cols-[130px_minmax(0,1fr)] sm:gap-6 sm:border sm:border-espresso/15 sm:p-6"
                 >
                   <a href={l.product.href} className="self-start bg-[#F8F3ED]">
                     <img
@@ -142,20 +139,20 @@ export default function CartPage({
                       alt={l.product.name}
                       width="140"
                       height="170"
-                      className="h-32 w-full object-contain mix-blend-multiply sm:h-44"
+                      className="h-[104px] w-full object-contain mix-blend-multiply sm:h-44"
                     />
                   </a>
-                  <div className="min-w-0 pr-6">
-                    <p className="text-xs uppercase tracking-[.13em] text-espresso/70">
+                  <div className="min-w-0 pr-9 sm:pr-6">
+                    <p className="text-[11px] uppercase tracking-[.13em] text-espresso/70 sm:text-xs">
                       {l.product.manufacturer}
                     </p>
                     <a
                       href={l.product.href}
-                      className="mt-2 block text-lg leading-snug sm:text-[22px]"
+                      className="mt-1 block text-base leading-snug sm:mt-2 sm:text-[22px]"
                     >
                       {l.product.name}
                     </a>
-                    <p className="mt-3 flex items-center gap-2 text-sm">
+                    <p className="mt-2 flex items-center gap-2 text-sm sm:mt-3">
                       {l.mode === "advance" ? (
                         <CalendarClock size={18} />
                       ) : (
@@ -165,11 +162,9 @@ export default function CartPage({
                         ? "Avansna kupovina"
                         : "Lager kupovina"}
                     </p>
-                    <p className="mt-2 text-sm text-espresso/75">
-                      {l.product.weight} ·{" "}
-                      {l.product.available === false
-                        ? "Nije dostupno"
-                        : "Dostupno u snimku kataloga"}
+                    <p className="mt-1 text-sm text-espresso/75 sm:mt-2">
+                      {l.product.weight}
+                      {l.product.available === false && " · Nije dostupno"}
                     </p>
                     {l.error && (
                       <p className="mt-3 text-sm leading-relaxed" role="alert">
@@ -182,7 +177,7 @@ export default function CartPage({
                   </div>
                   <button
                     aria-label={`Ukloni: ${l.product.name}`}
-                    className="absolute right-2 top-2 flex h-11 w-11 items-center justify-center hover:bg-ivory"
+                    className="absolute -right-2.5 -top-2.5 flex h-11 w-11 items-center justify-center text-espresso/70 transition-colors hover:text-espresso sm:right-2 sm:top-2"
                     onClick={(event) => {
                       const row = event.currentTarget.closest("article")!;
                       event.currentTarget.disabled = true;
@@ -196,14 +191,14 @@ export default function CartPage({
                   >
                     <Trash2 size={19} strokeWidth={1.5} />
                   </button>
-                  <div className="col-span-2 flex flex-wrap items-center justify-between gap-4 border-t border-sand/40 pt-4 sm:col-start-2 sm:col-span-1">
+                  <div className="col-span-2 flex items-center justify-between gap-3 sm:col-start-2 sm:col-span-1 sm:border-t sm:border-espresso/15 sm:pt-4 [&>div:first-child]:h-12 [&>div:first-child]:border-espresso/25 [&_input]:h-full">
                     <QuantitySelector
                       value={l.quantity}
                       max={l.max}
                       onChange={(n) => quantity(l.id, n)}
                     />
                     <div className="text-right">
-                      <p aria-live="polite" className="text-[23px] font-medium">
+                      <p aria-live="polite" className="whitespace-nowrap text-xl font-medium sm:text-[23px]">
                         {money(l.totalMinor)}
                       </p>
                       {l.quantity > 1 && (
@@ -213,35 +208,26 @@ export default function CartPage({
                       )}
                     </div>
                   </div>
-                  <button
-                    className="col-span-2 flex min-h-11 items-center gap-2 text-sm sm:col-start-2 sm:col-span-1"
-                    onClick={() => onSave(l.product.parentId ?? l.id)}
-                  >
-                    <Heart
-                      size={18}
-                      fill={
-                        saved.includes(l.product.parentId ?? l.id)
-                          ? "currentColor"
-                          : "none"
-                      }
-                    />
-                    {saved.includes(l.product.parentId ?? l.id)
-                      ? "Sačuvano u listi želja"
-                      : "Sačuvaj za kasnije"}
-                  </button>
                 </article>
               ))}
             </div>
-            <details className="mt-6 border-b border-sand py-3">
-              <summary className="min-h-11 cursor-pointer py-3 text-base">
+            <details className="group mt-6 border-y border-espresso/15">
+              <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 text-base [&::-webkit-details-marker]:hidden">
+                <Tag
+                  size={19}
+                  strokeWidth={1.5}
+                  className="shrink-0 text-gold"
+                  aria-hidden="true"
+                />
                 Imate promo kod?
+                <Plus
+                  size={18}
+                  className="ml-auto shrink-0 transition-transform group-open:rotate-45 motion-reduce:transition-none"
+                  aria-hidden="true"
+                />
               </summary>
-              <p className="mb-3 text-sm leading-relaxed">
-                Provera važenja koda dostupna je u originalnoj prodavnici. U
-                ovom prikazu nema obračuna popusta.
-              </p>
               <form
-                className="flex flex-wrap gap-3 pb-4"
+                className="flex gap-2 pb-3"
                 onSubmit={(e) => {
                   e.preventDefault();
                   setCouponMessage(
@@ -249,21 +235,28 @@ export default function CartPage({
                   );
                 }}
               >
-                <label className="flex-1 text-sm">
-                  Promo kod
+                <label className="min-w-0 flex-1">
+                  <span className="sr-only">Promo kod</span>
                   <input
                     value={coupon}
                     onChange={(e) => setCoupon(e.target.value)}
-                    className="mt-2 h-12 w-full border border-sand bg-porcelain px-3"
+                    placeholder="Unesite promo kod"
+                    className="h-12 w-full border border-espresso/25 bg-transparent px-3 placeholder:text-espresso/50 focus:border-espresso focus:outline-none"
                   />
                 </label>
-                <button className="self-end min-h-12 border border-espresso px-5">
-                  Proveri kod
+                <button className="h-12 shrink-0 bg-espresso px-5 text-sm text-ivory transition-colors hover:bg-vault">
+                  Primeni
                 </button>
               </form>
-              <p role="status" className="pb-3 text-sm">
-                {couponMessage}
+              <p className="pb-4 text-xs leading-relaxed text-espresso/65">
+                Provera važenja koda dostupna je u originalnoj prodavnici. U
+                ovom prikazu nema obračuna popusta.
               </p>
+              {couponMessage && (
+                <p role="status" className="pb-4 text-sm">
+                  {couponMessage}
+                </p>
+              )}
             </details>
             <div className="mt-7 flex items-start gap-3">
               <Info size={23} className="shrink-0 text-gold" />
@@ -333,17 +326,17 @@ export default function CartPage({
         </div>
       </section>
       {!!summary.lines.length && !footerVisible && (
-        <div className="fixed inset-x-0 bottom-0 z-20 flex items-center justify-between gap-3 border-t border-sand bg-porcelain px-4 py-3 pb-[max(12px,env(safe-area-inset-bottom))] lg:hidden">
-          <div className="text-sm">
-            Međuzbir
-            <p className="text-lg font-medium">
+        <div className="fixed inset-x-0 bottom-0 z-20 flex items-center justify-between gap-3 border-t border-sand/30 bg-espresso px-4 py-3 pb-[max(12px,env(safe-area-inset-bottom))] text-ivory lg:hidden">
+          <div className="min-w-0">
+            <p className="text-[11px] text-sand">Međuzbir</p>
+            <p className="whitespace-nowrap text-xl">
               {money(summary.subtotalMinor)}
             </p>
           </div>
           <a
             href={rules.checkoutPath}
             onClick={proceed}
-            className="flex min-h-12 items-center gap-2 bg-espresso px-4 text-sm text-ivory"
+            className="flex min-h-12 shrink-0 items-center gap-2 bg-sand px-4 text-sm text-vault"
           >
             Na kupovinu <ArrowRight size={17} />
           </a>

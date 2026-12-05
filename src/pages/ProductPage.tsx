@@ -22,9 +22,7 @@ type Props = {
   detail: ProductDetail;
   related: Product[];
   cart: Record<string, number>;
-  saved: boolean;
   compared: boolean;
-  onSave: () => void;
   onCompare: () => void;
   onPurchase: (
     p: Product,
@@ -49,6 +47,11 @@ export default function ProductPage(props: Props) {
     ? (props.cart[purchaseLineId(product.id, mode)] ?? 0)
     : 0;
   const summary = purchaseSummary(product, detail, mode, quantity, existing);
+  /** Same default as the purchase panel: stock price is shown before a mode is chosen. */
+  const stickyOption =
+    summary.option ??
+    detail.modes.find((m) => m.id === "stock") ??
+    detail.modes[0];
   useEffect(() => {
     const previous = document.title;
     document.title = detail.metadata.title;
@@ -103,7 +106,7 @@ export default function ProductPage(props: Props) {
         aria-label="Putanja proizvoda"
         className="bg-espresso px-5 py-4 text-[13px] text-sand md:px-12 xl:px-16"
       >
-        <ol className="mx-auto flex max-w-[1920px] flex-wrap items-center gap-x-2 gap-y-2">
+        <ol className="mx-auto flex max-w-[1920px] items-center gap-x-2 gap-y-2 whitespace-nowrap max-sm:overflow-hidden sm:flex-wrap">
           <li>
             <a href="/" className="text-ivory">
               Početna
@@ -133,10 +136,13 @@ export default function ProductPage(props: Props) {
               </li>
             </>
           )}
-          <li aria-hidden="true">
+          <li aria-hidden="true" className="max-sm:hidden">
             <ChevronRight size={13} />
           </li>
-          <li aria-current="page" className="text-ivory/80">
+          <li
+            aria-current="page"
+            className="truncate text-ivory/80 max-sm:hidden"
+          >
             {detail.name}
           </li>
         </ol>
@@ -164,9 +170,7 @@ export default function ProductPage(props: Props) {
             index={props.galleryIndex}
             onIndex={props.onGalleryIndex}
             onFullscreen={props.onFullscreen}
-            saved={props.saved}
             compared={props.compared}
-            onSave={props.onSave}
             onCompare={props.onCompare}
           />
         </div>
@@ -256,14 +260,18 @@ export default function ProductPage(props: Props) {
               {summary.option?.label ?? "Izaberite opciju"} · {quantity} kom.
             </p>
           </div>
-          <div className="flex-1 md:flex-none">
-            <p className="text-[11px] text-sand">
-              Ukupno · {summary.option?.label ?? "Izaberite opciju"}
+          <div className="min-w-0 flex-1 md:flex-none">
+            <p className="truncate text-[11px] text-sand">
+              {summary.totalMinor !== null
+                ? `Ukupno · ${summary.option?.label}`
+                : `${stickyOption?.label ?? "Cena"} · po komadu`}
             </p>
             <p className="whitespace-nowrap text-xl">
-              {summary.totalMinor === null
-                ? "—"
-                : formatPrice(summary.totalMinor / 100)}
+              {summary.totalMinor !== null
+                ? formatPrice(summary.totalMinor / 100)
+                : stickyOption
+                  ? formatPrice(stickyOption.price)
+                  : "Cena nije dostupna"}
             </p>
           </div>
           <button

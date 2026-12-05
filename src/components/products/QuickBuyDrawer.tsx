@@ -123,7 +123,7 @@ export function QuickBuyDrawer(
             {purchase.error}
           </p>
         )}
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-3 [&>div:first-child]:h-12 [&>div:first-child]:border-espresso/25 [&_input]:h-full">
           <QuantitySelector
             value={quantity}
             onChange={setQuantity}
@@ -136,9 +136,9 @@ export function QuickBuyDrawer(
                 ? props.onPurchase(mode, quantity)
                 : props.onAdd(quantity)
             }
-            className="flex min-h-12 flex-1 items-center justify-center gap-2 bg-espresso px-4 text-sm text-ivory hover:bg-vault"
+            className="flex h-12 flex-1 items-center justify-center gap-2 whitespace-nowrap bg-espresso px-3 text-sm text-ivory transition-colors hover:bg-vault"
           >
-            <ShoppingBag size={18} />
+            <ShoppingBag size={18} className="shrink-0" />
             Dodaj u korpu
           </button>
         </div>

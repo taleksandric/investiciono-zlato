@@ -237,7 +237,7 @@ export default function CheckoutPage({
           porudžbine, emaila niti naplate. Podaci ostaju samo u memoriji ovog
           prikaza.
         </p>
-        <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.65fr)_minmax(340px,1fr)] xl:gap-16">
+        <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-8 lg:grid-cols-[minmax(0,1.65fr)_minmax(340px,1fr)] xl:gap-16">
           <form
             noValidate
             onSubmit={(event) => {

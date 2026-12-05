@@ -10,17 +10,13 @@ import { ProductCard } from "../products/ProductCard";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { revealCollections } from "../../animations/collections";
 export function Bestsellers({
-  saved,
   compared,
-  onSave,
   onCompare,
   onQuick,
   onAdd,
   onComparison,
 }: {
-  saved: string[];
   compared: string[];
-  onSave: (id: string) => void;
   onCompare: (id: string) => void;
   onQuick: (p: Product) => void;
   onAdd: (p: Product, n: number) => void;
@@ -99,8 +95,8 @@ export function Bestsellers({
             </button>
           ))}
         </div>
-        <div ref={grid} className="min-h-[580px]">
-          <div className="-mx-6 grid auto-cols-[85%] grid-flow-col gap-5 overflow-x-auto px-6 pb-4 sm:mx-0 sm:grid-flow-row sm:grid-cols-2 sm:px-0 lg:grid-cols-4">
+        <div ref={grid} className="min-h-[400px] sm:min-h-[580px]">
+          <div className="-mx-6 grid auto-cols-[62%] grid-flow-col gap-2 overflow-x-auto px-6 sm:gap-5 pb-4 sm:mx-0 sm:grid-flow-row sm:grid-cols-2 sm:px-0 lg:grid-cols-4">
             {bestsellerProducts
               .filter(
                 (p) => filter === "Svi proizvodi" || p.category === filter,
@@ -109,9 +105,7 @@ export function Bestsellers({
                 <div key={p.id} data-collection-tile>
                   <ProductCard
                     product={p}
-                    saved={saved.includes(p.id)}
                     compared={compared.includes(p.id)}
-                    onSave={() => onSave(p.id)}
                     onCompare={() => onCompare(p.id)}
                     onQuick={() => onQuick(p)}
                     onAdd={() => onAdd(p, 1)}

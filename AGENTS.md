@@ -66,7 +66,7 @@ This is a React/Vite/TypeScript interactive frontend design prototype, later man
 - Bestsellers is gold-only, after Trust & Heritage. No further homepage sections without a request. Use reusable independent cards, gallery, pricing, specifications and Quick Buy components.
 - Original catalog photography only for commerce; never generated replacement packshots or fabricated reverse views. Preserve names, SKUs and verified attributes. Snapshot prices and stock must be clearly dated and distinguished from live offers. Curated demo selection is not verified sales ranking.
 - Shared pure-gold calculations: gross grams × purity fraction; price per pure gram = applicable selling unit price / pure-gold grams. Missing specifications suppress calculations. Tier pricing requires verified quantity tiers; advance-payment prices are not quantity discounts.
-- One shared prototype cart, local wishlist and comparison state. No payments or real orders. Quick Buy and mini-cart reuse one native modal shell so scroll lock, focus trapping and backdrop persist during handoff. Restore focus on close.
+- One shared prototype cart and comparison state; no wishlist (owner removed it site-wide, 2026-12-04). No payments or real orders. Quick Buy and mini-cart reuse one native modal shell so scroll lock, focus trapping and backdrop persist during handoff. Restore focus on close.
 - Full-width mobile Quick Buy, independently scrollable details, always-visible quantity/total/add controls and safe-area spacing. Accessible labels, touch targets, reduced-motion handling and genuine gallery views only.
 - Avoid excessive corner rounding and decorative badges. Keep card prices/actions aligned and the primary add action visible without hover.
 
@@ -159,7 +159,7 @@ This is a React/Vite/TypeScript interactive frontend design prototype, later man
 
 ## Premium category listing
 - Reusable CategoryPage; initial fully designed path `/zlatne-plocice.html`. Preserve original category H1, complete prose, metadata inventory and SEO weight/manufacturer anchors. Additional pages require audited data/artwork, never fabricated catalogs.
-- Reuse global Header/Panel, ProductCard, pricing/specification/gallery, Quick Buy, shared cart/wishlist/comparison, FAQ and NewsletterFooter. One overlay owner; no duplicate commerce state. Keep homepage route lazy so category entry does not load history, map or 3D runtime.
+- Reuse global Header/Panel, ProductCard, pricing/specification/gallery, Quick Buy, shared cart/comparison, FAQ and NewsletterFooter. One overlay owner; no duplicate commerce state. Keep homepage route lazy so category entry does not load history, map or 3D runtime.
 - Four-column desktop/two-column mobile gallery and genuine comparison-oriented Investment View share one derived dataset. Filter drawer and dropdowns share query state; actual counts, multiselect, price bounds, sorting, active chips, pagination/load-more and Back/Forward restoration. Sticky offset follows measured header height and releases before editorial content.
 - Original commerce photos only. Editorial category artwork is local responsive WebP. Separate lager/advance availability and prices; advance options are never quantity discounts. Date every snapshot, omit missing buyback/attributes, use pure metal weight and never change selling totals for buyback display.
 - Shared prototype tab-session state stores only commerce IDs/quantities. No real commerce endpoints. Keep animations short, cancel interrupted transitions, respect reduced motion, and retain semantic content independently of animations. See category audit/content mapping for source flags and Hyvä migration.
@@ -175,7 +175,7 @@ This is a React/Vite/TypeScript interactive frontend design prototype, later man
 ## Category Gallery refinement
 - Category-only ProductCard listing presentation keeps canonical data and shared pricing/actions. Show original photography, manufacturer, shortened Serbian display title, selling price, concise availability and primary action; detailed specs remain in Quick Buy/Investment View.
 - Owner rejected white photographic blocks and undersized packaging. Blend original catalog imagery into the surrounding Warm Ivory and enlarge intact packaging; no replacement artwork, stretching or altered markings. This supersedes the initial Porcelain photo-surface request for category gallery cards.
-- Quick Buy stays along the photograph bottom, always discoverable and fully visible on touch/focus. Wishlist/comparison remain in the photograph area without covering packaging. Preserve reduced-motion behavior and existing FLIP transitions.
+- Quick Buy stays along the photograph bottom, always discoverable and fully visible on touch/focus. Comparison remains in the photograph area without covering packaging. Preserve reduced-motion behavior and existing FLIP transitions.
 - Manufacturer selection uses shared filters with authentic logos/names, custom visible checkbox states, compact weight choices, native details sections and preserved collection destinations. Keep modest space between denomination navigation and toolbar.
 
 ## High-End Commerce category direction (owner-approved 2026-12-02)
@@ -191,7 +191,7 @@ This is a React/Vite/TypeScript interactive frontend design prototype, later man
 - Latest category correction: owner-sampled light cream #F8F3ED replaces previous photo surfaces consistently. Lower category SEO uses a full introduction beside editorial photography, then complete topic blocks; keep all original paragraphs and anchors discoverable.
 
 ### Unified product cards — owner reference, 2026-12-03
-- Homepage and category galleries use the same ProductCard presentation: complete photograph on #F8F3ED, Porcelain information area, manufacturer, canonical name in Josefin Sans, weight/purity, selling price and verified price per pure gram, availability, full-width espresso purchase action, then Quick Buy/wishlist/comparison along the bottom.
+- Homepage and category galleries use the same ProductCard presentation: complete photograph on #F8F3ED, Porcelain information area, manufacturer, canonical name in Josefin Sans, weight/purity, selling price and verified price per pure gram, availability, full-width espresso purchase action, then Quick Buy/comparison along the bottom (desktop; see mobile rules below).
 - This supersedes the minimal category-only card and photo-overlay Quick Buy direction. Preserve genuine alternate-photo hover and shared commerce behavior. Unavailable items open existing purchase options, never add unavailable stock.
 
 ## Private Showroom PDP — Phase 01
@@ -214,5 +214,38 @@ This is a React/Vite/TypeScript interactive frontend design prototype, later man
 - Centralize integer-minor totals, configured SKU/mode identity, eligibility and immutable PII-free demonstration snapshot in purchaseJourney. Keep stock and advance lines separate, gross gold/silver masses separate, real tiers only, no fabricated taxes/discounts/FX or reservation countdown.
 - Audit: docs/purchase-flow-audit.md and docs/checkout-integration-mapping.md. Advance hours/calendar/minimum scope and mixed-order support remain unresolved; do not enable them by guessing. Delivery value boundary is <=200,000 RSD per published terms, but live 360 RSD shipping conflicts with published freight/insurance rules. Unknown shipping fee is never zero and cannot produce a completed order. Headquarters pickup has observed zero fee. Cash is observed but scope unconfirmed; bank transfer is the verified demo payment path.
 - Checkout/success use minimal authentic-logo chrome and legal/support footer, no newsletter or homepage runtime. Cart retains global chrome/footer. Mobile has progressive accessible sections and expandable dark summary; preserve in-memory inputs across cart navigation and revalidate when contents change.
-- Explicit local demonstration only. No real orders, payments, emails, invoice or bank instructions. Do not store customer details, JMBG/passport, addresses or credentials in browser storage, logs or artifacts. Use fictional QA values. Clear personal inputs only on successful local submission or refresh; success snapshot contains commerce data only. Preserve cart on failure, wishlist/comparison on success, and guard duplicate confirmation. Refresh/direct success without snapshot shows an honest empty state.
+- Explicit local demonstration only. No real orders, payments, emails, invoice or bank instructions. Do not store customer details, JMBG/passport, addresses or credentials in browser storage, logs or artifacts. Use fictional QA values. Clear personal inputs only on successful local submission or refresh; success snapshot contains commerce data only. Preserve cart on failure, comparison on success, and guard duplicate confirmation. Refresh/direct success without snapshot shows an honest empty state.
 - Keep original legal agreement and policy links; no invented company identifiers, pickup locations or commercial claims. Production Magento owns quote/rate validation, consent, CSRF, authentication, inventory, legal wording and transactional communication.
+
+## Mobile product cards — owner direction (2026-12-04, permanent)
+- About 90% of traffic is mobile. Every product listing that uses ProductCard (category gallery, homepage Bestsellers, PDP recommendations and any future listing) uses the same compact mobile card below the `sm` breakpoint. Desktop/tablet presentation is unchanged.
+- Mobile card: ~168px photograph on #F8F3ED, manufacturer, canonical name, weight · purity, selling price and a single-line full-width purchase action. Price per pure gram and availability are hidden on mobile only; they remain in Quick Buy, PDP and on desktop cards.
+- Quick view (eye) sits in the top-left and comparison in the top-right corner of the photograph on mobile, with 44px touch targets and accessible names; no bottom action row on mobile.
+- Everything must line up across a row regardless of title length: the name reserves a fixed three-line height (line-clamp 3, full name in title attribute) and weight/purity is a single truncated line, so weight, price and purchase action share baselines.
+- Mobile product rails (homepage Bestsellers, PDP recommendations) show about 1.5 cards per screen (62% columns).
+- Mobile spacing between product cards: 8px horizontally, 12px between grid rows.
+- No wishlist anywhere on the site: no heart buttons, wishlist state, storage or "save for later" controls. Do not reintroduce without an owner request.
+
+## Mobile filters and sorting — owner direction (2026-12-04, permanent)
+- Below `sm`, category filters and sorting open as bottom sheets (reference pattern: kidsland.me category pages, adapted to Zlatni Standard palette and typography): drag handle, espresso header with Josefin title and round close button, ivory body, swipe-down dismissal, sticky "Prikaži N proizvoda" action. Desktop keeps the right filter drawer and sort dropdown.
+- Both sheets reuse the single App/Header native Panel (`sheet` mode, overlays `filters` and `sort`): focus containment, Escape, focus restoration and scroll lock stay shared. No second overlay manager.
+- Filter groups render as separate Porcelain cards on mobile; sorting is a full-width option list with the selected option marked in gold. Selecting a sort applies it and closes the sheet.
+- The category toolbar does not show the "Cene i dostupnost: <dates>" snapshot line (owner removed it). Snapshot dates remain in data, Quick Buy and documentation.
+- Text-entry fields render at 16px below 768px through one global `@layer base` rule in src/styles/global.css.
+- Newsletter mobile/tablet photograph fades into the vault background instead of ending with a hard edge behind the eyebrow.
+
+## Product detail on mobile — owner direction (2026-12-04, permanent)
+- Mobile PDP breadcrumb stays on one line; the current-product item is hidden below `sm` because the H1 follows immediately. Desktop keeps the full trail.
+- Purchase mode (lager/avans) is a segmented control: one espresso/25 frame, two equal options, selected option espresso with a gold dot, no white cards; applies to PDP and Quick Buy on all widths.
+- Quantity stepper and the "Dodaj u korpu" button share one row with identical height and a single-line label (no mode-dependent label); clicking without a mode focuses the selector and shows a status hint. Purchase-panel surfaces (weight links, details) are transparent with thin espresso borders, not Porcelain.
+- Weight links form one five-column row on mobile. Verify narrow phones (320–360px) too: nothing may force the page wider than the viewport.
+- Before a purchase mode is chosen, the sticky purchase bar shows the same default price as the panel (stock price "po komadu"), never a dash.
+- Product recommendations show no per-card "Snimak kataloga" captions or rail footnote (owner removed them); cards stay aligned.
+- Horizontal overflow guard: visually-hidden (`sr-only`) or absolutely positioned text inside horizontally scrolling rails must have a positioned ancestor inside the rail (ProductCard root is `relative`). Otherwise it escapes the rail, widens the mobile layout viewport and makes the whole page zoom out and shift sideways. Verify `innerWidth` equals the emulated width after load on PDP, homepage and category.
+
+## Cart and checkout on mobile — owner direction (2026-12-04, permanent)
+- Purchase steps stay on one row on mobile with short labels (Korpa / Podaci / Potvrda) and an underline per step; full names remain for screen readers and on wider screens. Completed steps show a check.
+- Cart lines on mobile are flat rows separated by thin espresso borders (no white cards): photo, manufacturer, name, mode, weight, then quantity stepper and line total on one row. No "Dostupno u snimku kataloga" text; only "Nije dostupno" when relevant.
+- Promo code is a bordered disclosure row with Tag icon and Plus/close indicator (no native triangle); input and "Primeni" share one row. Local-only message, no discount calculation.
+- Mobile order-summary header is a single line ("Porudžbina · N" + total); mobile sticky cart bar is espresso with Sand action, matching the PDP sticky bar.
+- Cart/checkout grids use `grid-cols-[minmax(0,1fr)]` on mobile so summary content can never widen the page.

@@ -14,7 +14,7 @@ export function ProductPhotograph({
     <a
       href={product.href}
       aria-label={product.name}
-      className={`group/photo relative block bg-[#F8F3ED] ${compact ? "h-[170px] px-2 py-4 sm:h-[210px] sm:px-3 sm:py-5" : "h-[226px] px-2 py-6 sm:h-[306px] sm:px-4 sm:py-8"}`}
+      className={`group/photo relative block bg-[#F8F3ED] ${compact ? "h-[170px] px-2 py-4 sm:h-[210px] sm:px-3 sm:py-5" : "h-[168px] px-2 py-3 sm:h-[306px] sm:px-4 sm:py-8"}`}
     >
       <img
         src={product.listingImage ?? product.image}
@@ -32,7 +32,7 @@ export function ProductPhotograph({
           width={350}
           height={350}
           loading="lazy"
-          className={`pointer-events-none absolute inset-0 h-full w-full object-contain opacity-0 mix-blend-multiply transition-opacity duration-500 [@media(hover:hover)]:group-hover/photo:opacity-100 group-focus-visible/photo:opacity-100 motion-reduce:transition-none ${compact ? "px-2 py-4 sm:px-3 sm:py-5" : "px-2 py-6 sm:px-4 sm:py-8"}`}
+          className={`pointer-events-none absolute inset-0 h-full w-full object-contain opacity-0 mix-blend-multiply transition-opacity duration-500 [@media(hover:hover)]:group-hover/photo:opacity-100 group-focus-visible/photo:opacity-100 motion-reduce:transition-none ${compact ? "px-2 py-4 sm:px-3 sm:py-5" : "px-2 py-3 sm:px-4 sm:py-8"}`}
         />
       )}
     </a>

@@ -4,9 +4,12 @@ import { sorts } from "../../utils/categoryBrowsing";
 export function CategorySort({
   value,
   onChange,
+  onSheet,
 }: {
   value: string;
   onChange: (value: string) => void;
+  /** Mobile: open the shared bottom-sheet overlay instead of the dropdown. */
+  onSheet?: () => void;
 }) {
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
@@ -57,7 +60,11 @@ export function CategorySort({
         aria-label={`Sortiranje: ${sorts.find(([key]) => key === value)?.[1]}`}
         aria-expanded={open}
         aria-controls="category-sort-options"
-        onClick={() => setOpen(!open)}
+        onClick={() => {
+          if (onSheet && window.matchMedia("(max-width: 639.98px)").matches)
+            onSheet();
+          else setOpen(!open);
+        }}
         className="flex h-12 w-full items-center justify-between gap-2 border border-gold/25 bg-porcelain px-3 text-[15px] lg:min-w-56 lg:px-4"
       >
         <ArrowDownWideNarrow size={18} className="shrink-0" />
@@ -96,6 +103,31 @@ export function CategorySort({
           ))}
         </div>
       )}
+    </div>
+  );
+}
+
+/** Mobile bottom-sheet sort list, rendered inside the shared App/Header Panel. */
+export function CategorySortSheet({
+  value,
+  onChange,
+}: {
+  value: string;
+  onChange: (value: string) => void;
+}) {
+  return (
+    <div className="-mx-4 -mt-4 bg-porcelain px-2 py-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:mx-0 sm:mt-0 sm:px-0">
+      {sorts.map(([key, label]) => (
+        <button
+          key={key}
+          aria-pressed={key === value}
+          onClick={() => onChange(key)}
+          className={`flex min-h-12 w-full items-center justify-between gap-3 px-4 text-left text-base transition-colors hover:bg-sand/20 motion-reduce:transition-none ${key === value ? "bg-sand/25 font-medium text-espresso" : "text-espresso/80"}`}
+        >
+          {label}
+          {key === value && <Check size={18} className="shrink-0 text-gold" />}
+        </button>
+      ))}
     </div>
   );
 }

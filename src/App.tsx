@@ -12,6 +12,7 @@ import { purchaseSummary } from "./utils/productPurchase.mjs";
 import { categories, commerceProducts, cartProducts } from "./data/categories";
 import { useCategoryBrowsing } from "./hooks/useCategoryBrowsing";
 import { CategoryFilterDrawer } from "./components/category/CategoryFilters";
+import { CategorySortSheet } from "./components/category/CategorySort";
 import { NewsletterFooter } from "./components/footer/NewsletterFooter";
 import { ConsultationDrawer } from "./components/consultation/ConsultationDrawer";
 import { CustomizeInvestmentDrawer } from "./components/investment/CustomizeInvestmentDrawer";
@@ -153,20 +154,18 @@ export function App() {
   );
   const [overlay, setOverlay] = useState<Overlay>(null);
   const [selected, setSelected] = useState<Product | null>(null);
-  const [saved, setSaved] = useState<string[]>(() => readCommerce("saved", [])),
-    [compared, setCompared] = useState<string[]>(() =>
+  const [compared, setCompared] = useState<string[]>(() =>
       readCommerce("compared", []),
     ),
     [notice, setNotice] = useState("");
   useEffect(() => {
     try {
       sessionStorage.setItem("zs-cart", JSON.stringify(cart));
-      sessionStorage.setItem("zs-saved", JSON.stringify(saved));
       sessionStorage.setItem("zs-compared", JSON.stringify(compared));
     } catch {
       /* Storage may be disabled; in-memory behavior remains. */
     }
-  }, [cart, saved, compared]);
+  }, [cart, compared]);
   const quantity = (id: string, n: number) => {
     if (!validCartLine(id, n)) return;
     setCart((c) => ({ ...c, [id]: n }));
@@ -233,14 +232,6 @@ export function App() {
     setQuickReturn(true);
     setOverlay("quick");
   };
-  const save = (id: string) => {
-    setSaved((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
-    setNotice(
-      saved.includes(id)
-        ? "Uklonjeno iz liste želja."
-        : "Sačuvano u listi želja.",
-    );
-  };
   const compare = (id: string) => {
     setCompared((s) =>
       s.includes(id) ? s.filter((x) => x !== id) : [...s, id],
@@ -270,9 +261,7 @@ export function App() {
     }
   };
   const commerce = {
-    saved,
     compared,
-    onSave: save,
     onCompare: compare,
     onAdd: add,
     onQuick: (p: Product) => {
@@ -306,9 +295,7 @@ export function App() {
                   detail={detail}
                   index={galleryIndex}
                   onIndex={setGalleryIndex}
-                  saved={saved.includes(detailProduct.id)}
                   compared={compared.includes(detailProduct.id)}
-                  onSave={() => save(detailProduct.id)}
                   onCompare={() => compare(detailProduct.id)}
                 />
               </Suspense>
@@ -318,6 +305,14 @@ export function App() {
                 state={browsing.state}
                 update={browsing.update}
                 close={() => setOverlay(null)}
+              />
+            ) : overlay === "sort" && category ? (
+              <CategorySortSheet
+                value={browsing.state.sort}
+                onChange={(sort) => {
+                  browsing.update({ sort });
+                  setOverlay(null);
+                }}
               />
             ) : overlay === "consultation" ? (
               <ConsultationDrawer />
@@ -340,9 +335,7 @@ export function App() {
                 <QuickBuyDrawer
                   key={selected.id}
                   product={selected}
-                  saved={saved.includes(selected.id)}
                   compared={compared.includes(selected.id)}
-                  onSave={() => save(selected.id)}
                   onCompare={() => compare(selected.id)}
                   onAdd={(n) => add(selected, n)}
                   cart={cart}
@@ -376,8 +369,6 @@ export function App() {
             <CartPage
               cart={cart}
               quantity={quantity}
-              saved={saved}
-              onSave={save}
             />
           ) : isCheckout ? (
             <CheckoutPage
@@ -396,9 +387,7 @@ export function App() {
               product={detailProduct}
               detail={detail}
               cart={cart}
-              saved={saved.includes(detail.id)}
               compared={compared.includes(detail.id)}
-              onSave={() => save(detail.id)}
               onCompare={() => compare(detail.id)}
               onPurchase={purchase}
               galleryIndex={galleryIndex}
@@ -427,6 +416,7 @@ export function App() {
               state={browsing.state}
               update={browsing.update}
               onFilters={() => setOverlay("filters")}
+              onSort={() => setOverlay("sort")}
               {...commerce}
             />
           ) : (

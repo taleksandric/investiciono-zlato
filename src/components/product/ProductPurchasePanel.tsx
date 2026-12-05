@@ -6,7 +6,7 @@ import {
   CreditCard,
   Scale,
 } from "lucide-react";
-import type { RefObject } from "react";
+import { useState, type RefObject } from "react";
 import type { Product } from "../../data/products";
 import { formatPrice } from "../../data/products";
 import type { ProductDetail, PurchaseMode } from "../../data/product/types";
@@ -37,6 +37,7 @@ export function ProductPurchasePanel({
   related: Product[];
 }) {
   const summary = purchaseSummary(product, detail, mode, quantity, existing);
+  const [needMode, setNeedMode] = useState(false);
   const displayedOption =
     summary.option ??
     detail.modes.find((m) => m.id === "stock") ??
@@ -78,8 +79,16 @@ export function ProductPurchasePanel({
         compact
         detail={detail}
         mode={mode}
-        onChange={onMode}
+        onChange={(m) => {
+          setNeedMode(false);
+          onMode(m);
+        }}
       />
+      {needMode && !mode && (
+        <p role="status" className="mt-2 text-sm text-espresso">
+          Izaberite lager ili avansnu cenu da biste dodali proizvod u korpu.
+        </p>
+      )}
       {!!summary.option?.tiers.length && (
         <div className="mb-5 text-sm">
           <p className="mb-2">Cena po količini</p>
@@ -100,9 +109,9 @@ export function ProductPurchasePanel({
       )}
       <div
         ref={buttonsRef}
-        className="mt-5 grid grid-cols-[140px_1fr] items-end gap-3"
+        className="mt-5 grid grid-cols-[124px_minmax(0,1fr)] items-end gap-3 sm:grid-cols-[140px_minmax(0,1fr)]"
       >
-        <div className="[&_input]:h-14 [&>div]:border-espresso/40 [&>div]:bg-porcelain">
+        <div className="[&>div]:flex [&>div]:h-14 [&>div]:w-full [&>div]:justify-between [&>div]:border-espresso/25 [&_input]:h-full">
           <p className="mb-2 text-sm text-espresso/85">Količina</p>
           <QuantitySelector
             value={quantity}
@@ -113,16 +122,17 @@ export function ProductPurchasePanel({
         <button
           disabled={mode !== null && !summary.eligible}
           onClick={() => {
-            if (!mode)
+            if (!mode) {
+              setNeedMode(true);
               buttonsRef.current?.parentElement
                 ?.querySelector<HTMLInputElement>('input[type="radio"]')
                 ?.focus();
-            else onPurchase(false);
+            } else onPurchase(false);
           }}
-          className="flex min-h-14 items-center justify-center gap-2 bg-espresso px-3 text-sm sm:text-base text-ivory hover:bg-vault disabled:cursor-not-allowed disabled:bg-sand disabled:text-espresso"
+          className="flex h-14 min-w-0 items-center justify-center gap-2 whitespace-nowrap bg-espresso px-3 text-[15px] text-ivory transition-colors max-[359px]:gap-1.5 max-[359px]:px-2 max-[359px]:text-sm sm:text-base hover:bg-vault disabled:cursor-not-allowed disabled:bg-sand disabled:text-espresso"
         >
-          <ShoppingBag size={22} />
-          {mode ? "Dodaj u korpu" : "Izaberite način kupovine"}
+          <ShoppingBag size={20} className="shrink-0" />
+          Dodaj u korpu
         </button>
         <button
           disabled={!summary.eligible}
@@ -139,9 +149,9 @@ export function ProductPurchasePanel({
       {related.length > 1 && (
         <nav
           aria-label="Dostupne gramaže"
-          className="mt-7 flex flex-wrap gap-2"
+          className="mt-7 grid grid-cols-5 gap-2 sm:flex sm:flex-wrap"
         >
-          <span className="mb-1 w-full text-sm font-medium">
+          <span className="col-span-full mb-1 w-full text-sm font-medium">
             Izaberite gramažu
           </span>
           {related.map((p) => (
@@ -149,7 +159,7 @@ export function ProductPurchasePanel({
               key={p.id}
               href={p.href}
               aria-current={p.id === product.id ? "page" : undefined}
-              className={`inline-flex min-h-12 min-w-16 items-center justify-center border px-4 text-base transition-colors ${p.id === product.id ? "border-espresso bg-espresso font-medium text-ivory" : "border-sand bg-porcelain text-espresso hover:border-espresso"}`}
+              className={`inline-flex min-h-12 min-w-0 items-center justify-center whitespace-nowrap border px-1 text-sm sm:min-w-16 sm:px-4 sm:text-base transition-colors ${p.id === product.id ? "border-espresso bg-espresso font-medium text-ivory" : "border-espresso/25 text-espresso hover:border-espresso"}`}
             >
               {p.weight}
             </a>
@@ -161,7 +171,7 @@ export function ProductPurchasePanel({
           <details
             key={mode === "advance" ? "advance" : "other"}
             open={mode === "advance"}
-            className="group border border-sand/70 bg-porcelain px-4 sm:px-5"
+            className="group border border-espresso/20 px-4 sm:px-5"
           >
             <summary className="flex min-h-16 cursor-pointer list-none items-center gap-3 text-base font-medium [&::-webkit-details-marker]:hidden">
               <CreditCard size={21} strokeWidth={1.5} aria-hidden="true" />
@@ -178,7 +188,7 @@ export function ProductPurchasePanel({
             />
           </details>
         )}
-        <details className="group border border-sand/70 bg-porcelain px-4 sm:px-5">
+        <details className="group border border-espresso/20 px-4 sm:px-5">
           <summary className="flex min-h-16 cursor-pointer list-none items-center gap-3 text-base font-medium [&::-webkit-details-marker]:hidden">
             <Scale size={21} strokeWidth={1.5} aria-hidden="true" />
             Cena po gramu i otkup

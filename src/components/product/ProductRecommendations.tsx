@@ -96,7 +96,7 @@ export function ProductRecommendations({
           ref={rail}
           tabIndex={0}
           aria-label={group.label}
-          className="grid snap-x snap-mandatory auto-cols-[70%] grid-flow-col items-stretch gap-4 overflow-x-auto pb-4 focus-visible:outline-2 focus-visible:outline-gold sm:auto-cols-[45%] lg:auto-cols-[calc((100%-48px)/4)]"
+          className="grid snap-x snap-mandatory auto-cols-[62%] grid-flow-col items-stretch gap-2 sm:gap-4 overflow-x-auto pb-4 focus-visible:outline-2 focus-visible:outline-gold sm:auto-cols-[45%] lg:auto-cols-[calc((100%-48px)/4)]"
         >
           {group.products.map((p) => (
             <div
@@ -105,22 +105,14 @@ export function ProductRecommendations({
             >
               <ProductCard
                 product={p}
-                saved={commerce.saved.includes(p.id)}
                 compared={commerce.compared.includes(p.id)}
-                onSave={() => commerce.onSave(p.id)}
                 onCompare={() => commerce.onCompare(p.id)}
                 onQuick={() => commerce.onQuick(p)}
                 onAdd={() => commerce.onQuick(p)}
               />
-              <p className="pt-3 text-xs text-espresso/65">
-                Snimak kataloga: {p.snapshotDate}
-              </p>
             </div>
           ))}
         </div>
-        <p className="mt-3 text-xs text-espresso/65">
-          Cene i dostupnost pripadaju navedenim snimcima kataloga.
-        </p>
       </div>
     </section>
   );

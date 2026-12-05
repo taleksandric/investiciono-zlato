@@ -63,21 +63,41 @@ export function PurchaseProgress({ step }: { step: number }) {
       aria-label="Koraci kupovine"
       className="mx-auto max-w-[1800px] px-5 py-6 md:px-10 xl:px-12"
     >
-      <ol className="flex flex-wrap gap-x-6 gap-y-3 text-sm md:gap-12">
-        {["Korpa", "Podaci i plaćanje", "Potvrda porudžbine"].map((name, i) => (
-          <li
-            key={name}
-            aria-current={step === i ? "step" : undefined}
-            className={`flex items-center gap-2 ${step === i ? "font-medium text-espresso" : "text-espresso/65"}`}
-          >
-            <span
-              className={`flex h-7 w-7 items-center justify-center border ${step === i ? "border-gold bg-gold text-porcelain" : "border-sand"}`}
+      <ol className="grid grid-cols-3 gap-2 text-sm sm:flex sm:flex-wrap sm:gap-x-6 sm:gap-y-3 md:gap-12">
+        {(
+          [
+            ["Korpa", "Korpa"],
+            ["Podaci i plaćanje", "Podaci"],
+            ["Potvrda porudžbine", "Potvrda"],
+          ] as const
+        ).map(([name, short], i) => {
+          const label = (
+            <>
+              <span aria-hidden="true" className="sm:hidden">
+                {short}
+              </span>
+              <span className="max-sm:sr-only">{name}</span>
+            </>
+          );
+          return (
+            <li
+              key={name}
+              aria-current={step === i ? "step" : undefined}
+              className={`flex min-w-0 items-center gap-2 whitespace-nowrap max-sm:border-b-2 max-sm:pb-2 ${step === i ? "font-medium text-espresso max-sm:border-gold" : step > i ? "text-espresso/80 max-sm:border-gold/40" : "text-espresso/60 max-sm:border-espresso/15"}`}
             >
-              {step > i ? <Check size={14} /> : i + 1}
-            </span>
-            {i === 0 && step === 1 ? <a href={rules.cartPath}>{name}</a> : name}
-          </li>
-        ))}
+              <span
+                className={`flex h-7 w-7 shrink-0 items-center justify-center border ${step === i ? "border-gold bg-gold text-porcelain" : step > i ? "border-gold/60 text-gold" : "border-sand"}`}
+              >
+                {step > i ? <Check size={14} /> : i + 1}
+              </span>
+              {i === 0 && step === 1 ? (
+                <a href={rules.cartPath}>{label}</a>
+              ) : (
+                label
+              )}
+            </li>
+          );
+        })}
       </ol>
     </nav>
   );
